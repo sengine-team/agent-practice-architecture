@@ -20,10 +20,10 @@ check-package:
     @scripts/with-build-scratch bash plugin/tests/run.bash
 
 # Run pytest. Pass options or paths as needed.
-# agentic-builds: pytest
+# agent-practice-builds: pytest
 test *args:
     @scripts/with-build-scratch uv run --no-project --with pytest python -m pytest -q "$@"
 
 # Remove this project's completed, marked scratch runs.
 clean:
-    @scripts/clean-build-scratch agentic-architecture
+    @scripts/clean-build-scratch agent-practice-architecture

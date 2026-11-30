@@ -2,7 +2,7 @@
 name: design-programmatic-interfaces
 description: Use when a human-facing application needs a supported API, CLI, library, or tool interface so scripts, agents, or another client can inspect, edit, preview, or resume the same domain work, such as a document, drawing, or scene.
 ---
-<!-- agentic-docs: ignore -->
+<!-- agent-practice-docs: ignore -->
 
 # Design programmatic interfaces
 
@@ -25,7 +25,7 @@ Use this skill to decide what a caller can rely on. For example, if an edit comm
 
 Use a diagram when the caller requests one or when seeing the exchange helps settle a contract question. For a lost reply, show which operation committed, which response went missing, and how the client recovers. A written contract can stand alone when it answers the question.
 
-Honor the caller’s choice of drawing tool or format. For example, if they ask for Mermaid, deliver the sequence in Mermaid. Otherwise follow the project’s diagram convention. When PlantUML is chosen, hand the question and contract or trace to Agentic Diagramming to draw and render it. See the [drawing guide](references/drawing-designs.md) for the handoff. Check the picture against the contract and resolve any open retry rule in the interface design.
+Honor the caller’s choice of drawing tool or format. For example, if they ask for Mermaid, deliver the sequence in Mermaid. Otherwise follow the project’s diagram convention. When PlantUML is chosen, hand the question and contract or trace to Agent Practice Diagramming to draw and render it. See the [drawing guide](references/drawing-designs.md) for the handoff. Check the picture against the contract and resolve any open retry rule in the interface design.
 
 Leave the implementer the operation contract, state owner, caller entry points, compatibility expectations, and acceptance cases. Hand off bindings, storage, protocol wiring, and test code to the applicable implementation guidance.
 

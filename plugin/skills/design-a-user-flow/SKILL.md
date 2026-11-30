@@ -2,7 +2,7 @@
 name: design-a-user-flow
 description: Use when designing or materially changing how people complete a task through a web, native desktop, mobile, command-line, terminal, or other user interface, especially when a second client must continue the work.
 ---
-<!-- agentic-docs: ignore -->
+<!-- agent-practice-docs: ignore -->
 
 # Design a user flow
 

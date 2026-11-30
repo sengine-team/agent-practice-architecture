@@ -2,7 +2,7 @@
 name: work-within-a-module
 description: Use when implementing a bounded change in an existing module and nearby callers, shared contracts, or generated files could expand the patch. For deciding module ownership or dependency direction, use design-module-boundaries.
 ---
-<!-- agentic-docs: ignore -->
+<!-- agent-practice-docs: ignore -->
 
 # Work within a module
 

@@ -33,10 +33,10 @@ case $0 in
 esac
 CDPATH='' cd -P "$(dirname "$script")"
 case $1 in
-claude) exec claude plugin install agentic-architecture --marketplace "$PWD" ;;
+claude) exec claude plugin install agent-practice-architecture --marketplace "$PWD" ;;
 codex)
 	codex plugin marketplace add "$PWD" || exit "$?"
-	exec codex plugin add agentic-architecture@agentic-architecture-local
+	exec codex plugin add agent-practice-architecture@agent-practice-architecture-local
 	;;
 grok | agy) exec "$1" plugin install "$PWD/plugin" ;;
 esac

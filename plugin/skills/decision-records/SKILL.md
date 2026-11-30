@@ -3,7 +3,7 @@ name: decision-records
 description: Use when asked to document or revisit an architecture decision, or when a lasting choice about interfaces, ownership, dependencies, or operating constraints has a rationale future maintainers could easily miss.
 ---
 
-<!-- agentic-docs: ignore -->
+<!-- agent-practice-docs: ignore -->
 
 # Decision records
 
@@ -11,7 +11,7 @@ Ask what a future maintainer might reasonably change, and what they would need t
 
 ## Check prior decisions
 
-Before reopening a choice or writing a record, use `agentic-docs:using-agentic-docs` in a project that uses Agentic Docs. Search for the affected responsibility or constraint and read the relevant decision and any successor. Check its status and whether the original constraint still applies. Otherwise, look in the project's decision log, ADRs, or linked design docs.
+Before reopening a choice or writing a record, use `agent-practice-docs:using-agent-practice-docs` in a project that uses Agent Practice Docs. Search for the affected responsibility or constraint and read the relevant decision and any successor. Check its status and whether the original constraint still applies. Otherwise, look in the project's decision log, ADRs, or linked design docs.
 
 Bring the applicable decision and its source back to the active design or plan. Reuse its rationale where it still applies. If the choice needs revisiting, explain what changed in that same workflow.
 
@@ -29,6 +29,6 @@ Start with the choice. Describe the constraint that made it matter, the credible
 
 Keep one home for the explanation. Use the repo’s existing decision format or the [short template and example](references/adr-template.md). A paragraph can be enough. A plan can link to the record for rationale and keep the implementation steps in the plan.
 
-When circumstances change, explain the new choice and what changed. Preserve the original reasoning and point readers from the old record to its successor. A replacement and its rejected alternative normally fit in one new record. Follow explicit project requirements for proposed charter changes or separately guarded rejections. The template includes the fields Agentic Sprawl checks in those cases.
+When circumstances change, explain the new choice and what changed. Preserve the original reasoning and point readers from the old record to its successor. A replacement and its rejected alternative normally fit in one new record. Follow explicit project requirements for proposed charter changes or separately guarded rejections. The template includes the fields Agent Practice Sprawl checks in those cases.
 
 Before finishing, read the record as someone tempted to choose differently. Could they tell why the original choice made sense and whether its reason still holds?

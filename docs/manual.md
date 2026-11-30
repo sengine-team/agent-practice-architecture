@@ -1,4 +1,4 @@
-# Agentic Architecture manual
+# Agent Practice Architecture manual
 
 ## Install for one agent
 
@@ -13,7 +13,7 @@ sh ./install.sh agy
 
 If you use `just`, `just install <agent>` runs the same installer. Each command installs for one agent. All four use the same skills under `plugin/`. Claude and Codex use this repository's marketplace manifests. Grok and Antigravity (`agy`) accept the plugin directory directly. Each CLI manages its own installed plugin.
 
-Use project instructions to supply keyboard conventions, budget limits, and approval rules. The Agentic Sprawl references apply when the project uses that tool. Browse the bundled [wireframe examples](../plugin/skills/design-a-user-flow/examples/salt-patterns/README.md) or use PlantUML to render their sources.
+Use project instructions to supply keyboard conventions, budget limits, and approval rules. The Agent Practice Sprawl references apply when the project uses that tool. Browse the bundled [wireframe examples](../plugin/skills/design-a-user-flow/examples/salt-patterns/README.md) or use PlantUML to render their sources.
 
 ## Use the skills with another agent
 
@@ -35,6 +35,6 @@ BUILD_SCRATCH_ROOT=/path/to/build-scratch
 
 Each check creates a private temporary directory under that root and locks it while running. The optional scratch workflow uses Bash 4.2 or later, util-linux `flock`, and GNU `rm` for cleanup. Without a configured root, checks use the normal temporary directory. `just clean` reclaims completed, marked runs for this project across checkouts sharing the root. It skips active runs. uv keeps its own dependency cache.
 
-The test recipe opts in to the optional Agentic Builds plugin. From the checkout root, its hook suggests the equivalent `just test` command for direct pytest calls. For example, `just test -k 'diagram_handoff' -v` forwards the selector and verbosity flag. Contributors need only the recipe and its toolchain.
+The test recipe opts in to the optional Agent Practice Builds plugin. From the checkout root, its hook suggests the equivalent `just test` command for direct pytest calls. For example, `just test -k 'diagram_handoff' -v` forwards the selector and verbosity flag. Contributors need only the recipe and its toolchain.
 
 The initial extraction is recorded in [ADR 0001](adr/0001-standalone-agentic-architecture.md).

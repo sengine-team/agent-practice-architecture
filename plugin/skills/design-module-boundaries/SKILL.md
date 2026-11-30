@@ -3,7 +3,7 @@ name: design-module-boundaries
 description: Use when a plan introduces or moves responsibility for behavior, authoritative state, or a public contract, including duplicated rules, hidden writes, new consumers, or dependency cycles, or when an existing module has outgrown or outlived its charter and needs a split, merge, extract, re-charter or retirement.
 ---
 
-<!-- agentic-docs: ignore -->
+<!-- agent-practice-docs: ignore -->
 
 # Design module boundaries
 
@@ -11,7 +11,7 @@ Give each rule and piece of authoritative state one owner. Record the decisions 
 
 Before changing an established boundary, use [decision records](../decision-records/SKILL.md#check-prior-decisions) to recover its rationale. Use [scope-budget](../scope-budget/SKILL.md) when the change adds modules or other scope.
 
-If the project uses Agentic Sprawl, use `agentic-sprawl:agentic-sprawl` to check the affected charters and line budgets. Return the proposed charter changes and before-and-after `budget_lines` to the active design or plan for review. Include the test lines Agentic Sprawl counts against each module.
+If the project uses Agent Practice Sprawl, use `agent-practice-sprawl:agent-practice-sprawl` to check the affected charters and line budgets. Return the proposed charter changes and before-and-after `budget_lines` to the active design or plan for review. Include the test lines Agent Practice Sprawl counts against each module.
 
 When an existing working prototype needs these boundaries introduced incrementally, use `refactor-into-modules` to capture behavior and migrate callers.
 
@@ -20,7 +20,7 @@ When an existing working prototype needs these boundaries introduced incremental
 | Ownership | Name the owner of each affected rule and invariant. Name who can write the authoritative state and how other modules read it. |
 | Dependencies | Write each changed edge as `consumer → contract it calls`. Trace real callers. Check for cycles, writes that bypass the owner, and rules duplicated across callers. If infrastructure varies, have the owner define the operations it needs and let application wiring supply the implementation. |
 | Consumer compatibility | List existing entry points and the inputs, outcomes, errors, and ordering or retry guarantees callers rely on. Include older persisted data where supported. For an intentional change, identify affected consumers and order the migration so each step keeps its callers working. Use `design-programmatic-interfaces` when an operation gains or changes a programmatic caller. |
-| Ownership and import rules | Record each module’s scope, public entry points, callers, permitted imports, and migration exceptions. Use the project’s existing format. A project using Agentic Sprawl can follow [Agentic Sprawl charters and migrations](references/sprawl-charters.md). |
+| Ownership and import rules | Record each module’s scope, public entry points, callers, permitted imports, and migration exceptions. Use the project’s existing format. A project using Agent Practice Sprawl can follow [Agent Practice Sprawl charters and migrations](references/sprawl-charters.md). |
 | Test evidence | Name a repo-native test and its expected outcomes. Exercise the owner through a public operation with controlled dependencies so the test runs independently of unrelated application components. Add a focused integration check where wiring or real storage matters. Check each affected entry point for compatibility or its intended change. |
 
 ## Layered drawing example

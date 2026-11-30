@@ -1,6 +1,6 @@
-# Agentic Architecture
+# Agent Practice Architecture
 
-Use Agentic Architecture when a coding agent can start writing code before you know what the change should do. Its eight skills help you settle questions you can review before implementation. What happens when a user retries? Which module owns the saved state? How will you tell whether the finished feature works?
+Use Agent Practice Architecture when a coding agent can start writing code before you know what the change should do. Its eight skills help you settle questions you can review before implementation. What happens when a user retries? Which module owns the saved state? How will you tell whether the finished feature works?
 
 For example, ask your agent:
 
@@ -13,8 +13,8 @@ Review the proposed flow, its recovery steps, and any wireframe with your team. 
 From a checkout on macOS, Linux, or inside WSL, run the installer for the agent you use. For Codex:
 
 ```sh
-git clone https://github.com/sengine-team/agentic-architecture.git
-cd agentic-architecture
+git clone https://github.com/sengine-team/agent-practice-architecture.git
+cd agent-practice-architecture
 sh ./install.sh codex
 ```
 
@@ -37,16 +37,16 @@ For a concrete design example, browse the [wireframe gallery](plugin/skills/desi
 
 ## How the companion projects fit
 
-Architecture works on its own. Its installer installs only this plugin. The skills describe when an agent should hand a task to an installed companion or use the project’s existing conventions.
+Install each Agent Practices plugin separately. Architecture’s skills explain when to hand a task to an installed companion and when to follow the project’s existing conventions.
 
 | Companion | When it helps |
 | --- | --- |
-| [Agentic Diagramming](https://github.com/sengine-team/agentic-diagramming) | When PlantUML is chosen, pass a design question and its source evidence to `agentic-diagramming:explain-with-plantuml`. Use `agentic-diagramming:illustrate-doc` for a passage or `agentic-diagramming:scan-diagrams` to find places a picture would help. Architecture also ships its own [drawing guide](plugin/skills/design-a-user-flow/references/drawing-designs.md). |
-| [Agentic Sprawl](https://github.com/sengine-team/agentic-sprawl/blob/master/skills/agentic-sprawl/SKILL.md) | In a project that tracks structural limits, use its module charters and measurements when budgeting a change or checking a refactor. See the [charter example](plugin/skills/design-module-boundaries/references/sprawl-charters.md). |
-| [Agentic Docs](https://github.com/sengine-team/agentic-docs/blob/master/docs/user-manual.md) | When a project uses Agentic Docs, `decision-records` directs the agent to find the prior decision, check its status, and bring its rationale back into the design. |
-| [Agentic Writing Code](https://github.com/sengine-team/agentic-writing-code) | Once a design is ready to implement, select the language or framework skill from the [implementation guide](plugin/skills/design-a-user-flow/references/implementation-skills.md), then run the target repository’s checks. |
-| [Agentic Builds](https://github.com/sengine-team/agentic-builds/blob/main/docs/manual.md) | For contributors to this repository, the optional Builds hook maps direct pytest calls to the project’s `just test` recipe. You can also run `just ci` directly. |
+| [Agent Practice Diagramming](https://github.com/sengine-team/agent-practice-diagramming) | When PlantUML is chosen, pass a design question and its source evidence to `agent-practice-diagramming:explain-with-plantuml`. Use `agent-practice-diagramming:illustrate-doc` for a passage or `agent-practice-diagramming:scan-diagrams` to find places a picture would help. Architecture also ships its own [drawing guide](plugin/skills/design-a-user-flow/references/drawing-designs.md). |
+| [Agent Practice Sprawl](https://github.com/sengine-team/agent-practice-sprawl/blob/master/skills/agent-practice-sprawl/SKILL.md) | In a project that tracks structural limits, use its module charters and measurements when budgeting a change or checking a refactor. See the [charter example](plugin/skills/design-module-boundaries/references/sprawl-charters.md). |
+| [Agent Practice Docs](https://github.com/sengine-team/agent-practice-docs/blob/master/docs/user-manual.md) | When a project uses Agent Practice Docs, `decision-records` directs the agent to find the prior decision, check its status, and bring its rationale back into the design. |
+| [Agent Practice Writing Code](https://github.com/sengine-team/agent-practice-writing-code) | Once a design is ready to implement, select the language or framework skill from the [implementation guide](plugin/skills/design-a-user-flow/references/implementation-skills.md), then run the target repository’s checks. |
+| [Agent Practice Builds](https://github.com/sengine-team/agent-practice-builds/blob/main/docs/manual.md) | For contributors to this repository, the optional Builds hook maps direct pytest calls to the project’s `just test` recipe. You can also run `just ci` directly. |
 
-For example, use `design-programmatic-interfaces` to decide what a client should do if its edit succeeds but the reply is lost. Honor the requested drawing format for the sequence diagram. For Mermaid, deliver Mermaid. For PlantUML, hand the exchange to Agentic Diagramming. If you already have a contract and just want a picture of it, start directly with Diagramming. See the [interface design handoff](plugin/skills/design-programmatic-interfaces/SKILL.md#hand-off-the-design).
+For example, use `design-programmatic-interfaces` to decide what a client should do if its edit succeeds but the reply is lost. Honor the requested drawing format for the sequence diagram. For Mermaid, deliver Mermaid. For PlantUML, hand the exchange to Agent Practice Diagramming. If you already have a contract and just want a picture of it, start directly with Diagramming. See “Hand off the design” in the [interface design skill](plugin/skills/design-programmatic-interfaces/SKILL.md).
 
 Licensed under the [Apache License 2.0](LICENSE).

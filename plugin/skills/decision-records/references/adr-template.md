@@ -21,11 +21,11 @@ Contributors can run the repo’s tests with just and the Python toolchain. Putt
 
 The commands for installing the plugin belong in its README. A later rename of the recipe can usually be explained in the commit.
 
-## Repositories using Agentic Sprawl ADR lint
+## Repositories using Agent Practice Sprawl ADR lint
 
 Use `docs/adr/NNNN-kebab-title.md` with a unique four-digit number, a valid calendar date, and one of `proposed`, `accepted`, `superseded`, or `rejected`. When replacing an earlier record, keep its original body, mark it `superseded`, and set `superseded_by: 0013` to the actual successor’s number. Check for numbering collisions when branches meet and update references after renumbering.
 
-If the project has explicitly decided to guard a retired implementation, give its rejected record the retired path globs and configure their matching Agentic Sprawl entry before removing the old module. For example, a rejected record at `docs/adr/0012-retire-exporter-loader.md` could declare:
+If the project has explicitly decided to guard a retired implementation, give its rejected record the retired path globs and configure their matching Agent Practice Sprawl entry before removing the old module. For example, a rejected record at `docs/adr/0012-retire-exporter-loader.md` could declare:
 
 ```yaml
 status: rejected
@@ -41,4 +41,4 @@ paths = ["src/gallery/plugins/**"]
 decision = "docs/adr/0012-retire-exporter-loader.md: the two built-in exporters cover the supported formats"
 ```
 
-Ordinary alternatives discussed in an accepted record need no path guard. Run `agentic-sprawl adr-lint` when the repo uses this check.
+Ordinary alternatives discussed in an accepted record need no path guard. Run `agent-practice-sprawl adr-lint` when the repo uses this check.

@@ -9,7 +9,7 @@ Use a drawing when placement, focus, or a sequence of events is easier to review
 
 Use the tool or format the caller requests. Otherwise follow the project’s convention, or choose a tool that can answer the question. The diagram types below describe what to show. A sequence can be drawn in Mermaid, PlantUML, or another supported tool.
 
-Agentic Diagramming owns PlantUML authoring and rendering. When PlantUML is chosen, give `agentic-diagramming:explain-with-plantuml` the reader’s question, the relevant evidence, and the requested artifact. Use `agentic-diagramming:illustrate-doc` for a specific passage or `agentic-diagramming:scan-diagrams` for an inventory. If the companion is unavailable and PlantUML is required, report the missing capability. If the format is open, use another available tool. Review the result against the design.
+Agent Practice Diagramming owns PlantUML authoring and rendering. When PlantUML is chosen, give `agent-practice-diagramming:explain-with-plantuml` the reader’s question, the relevant evidence, and the requested artifact. Use `agent-practice-diagramming:illustrate-doc` for a specific passage or `agent-practice-diagramming:scan-diagrams` for an inventory. If the companion is unavailable and PlantUML is required, report the missing capability. If the format is open, use another available tool. Review the result against the design.
 
 | Question | Artifact and route |
 | --- | --- |

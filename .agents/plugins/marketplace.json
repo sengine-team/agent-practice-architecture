@@ -1,11 +1,11 @@
 {
-  "name": "agentic-architecture-local",
+  "name": "agent-practice-architecture-local",
   "interface": {
-    "displayName": "Agentic Architecture"
+    "displayName": "Agent Practice Architecture"
   },
   "plugins": [
     {
-      "name": "agentic-architecture",
+      "name": "agent-practice-architecture",
       "source": {
         "source": "local",
         "path": "./plugin"

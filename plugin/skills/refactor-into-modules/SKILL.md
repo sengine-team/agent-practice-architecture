@@ -2,11 +2,11 @@
 name: refactor-into-modules
 description: Use when a working prototype or tangled code needs incremental refactoring into modules because workflows, rules, state, or side effects have unclear ownership.
 ---
-<!-- agentic-docs: ignore -->
+<!-- agent-practice-docs: ignore -->
 
 # Refactor into modules
 
-Move one cohesive responsibility at a time behind a boundary that can be tested through a public operation. Preserve the existing entry points and observable behavior while callers move. For a project using Agentic Sprawl, see [Agentic Sprawl refactoring checks](references/sprawl-refactoring.md).
+Move one cohesive responsibility at a time behind a boundary that can be tested through a public operation. Preserve the existing entry points and observable behavior while callers move. For a project using Agent Practice Sprawl, see [Agent Practice Sprawl refactoring checks](references/sprawl-refactoring.md).
 
 1. **Pick the target.** Start from a real change blocked by coupling, repeated changes across files, or findings from the project's structural checks. Use recent churn and available complexity measurements to narrow the search. Confirm the target against the actual workflow.
 2. **Trace a real workflow.** Start at its shipped entry points. Record each state write, transaction or commit point, external effect, error, and retry. Include configuration and older persisted data where relevant. Identify the specific coupling that makes the next change difficult.

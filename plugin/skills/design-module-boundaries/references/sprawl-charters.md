@@ -1,10 +1,10 @@
-# Agentic Sprawl charters and migrations
+# Agent Practice Sprawl charters and migrations
 
-Use this reference when the project has adopted Agentic Sprawl charters.
+Use this reference when the project has adopted Agent Practice Sprawl charters.
 
 ## Charter and contract example
 
-An invoicing app adds `billing`, `ledger` and `notify` beside `api`. Each gets a `[[module]]` charter with `name`, `paths`, `budget_lines` and `reason` as the `agentic-sprawl` skill shows, plus these keys for `notify`:
+An invoicing app adds `billing`, `ledger` and `notify` beside `api`. Each gets a `[[module]]` charter with `name`, `paths`, `budget_lines` and `reason` as the `agent-practice-sprawl` skill shows, plus these keys for `notify`:
 
 ```toml
 owns = "Sending invoice emails with bounded retry"
@@ -18,15 +18,15 @@ exceptions = [
 ]
 ```
 
-Only `api` and `billing` combine the lower modules: `billing` sets `may_import = ["ledger", "notify"]`, and `ledger` and `notify` each list `billing` in `consumers`. `agentic-sprawl rules generate` then writes the import-linter contracts. Import target: `notify -> ledger`, 1 today, 0 after step 3.
+Only `api` and `billing` combine the lower modules: `billing` sets `may_import = ["ledger", "notify"]`, and `ledger` and `notify` each list `billing` in `consumers`. `agent-practice-sprawl rules generate` then writes the import-linter contracts. Import target: `notify -> ledger`, 1 today, 0 after step 3.
 
 ## Import rules in the charter
 
-Every proposed charter fills `may_import`, `public`, `external` and `exceptions`. Leave none out. An empty value is a decision, and leaving a key out is a different decision. `capabilities` uses only the names the agentic-sprawl skill lists.
+Every proposed charter fills `may_import`, `public`, `external` and `exceptions`. Leave none out. An empty value is a decision, and leaving a key out is a different decision. `capabilities` uses only the names the agent-practice-sprawl skill lists.
 
-The agentic-sprawl skill owns what each key means, which findings it produces, and which commands write the rule files. Read the [Agentic Sprawl skill](https://github.com/sengine-team/agentic-sprawl/blob/master/skills/agentic-sprawl/SKILL.md) for the current charter fields and rule-generation command. Do not write a `[[boundary]]` command or a file under `.agentic-sprawl/rules/` by hand.
+The agent-practice-sprawl skill owns what each key means, which findings it produces, and which commands write the rule files. Read the [Agent Practice Sprawl skill](https://github.com/sengine-team/agent-practice-sprawl/blob/master/skills/agent-practice-sprawl/SKILL.md) for the current charter fields and rule-generation command. Do not write a `[[boundary]]` command or a file under `.agent-practice-sprawl/rules/` by hand.
 
-For each import the design removes, put a numeric target in the plan: the count today, the count after each step, and the step that reaches zero, such as `billing->notify: 3 today, 1 after step 2, 0 after step 4`. Use agentic-sprawl's `boundary-edges` count, keyed `a->b`.
+For each import the design removes, put a numeric target in the plan: the count today, the count after each step, and the step that reaches zero, such as `billing->notify: 3 today, 1 after step 2, 0 after step 4`. Use agent-practice-sprawl's `boundary-edges` count, keyed `a->b`.
 
 When a split moves code that imports other modules, edit each imported module's `consumers` in the same change: add the new module, and drop the old one when none of its remaining code imports that module. An importer the charter does not list can raise `refactor-due` on the imported module.
 
@@ -34,7 +34,7 @@ When a split moves code that imports other modules, edit each imported module's 
 
 Redesign a module when its scope has grown or shrunk past its charter. Start one when any of these holds:
 
-- `agentic-sprawl check --full --no-update` reports `refactor-due` for it.
+- `agent-practice-sprawl check --full --no-update` reports `refactor-due` for it.
 - Its `owns` sentence no longer describes its code.
 - A `module-capability` or `module-consumer` finding shows a capability or a consumer its charter does not list.
 - Its `budget_lines` has been raised more than once. Inspect the project’s config history with `git log --follow -p -- <config-file>`, including raises under an earlier module name.
@@ -69,4 +69,4 @@ Pick one operation for the module:
 - The old module's charter is gone, or re-chartered with an `owns` sentence that describes what is left.
 - No file is in two modules: no source file from `git ls-files` matches the `paths` of more than one module.
 - Each dated exception is removed, or a later plan holds the step that removes it.
-- `agentic-sprawl check --full --no-update` reports no new finding for the new modules, `refactor-due` included.
+- `agent-practice-sprawl check --full --no-update` reports no new finding for the new modules, `refactor-due` included.

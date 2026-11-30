@@ -8,7 +8,7 @@ def test_diagram_handoff() -> None:
         reference = SKILLS / name / "references" / "drawing-designs.md"
         text = reference.read_text(encoding="utf-8")
         for route in ("explain-with-plantuml", "illustrate-doc", "scan-diagrams"):
-            assert f"agentic-diagramming:{route}" in text, reference
+            assert f"agent-practice-diagramming:{route}" in text, reference
 
 
 def test_architecture_ships_eight_skills() -> None:
