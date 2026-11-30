@@ -2,7 +2,7 @@
 name: design-programmatic-interfaces
 description: Use when a human-facing application needs a supported API, CLI, library, or tool interface so scripts, agents, or another client can inspect, edit, preview, or resume the same domain work, such as a document, drawing, or scene.
 ---
-<!-- docgraph: ignore -->
+<!-- agentic-docs: ignore -->
 
 # Design programmatic interfaces
 

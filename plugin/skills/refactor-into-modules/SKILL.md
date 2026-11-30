@@ -2,7 +2,7 @@
 name: refactor-into-modules
 description: Use when a working prototype or tangled code needs incremental refactoring into modules because workflows, rules, state, or side effects have unclear ownership.
 ---
-<!-- docgraph: ignore -->
+<!-- agentic-docs: ignore -->
 
 # Refactor into modules
 

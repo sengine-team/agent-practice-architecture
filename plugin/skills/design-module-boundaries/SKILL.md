@@ -3,7 +3,7 @@ name: design-module-boundaries
 description: Use when a plan introduces or moves responsibility for behavior, authoritative state, or a public contract, including duplicated rules, hidden writes, new consumers, or dependency cycles, or when an existing module has outgrown or outlived its charter and needs a split, merge, extract, re-charter or retirement.
 ---
 
-<!-- docgraph: ignore -->
+<!-- agentic-docs: ignore -->
 
 # Design module boundaries
 

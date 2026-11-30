@@ -3,7 +3,7 @@ name: verify-user-flow
 description: Use when asked to verify a task through a web, native desktop, mobile, command-line, terminal, or other human interface, including tasks that must continue through a supported programmatic interface.
 ---
 
-<!-- docgraph: ignore -->
+<!-- agentic-docs: ignore -->
 
 # Verify a user flow
 

@@ -3,7 +3,7 @@ name: decision-records
 description: Use when asked to document or revisit an architecture decision, or when a lasting choice about interfaces, ownership, dependencies, or operating constraints has a rationale future maintainers could easily miss.
 ---
 
-<!-- docgraph: ignore -->
+<!-- agentic-docs: ignore -->
 
 # Decision records
 
@@ -11,7 +11,7 @@ Ask what a future maintainer might reasonably change, and what they would need t
 
 ## Check prior decisions
 
-Before reopening a choice or writing a record, use `docgraph:using-docgraph` in a project that uses DocGraph. Search for the affected responsibility or constraint and read the relevant decision and any successor. Check its status and whether the original constraint still applies. Otherwise, look in the project's decision log, ADRs, or linked design docs.
+Before reopening a choice or writing a record, use `agentic-docs:using-agentic-docs` in a project that uses Agentic Docs. Search for the affected responsibility or constraint and read the relevant decision and any successor. Check its status and whether the original constraint still applies. Otherwise, look in the project's decision log, ADRs, or linked design docs.
 
 Bring the applicable decision and its source back to the active design or plan. Reuse its rationale where it still applies. If the choice needs revisiting, explain what changed in that same workflow.
 
