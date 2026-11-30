@@ -47,4 +47,6 @@ Architecture works on its own. Its installer installs only this plugin. The skil
 | [Agentic Writing Code](https://github.com/sengine-team/agentic-writing-code) | Once a design is ready to implement, select the language or framework skill from the [implementation guide](plugin/skills/design-a-user-flow/references/implementation-skills.md), then run the target repository’s checks. |
 | [Agentic Builds](https://github.com/sengine-team/agentic-builds/blob/main/docs/manual.md) | For contributors to this repository, the optional Builds hook maps direct pytest calls to the project’s `just test` recipe. You can also run `just ci` directly. |
 
+For example, use `design-programmatic-interfaces` to decide what a client should do if its edit succeeds but the reply is lost. Use Agentic Diagramming to show that exchange in a sequence diagram. If you already have a contract and just want a picture of it, start directly with Diagramming. See the [interface design handoff](plugin/skills/design-programmatic-interfaces/SKILL.md#hand-off-the-design).
+
 Licensed under the [Apache License 2.0](LICENSE).
