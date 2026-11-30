@@ -20,7 +20,7 @@ In the action trace, name the domain operation behind each action that reads or 
 
 For flows spanning narrow and wide layouts, include a **Layout changes** entry for each affected region: wide placement → narrow destination → return action and retained state.
 
-When layout, focus, or a handoff is easier to review visually, include a wireframe or PlantUML diagram. Use the [drawing reference](references/drawing-designs.md) to choose the artifact and review a local render.
+When layout, focus, or a handoff is easier to review visually, include a wireframe or flow diagram in the caller’s preferred format. Use the [drawing reference](references/drawing-designs.md) to choose the artifact and review a local render.
 
 When using Salt, start from the [component recipes](examples/salt-patterns/README.md) and adapt a source file. The [Salt reference](references/salt-wireframes.md) covers controls that Salt cannot draw.
 

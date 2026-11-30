@@ -23,9 +23,9 @@ A fresh drawing client starts with a document ID, retrieves revision R with its 
 
 Use this skill to decide what a caller can rely on. For example, if an edit commits and the reply is lost, specify how the caller can recover its outcome. Capture that guarantee in the contract and its acceptance cases.
 
-When a picture would help someone review the guarantee, give `agentic-diagramming:explain-with-plantuml` one question, the relevant contract or trace, and the artifact you need. For the lost reply, ask for a sequence diagram showing the commit, the missing reply, and the caller’s recovery operation. Label proposed behavior as proposed. Diagramming returns the answer, editable source, rendered image when available, and render and inspection status. Check the result against the contract. If the picture exposes an undecided retry rule, resolve it in the interface design before updating the diagram.
+Use a diagram when the caller requests one or when seeing the exchange helps settle a contract question. For a lost reply, show which operation committed, which response went missing, and how the client recovers. A written contract can stand alone when it answers the question.
 
-If Diagramming is unavailable, use the [local drawing reference](references/drawing-designs.md). A written contract is sufficient when the sequence is clear and the caller has not requested a diagram.
+Honor the caller’s choice of drawing tool or format. For example, if they ask for Mermaid, deliver the sequence in Mermaid. Otherwise follow the project’s diagram convention. When PlantUML is chosen, hand the question and contract or trace to Agentic Diagramming to draw and render it. See the [drawing guide](references/drawing-designs.md) for the handoff. Check the picture against the contract and resolve any open retry rule in the interface design.
 
 Leave the implementer the operation contract, state owner, caller entry points, compatibility expectations, and acceptance cases. Hand off bindings, storage, protocol wiring, and test code to the applicable implementation guidance.
 

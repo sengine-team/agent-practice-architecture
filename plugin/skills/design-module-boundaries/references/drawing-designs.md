@@ -3,16 +3,18 @@ kind: process
 status: active
 ---
 
-# Draw wireframes and PlantUML diagrams
+# Choose a drawing tool and review the result
 
 Use a drawing when placement, focus, or a sequence of events is easier to review visually. Keep editable source in the project. Use the project's diagram location, or `docs/diagrams/` when it has no existing convention.
 
-If the project has Agentic Diagramming installed, pass the reader's question, the current design, and its source evidence to `agentic-diagramming:explain-with-plantuml`. Use `agentic-diagramming:illustrate-doc` for a specific passage or `agentic-diagramming:scan-diagrams` for an inventory. Return the resulting picture or recommendations to the current design. Otherwise, use the local routes below.
+Use the tool or format the caller requests. Otherwise follow the project’s convention, or choose a tool that can answer the question. The diagram types below describe what to show. A sequence can be drawn in Mermaid, PlantUML, or another supported tool.
+
+Agentic Diagramming owns PlantUML authoring and rendering. When PlantUML is chosen, give `agentic-diagramming:explain-with-plantuml` the reader’s question, the relevant evidence, and the requested artifact. Use `agentic-diagramming:illustrate-doc` for a specific passage or `agentic-diagramming:scan-diagrams` for an inventory. If the companion is unavailable and PlantUML is required, report the missing capability. If the format is open, use another available tool. Review the result against the design.
 
 | Question | Artifact and route |
 | --- | --- |
-| What fits on screen, and where do controls or panes go? | Start with [PlantUML Salt wireframes](salt-wireframes.md) for pane sketches and screen composites. Use plain SVG for precise placement and a local HTML/CSS prototype for responsive behavior. |
-| Where does a person or operation branch, retry, or hand off? | Use a PlantUML activity diagram. Label each branch with its condition and show where a retry rejoins the flow. |
+| What fits on screen, and where do controls or panes go? | Sketch the panes and controls. The [Salt wireframes](salt-wireframes.md) illustrate possible layouts. Use plain SVG for precise placement and a local HTML/CSS prototype for responsive behavior. |
+| Where does a person or operation branch, retry, or hand off? | Use an activity diagram. Label each branch with its condition and show where a retry rejoins the flow. |
 | In what order do people, clients, and services exchange messages? | Use a sequence diagram. Put the participants and messages in time order. Show responses and the branch or retry that changes the outcome. [PlantUML sequences](https://plantuml.com/sequence-diagram) |
 | Which system or module owns behavior? | Use a C4 view that names the owner and shows what crosses its boundary. |
 
@@ -23,6 +25,6 @@ If the project has Agentic Diagramming installed, pass the reader's question, th
 3. Give SVG a `viewBox`, readable text, and a title and description. Use editable text and shapes. Keep shortcuts and relationship notes near the affected controls.
 4. Render locally and open the output. Check legibility at the intended size, clipping, overlap, contrast, and whether the drawing matches the action and focus trace. For example, `rsvg-convert wireframe.svg -o /tmp/wireframe.png` renders a review preview. The official Excalidraw CLI is an optional export route for existing Excalidraw sources. [Excalidraw CLI](https://github.com/excalidraw/cli)
 
-## Render the PlantUML document
+## Review the diagram
 
-Follow the project's existing picture skills, includes, and output format. Use local files or bundled standard-library includes. Where the project has no format preference, run `plantuml -tsvg picture.puml`. Open the rendered diagram and check labels, arrow order, scope, and contrast. Document what the diagram shows and link it alongside its source. If a picture describes a proposal, identify it as such and name the behavior it is intended to explain.
+Open the result at its intended size. Check labels, arrow order, scope, and contrast. For project documentation, link the diagram alongside its editable source. Mark proposed behavior in the picture so readers can distinguish it from observed behavior.
