@@ -24,7 +24,7 @@ Only `api` and `billing` combine the lower modules: `billing` sets `may_import =
 
 Every proposed charter fills `may_import`, `public`, `external` and `exceptions`. Leave none out. An empty value is a decision, and leaving a key out is a different decision. `capabilities` uses only the names the agentic-sprawl skill lists.
 
-The agentic-sprawl skill owns what each key means, which findings it produces, and which commands write the rule files. Read its section "Import rules come from the charter", in the installed Agentic Sprawl documentation. Do not write a `[[boundary]]` command or a file under `.agentic-sprawl/rules/` by hand.
+The agentic-sprawl skill owns what each key means, which findings it produces, and which commands write the rule files. Read the [Agentic Sprawl skill](https://github.com/sengine-team/agentic-sprawl/blob/master/skills/agentic-sprawl/SKILL.md) for the current charter fields and rule-generation command. Do not write a `[[boundary]]` command or a file under `.agentic-sprawl/rules/` by hand.
 
 For each import the design removes, put a numeric target in the plan: the count today, the count after each step, and the step that reaches zero, such as `billing->notify: 3 today, 1 after step 2, 0 after step 4`. Use agentic-sprawl's `boundary-edges` count, keyed `a->b`.
 
@@ -37,8 +37,8 @@ Redesign a module when its scope has grown or shrunk past its charter. Start one
 - `agentic-sprawl check --full --no-update` reports `refactor-due` for it.
 - Its `owns` sentence no longer describes its code.
 - A `module-capability` or `module-consumer` finding shows a capability or a consumer its charter does not list.
-- Its `budget_lines` has been raised more than once. Count the raises as sprawl-audit's input 7 does, with `git log --follow -p -- agentic-sprawl.toml`, and add any raises made under an older name of the module.
-- sprawl-audit gives it the verdict `split`, `merge` or `promote`.
+- Its `budget_lines` has been raised more than once. Inspect the project’s config history with `git log --follow -p -- <config-file>`, including raises under an earlier module name.
+- A project architecture review recommends `split`, `merge` or `promote`.
 - It has almost no code or consumers left.
 
 Pick one operation for the module:

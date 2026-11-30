@@ -1,44 +1,50 @@
 # Agentic Architecture
 
-Agentic Architecture provides eight skills for designing and verifying user flows, programmatic interfaces, and module boundaries. It also covers refactoring, scope budgeting, and decision records. The skills include local drawing guidance and examples. If your project has Agentic Diagramming installed, use `agentic-diagramming:explain-with-plantuml` to answer a design question with a diagram.
+Use Agentic Architecture when a coding agent can start writing code before you know what the change should do. Its eight skills help you settle questions you can review before implementation. What happens when a user retries? Which module owns the saved state? How will you tell whether the finished feature works?
 
-On macOS, Linux, or inside a WSL distribution, clone this repository and run the command for your agent from the checkout root. Install the agent’s CLI in the same environment first.
+For example, ask your agent:
 
-```bash
-sh ./install.sh claude
+> Use design-a-user-flow to design a resumable file import. Show what happens if the import stops halfway and the user reopens it. Include what we should check in the running app.
+
+Review the proposed flow, its recovery steps, and any wireframe with your team. After implementation, ask the agent to use `verify-user-flow` to exercise the same task and report what it observed. You can use either skill on its own.
+
+## Get started
+
+From a checkout on macOS, Linux, or inside WSL, run the installer for the agent you use. For Codex:
+
+```sh
+git clone https://github.com/sengine-team/agentic-architecture.git
+cd agentic-architecture
 sh ./install.sh codex
-sh ./install.sh grok
-sh ./install.sh agy
 ```
 
-If you use `just`, `just install <agent>` runs the same installer. Each command installs for one agent. All four use the same skills under `plugin/`. Claude and Codex use this repository's marketplace manifests. Grok and Antigravity (`agy`) accept the plugin directory directly. Each CLI manages its own installed plugin.
+The installer uses the selected agent’s CLI. It also accepts `claude`, `grok`, and `agy` (Antigravity). For manual skill discovery, installation alternatives, or contributor checks, see the [manual](docs/manual.md).
 
-Use project instructions to supply keyboard conventions, budget limits, and approval rules. The Agentic Sprawl references apply when the project uses that tool. Browse the bundled [wireframe examples](plugin/skills/design-a-user-flow/examples/salt-patterns/README.md) or use PlantUML to render their sources.
+## Choose a skill
 
-## Use the skills with another agent
+| When you need to… | Ask for |
+| --- | --- |
+| Design a task, including errors, focus, and recovery | [design-a-user-flow](plugin/skills/design-a-user-flow/SKILL.md) |
+| Exercise a task in the running product and capture evidence | [verify-user-flow](plugin/skills/verify-user-flow/SKILL.md) |
+| Give scripts or other clients a supported API, CLI, or library interface | [design-programmatic-interfaces](plugin/skills/design-programmatic-interfaces/SKILL.md) |
+| Decide which module owns behavior, state, or a public contract | [design-module-boundaries](plugin/skills/design-module-boundaries/SKILL.md) |
+| Split existing code in steps while preserving caller behavior | [refactor-into-modules](plugin/skills/refactor-into-modules/SKILL.md) |
+| Implement a bounded change within an existing module | [work-within-a-module](plugin/skills/work-within-a-module/SKILL.md) |
+| Agree on the responsibilities, dependencies, and size a plan adds | [scope-budget](plugin/skills/scope-budget/SKILL.md) |
+| Preserve the reason for a decision a maintainer might revisit | [decision-records](plugin/skills/decision-records/SKILL.md) |
 
-If your agent supports `SKILL.md` discovery, register [plugin/skills](plugin/skills) as a skills directory using that agent’s instructions. If the agent expects individual skill folders in its own directory, copy the folders you want, including their references and examples. Keep their names and directory structure. Refresh the agent’s skill list and ask it to use a skill by name. Refresh copied folders when you update this checkout.
+For a concrete design example, browse the [wireframe gallery](plugin/skills/design-a-user-flow/examples/salt-patterns/README.md). Each entry pairs an editable source with its rendered diagram.
 
-For an agent with file access and no skill installer, open this checkout as its workspace and give it a prompt such as:
+## How the companion projects fit
 
-> Read `plugin/skills/design-a-user-flow/SKILL.md` and use it to design the sign-in flow. Open the references it calls for.
+Architecture works on its own. Its installer installs only this plugin. The skills describe when an agent should hand a task to an installed companion or use the project’s existing conventions.
 
-## Run the checks
+| Companion | When it helps |
+| --- | --- |
+| [Agentic Diagramming](https://github.com/sengine-team/agentic-diagramming) | Pass a design question and its source evidence to `agentic-diagramming:explain-with-plantuml`. Use `agentic-diagramming:illustrate-doc` for a passage or `agentic-diagramming:scan-diagrams` to find places a picture would help. Architecture also ships its own [drawing guide](plugin/skills/design-a-user-flow/references/drawing-designs.md). |
+| [Agentic Sprawl](https://github.com/sengine-team/agentic-sprawl/blob/master/skills/agentic-sprawl/SKILL.md) | In a project that tracks structural limits, use its module charters and measurements when budgeting a change or checking a refactor. See the [charter example](plugin/skills/design-module-boundaries/references/sprawl-charters.md). |
+| [Agentic Docs](https://github.com/sengine-team/agentic-docs/blob/master/docs/user-manual.md) | When a project uses Agentic Docs, `decision-records` directs the agent to find the prior decision, check its status, and bring its rationale back into the design. |
+| [Agentic Writing Code](https://github.com/sengine-team/agentic-writing-code) | Once a design is ready to implement, select the language or framework skill from the [implementation guide](plugin/skills/design-a-user-flow/references/implementation-skills.md), then run the target repository’s checks. |
+| [Agentic Builds](https://github.com/sengine-team/agentic-builds/blob/main/docs/manual.md) | For contributors to this repository, the optional Builds hook maps direct pytest calls to the project’s `just test` recipe. You can also run `just ci` directly. |
 
-Run `just ci` or `just check` to check packaged files and links and run the Python tests. The checks use Bash, Python 3, and uv. Use `just test -k NAME` for a focused pytest run or `just check-package` for the package checks alone.
-
-To use a custom scratch directory, set `BUILD_SCRATCH_ROOT` to an existing writable directory in an ignored `.env.just` at the checkout root.
-
-```dotenv
-BUILD_SCRATCH_ROOT=/path/to/build-scratch
-```
-
-Each check creates a private temporary directory under that root and locks it while running. This requires `flock`. Without a configured root, checks use the normal temporary directory. `just clean` reclaims completed, marked runs for this project across checkouts sharing the root. It skips active runs. uv keeps its own dependency cache.
-
-The test recipe opts in to the optional Agentic Builds plugin. From the checkout root, its hook suggests the equivalent `just test` command for direct pytest calls. For example, `just test -k 'diagram_handoff' -v` forwards the selector and verbosity flag. Contributors need only the recipe and its toolchain.
-
-The initial extraction is recorded in [ADR 0001](docs/adr/0001-standalone-agentic-architecture.md).
-
-## License
-
-Agentic Architecture is licensed under the [Apache License 2.0](LICENSE).
+Licensed under the [Apache License 2.0](LICENSE).
