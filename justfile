@@ -7,18 +7,7 @@ default:
 
 # Install this checkout for one agent (claude, codex, grok, or agy).
 install agent:
-    #!/bin/sh
-    set -eu
-    case "$1" in
-        claude) claude plugin install agentic-architecture --marketplace "$PWD" ;;
-        codex)
-            codex plugin marketplace add "$PWD"
-            codex plugin add agentic-architecture@agentic-architecture-local
-            ;;
-        agy) agy plugin install "$PWD/plugin" ;;
-        grok) grok plugin install "$PWD/plugin" ;;
-        *) echo 'Usage: just install {claude|codex|grok|agy}' >&2; exit 2 ;;
-    esac
+    @sh ./install.sh "$1"
 
 # Run both package checks.
 check: check-package test

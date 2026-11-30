@@ -2,16 +2,16 @@
 
 Agentic Architecture provides eight skills for designing and verifying user flows, programmatic interfaces, and module boundaries. It also covers refactoring, scope budgeting, and decision records. The skills include local drawing guidance and examples. If your project has Agentic Diagramming installed, use `agentic-diagramming:explain-with-plantuml` to answer a design question with a diagram.
 
-Clone `sengine-team/agentic-architecture`, then run the command for your agent from the checkout root. You'll need `just` and the agent's CLI.
+On macOS, Linux, or inside a WSL distribution, clone this repository and run the command for your agent from the checkout root. Install the agent’s CLI in the same environment first.
 
 ```bash
-just install claude
-just install codex
-just install grok
-just install agy
+sh ./install.sh claude
+sh ./install.sh codex
+sh ./install.sh grok
+sh ./install.sh agy
 ```
 
-Each command installs for one agent. All four use the same skills under `plugin/`. Claude and Codex use this repository's marketplace manifests. Grok and Antigravity (`agy`) accept the plugin directory directly. Each CLI manages its own installed plugin.
+If you use `just`, `just install <agent>` runs the same installer. Each command installs for one agent. All four use the same skills under `plugin/`. Claude and Codex use this repository's marketplace manifests. Grok and Antigravity (`agy`) accept the plugin directory directly. Each CLI manages its own installed plugin.
 
 Use project instructions to supply keyboard conventions, budget limits, and approval rules. The Agentic Sprawl references apply when the project uses that tool. Browse the bundled [wireframe examples](plugin/skills/design-a-user-flow/examples/salt-patterns/README.md) or use PlantUML to render their sources.
 
