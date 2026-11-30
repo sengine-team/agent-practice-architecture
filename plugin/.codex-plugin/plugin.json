@@ -1,0 +1,15 @@
+{
+  "name": "agentic-architecture",
+  "version": "0.2.0",
+  "description": "Design and verify interfaces, module boundaries, and user flows.",
+  "author": {
+    "name": "sengine-team"
+  },
+  "repository": "https://github.com/sengine-team/agentic-architecture",
+  "skills": "./skills/",
+  "license": "Apache-2.0",
+  "interface": {
+    "displayName": "Agentic Architecture",
+    "shortDescription": "Design and verify interfaces and module boundaries."
+  }
+}

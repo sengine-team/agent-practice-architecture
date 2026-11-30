@@ -1,0 +1,23 @@
+@startsalt
+title File intake and review before submit
+{+
+  {^"1 · Select scan files"
+    [Choose files] | or drop scans here
+    TIFF or PNG | *
+    scan-019.tif | Ready
+    scan-020.txt | Unsupported file type
+    [Replace scan-020.txt] | [Remove]
+  }
+  .
+  {^"2 · Check settings"
+    Scan source | 1 accepted file | [Change source]
+    Output naming | Sequential | [Change naming]
+  }
+  .
+  {^"3 · Submit"
+    Invalid files stay out of the import. | *
+    [Back] | [Import accepted scans]
+  }
+}
+caption Changing one answer preserves the other settings.
+@endsalt

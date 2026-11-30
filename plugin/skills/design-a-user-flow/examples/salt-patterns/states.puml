@@ -1,0 +1,24 @@
+@startsalt
+title Data and feedback states
+{+
+  {^"Results"
+    {#
+      <b>Scan</b> | <b>Page</b> | <b>Status</b>
+      018 | 1 | Ready
+      <b>019</b> | <b>1</b> | <b>Duplicate</b>
+      020 | 3 | Ready
+    }
+  } | . | {^"Actions"
+    [Inspect scan 019]
+    [Confirm and advance] (disabled)
+  }
+  .
+  {^"Alternate states"
+    <b>Loading</b> | Indexing scans…
+    <b>Empty</b> | No flagged scans | [Clear filters]
+    <b>Error</b> | Scan could not be read | [Retry]
+    <b>Complete</b> | Page number saved
+  }
+}
+caption Each feedback row is a separate state.
+@endsalt

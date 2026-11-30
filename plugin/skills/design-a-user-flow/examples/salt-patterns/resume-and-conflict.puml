@@ -1,0 +1,17 @@
+@startsalt
+title Resume an import and resolve a stale edit
+{+
+  {^"Import interrupted"
+    Import 042 | 18 of 24 scans saved
+    <b>Scan 019 needs attention.</b> | *
+    [View saved scans] | [Resume import]
+  }
+  .
+  {^"Your page number draft conflicts with a newer edit"
+    Draft page number | "2     "
+    Saved page number | 3 · revision 12
+    [Keep draft open] | [Use saved value] | [Review draft]
+  }
+}
+caption Reopen by import ID. Review the latest saved value before writing again.
+@endsalt

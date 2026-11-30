@@ -1,0 +1,40 @@
+---
+name: work-within-a-module
+description: Use when implementing a bounded change in an existing module and nearby callers, shared contracts, or generated files could expand the patch. For deciding module ownership or dependency direction, use design-module-boundaries.
+---
+<!-- docgraph: ignore -->
+
+# Work within a module
+
+Tie each edit to an authorized outcome. Identify the module by who owns its behavior and public interfaces, even when its files span directories.
+
+## Set the edit boundary
+
+Before writing, read the repository guidance and record the starting revision, if any, and relevant pre-existing changes. Identify editable files or path patterns, inspect-only references, and protected paths. Explicit exclusions take precedence over broad patterns. List the required behavior and companion edits, with a check for each outcome. Preserve existing work and identify your own changes if you edit a file that already has changes.
+
+When evidence reveals a necessary edit already within the user's authority, record the path and reason before editing it. Ask before expanding into another owner's scope, an explicit exclusion, or a new user-visible obligation. Continue independent work where possible. A failing check does not expand edit authority.
+
+## Order contract and consumer changes
+
+Name the authoritative definition, its owner, derived files, and affected consumers. Follow the repository's compatibility rules. Change the owning definition first, regenerate derived files, then update affected consumers and tests as appropriate. For components that land or release independently, specify which versions must coexist and the landing order that keeps each intermediate state usable. Include existing persisted data and clients in the compatibility checks.
+
+Use `design-module-boundaries` when ownership or dependency direction needs a design decision. Use `design-programmatic-interfaces` when defining or changing the public operation. Verify affected callers through the supported entry point.
+
+## Verify the patch and behavior
+
+Include a final patch check in the implementation plan. Compare the finished patch against the recorded boundary. Account for task commits, staged and unstaged changes, new files, deletions, and both paths of renames. Resolve uncertain attribution before claiming the patch is in scope.
+
+Run repository-native behavior and architecture checks for the affected relationships, such as dependency direction, private API access, cycles, and generated-contract drift. A patch can stay within editable paths and still violate a structural rule. If a targeted check is unavailable, inspect the affected dependencies and report what remains unverified.
+
+The final report has these parts, in order:
+
+- **Boundary:** the starting revision, editable paths, inspect-only references, and protected paths.
+- **Patch check:** each changed path from task commits, staged and unstaged changes, new files, deletions, and both paths of renames, each marked inside or outside the recorded boundary.
+- **Scope changes:** the path and reason for each edit added after the boundary was set.
+- **Outcomes:** each required outcome with its check result or evidence, and any relationship left unverified.
+
+For example, in a layered drawing app identify the document owner, pen and camera adapters, and public consumer tests before editing. Check that old drawings still load and retain their content. If a new client must resume editing, exercise the supported interface with the saved document ID and revision. Check the affected stroke and camera inputs, stale revision handling, and the preview's source revision. When both entry points support undo, verify that they share the same history rules.
+
+## Apply implementation guidance
+
+Load the implementation skill for the language, package tooling, and tests from [implementation skills](references/implementation-skills.md). That list also covers isolated worktrees.

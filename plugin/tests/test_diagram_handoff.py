@@ -1,0 +1,24 @@
+from pathlib import Path
+
+SKILLS = Path(__file__).resolve().parents[1] / "skills"
+
+
+def test_diagram_handoff() -> None:
+    for name in ("design-a-user-flow", "design-module-boundaries", "design-programmatic-interfaces"):
+        reference = SKILLS / name / "references" / "drawing-designs.md"
+        text = reference.read_text(encoding="utf-8")
+        for route in ("explain-with-plantuml", "illustrate-doc", "scan-diagrams"):
+            assert f"agentic-diagramming:{route}" in text, reference
+
+
+def test_architecture_ships_eight_skills() -> None:
+    assert {path.parent.name for path in SKILLS.glob("*/SKILL.md")} == {
+        "decision-records",
+        "design-a-user-flow",
+        "design-module-boundaries",
+        "design-programmatic-interfaces",
+        "refactor-into-modules",
+        "scope-budget",
+        "verify-user-flow",
+        "work-within-a-module",
+    }

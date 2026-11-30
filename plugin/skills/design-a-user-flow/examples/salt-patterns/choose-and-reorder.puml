@@ -1,0 +1,23 @@
+@startsalt
+title Searchable choice, thumbnails, and range
+{+
+  {^"Find a collection · suggestions open"
+    "Arc                 " | *
+    <b>Archive</b> | Active suggestion
+    Archive backlog | .
+  }
+  .
+  {^"Scan strip · keyboard reorder"
+    {+ 018 } | {+ <b>019 selected</b> } | {+ 020 }
+    [Move earlier] | [Move later] | .
+    Scan 019 moved to position 2 of 3. | * | *
+  }
+  .
+  {^"Scan range"
+    First scan | "018   " | Last scan | "021   "
+    <b>018</b> | Included scans | * | <b>021</b>
+    [Apply range] | * | * | *
+  }
+}
+caption Reorder preserves focus on the moved scan. Range values also have direct fields.
+@endsalt

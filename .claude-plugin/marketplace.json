@@ -1,0 +1,13 @@
+{
+  "name": "agentic-architecture-local",
+  "owner": {
+    "name": "sengine-team"
+  },
+  "plugins": [
+    {
+      "name": "agentic-architecture",
+      "source": "./plugin"
+    }
+  ],
+  "description": "Skills for software design, verification, and scope budgeting."
+}

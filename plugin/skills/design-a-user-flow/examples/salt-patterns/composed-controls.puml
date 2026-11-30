@@ -1,0 +1,35 @@
+@startsalt
+title Controls composed from simple primitives
+{+
+  {^"Card and status"
+    <b>Scan 019</b> | <b>Duplicate</b>
+    Page 1 · Archive | *
+    [Inspect] | *
+  } | . | {^"Switch and segmented choice"
+    Auto-save | [Off] | <b>On</b>
+    View | <b>Table</b> | [Grid]
+  }
+  .
+  {^"Progress and skeleton"
+    <b>Indexing scans</b> | 50 percent
+    {# <b>Done</b> | <b>Done</b> | Pending | Pending } | *
+    Loading result rows… | *
+    {# Scan ---- | Page ---- | Status ---- } | *
+  } | . | {^"Pagination and splitter"
+    [Previous] | <b>2 of 8</b> | [Next]
+    Results | [Resize] | Inspector
+    Resize divider between panes | * | *
+  }
+  .
+  {^"Notification and snackbar"
+    <b>Page saved</b> | Scan 019 updated | [Dismiss]
+    Scan removed | [Undo] | *
+  } | . | {^"Command palette"
+    "Find a command           " | *
+    <b>Open scan</b> | Enter
+    Show flagged scans | .
+    Close palette | Esc
+  }
+}
+caption Each group is a separate wireframe pattern.
+@endsalt

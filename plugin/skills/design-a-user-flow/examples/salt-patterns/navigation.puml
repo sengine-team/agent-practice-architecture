@@ -1,0 +1,20 @@
+@startsalt
+title Navigation and page composition
+{+
+  {* Project | View | Help }
+  {/ <b>Pages</b> | Collections | Settings }
+  .
+  {^"Navigation tree"
+    {T
+      + Project
+      ++ Sources
+      ++ <b>Page order</b>
+      ++ Output
+    }
+  } | . | {^"Page order"
+    <b>Select a scan to inspect it.</b>
+    [Open selected scan]
+  }
+}
+caption Selected navigation and keyboard focus are separate states.
+@endsalt

@@ -1,0 +1,22 @@
+---
+name: refactor-into-modules
+description: Use when a working prototype or tangled code needs incremental refactoring into modules because workflows, rules, state, or side effects have unclear ownership.
+---
+<!-- docgraph: ignore -->
+
+# Refactor into modules
+
+Move one cohesive responsibility at a time behind a boundary that can be tested through a public operation. Preserve the existing entry points and observable behavior while callers move. For a project using Agentic Sprawl, see [Agentic Sprawl refactoring checks](references/sprawl-refactoring.md).
+
+1. **Pick the target.** Start from a real change blocked by coupling, repeated changes across files, or findings from the project's structural checks. Use recent churn and available complexity measurements to narrow the search. Confirm the target against the actual workflow.
+2. **Trace a real workflow.** Start at its shipped entry points. Record each state write, transaction or commit point, external effect, error, and retry. Include configuration and older persisted data where relevant. Identify the specific coupling that makes the next change difficult.
+3. **Capture behavior before moving it.** Run existing checks and add focused characterization where they are missing. Cover the normal path and the failure modes the seam touches, including partial effects, retries, inputs, outputs, and ordering. Use the real caller entry points where practical. Record known defects and agree separately on intentional behavior changes.
+4. **Choose a seam.** Use `design-module-boundaries` to record the owner, invariant, allowed dependency edges, and smallest contract for the next slice. Split by the rules and state that change together. Use an existing abstraction when it fits. Extracting a helper is enough when it solves the coupling. Add a module or adapter when it gives the responsibility a useful boundary. Apply the deletion test to each new module and write the answer in the plan: if deleting the module would spread its complexity across its callers, it earns its place; if callers would barely change, fold it into them. One adapter is a hypothetical seam, two is a real one: add an interface only when a second implementation or caller exists.
+5. **Redirect one slice.** Use `work-within-a-module` and the matching skill from [implementation skills](references/implementation-skills.md). Keep the old entry point as a thin adapter where callers need compatibility. Move the rule and its authority together so two paths cannot write or enforce it independently. Migrate callers in an order that keeps each intermediate state usable. Give temporary adapters a removal condition.
+6. **Prove behavior and structure.** Run the baseline and focused checks after each slice. Confirm callers use the agreed public contract and former writers cannot bypass it. Remove the superseded path once compatibility checks support removal.
+7. **Check the finish criteria.** Stop when the agreed responsibility has one owner, intended callers have moved, and the behavior and dependency checks pass. Record remaining coupling and temporary exceptions.
+8. **Review scope before expanding.** If a slice needs work outside the agreed budget, update the plan and follow the project's approval process.
+
+## Example: save an order from CLI and web
+
+Characterize both adapters, including validation failure and a notification retry after the order is saved. Capture exit or HTTP status, response shape, order ID, stored rows, and notification attempts. Keep parsing and presentation in the adapters. Give the save operation ownership of order invariants, the ID and commit policy, and the boundary at which notification work begins. Keep the existing transaction and retry mechanism through the extraction. Reuse the same save operation from each caller, then check both public paths and confirm the old code can no longer create a second write path.

@@ -1,0 +1,21 @@
+@startsalt
+title Folder selection and access recovery
+{+
+  {^"Choose a scan folder"
+    Location | Scans / Sample volume
+    {T
+      + Scans
+      ++ <b>Sample volume</b>
+      + Exports
+    } | *
+    [Cancel] | [Choose folder]
+  }
+  .
+  {^"Access denied"
+    <b>Cannot read Sample volume.</b> | *
+    Your current scan selection is still saved. | *
+    [Choose another folder] | [Retry access]
+  }
+}
+caption Open the system picker from Choose folder. On return, restore focus to that action.
+@endsalt

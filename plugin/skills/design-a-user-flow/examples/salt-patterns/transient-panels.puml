@@ -1,0 +1,31 @@
+@startsalt
+title Drawers, popovers, and viewport overlays
+{+
+  {^"Collection drawer · open"
+    <b>Collections</b> | [Close]
+    "Search collections        " | *
+    <b>Archive</b> | *
+    Reference | *
+  } | . | {^"View picker · expanded"
+    [Review scans] | *
+    <b>Available views</b> | *
+    Import files | .
+    <b>Review scans</b> | Current
+    Export | .
+  }
+  .
+  {^"Scan viewport"
+    [Zoom out] | 100 percent | [Zoom in] | [Fit]
+    {+
+      Scan 019 · overlay region shown schematically
+      .
+      .
+    } | * | * | *
+    Selection: page number region | * | * | *
+  }
+  {^"Tooltip · shown"
+    [Fit] | Fit scan to viewport
+  }
+}
+caption Panel placement is schematic. Specify anchor, dismissal, and focus return in the flow.
+@endsalt

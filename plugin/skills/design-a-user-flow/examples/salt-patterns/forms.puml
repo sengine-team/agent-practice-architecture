@@ -1,0 +1,23 @@
+@startsalt
+title Forms, filters, and decisions
+{+
+  {^"Filters"
+    Search | "Page or scan number     " | [Apply]
+    Collection | ^All collections^ | [Clear]
+    [X] Flagged only | * | *
+  }
+  .
+  {^"Edit page number"
+    Scan | 019
+    Page | "2        "
+    Source | (X) Manual | () Auto-detected
+    [Cancel] | [Save] | .
+  }
+  .
+  {^"Confirm page order"
+    <b>Lock the current page order?</b> | *
+    [Cancel] | [Confirm and advance]
+  }
+}
+caption Dialog: Escape cancels. Return focus to the opener.
+@endsalt

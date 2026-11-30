@@ -1,0 +1,18 @@
+@startsalt
+title Hierarchical batch selection
+{+
+  {^"2 scans selected"
+    Scope: Archive only | [Clear selection] | [Mark for review]
+  }
+  .
+  {T#
+    + Item | Selection | Review state
+    + <b>Archive</b> | Partial · 2 of 3 | Mixed
+    ++ Scan 018 | [X] | Ready
+    ++ Scan 019 | [X] | Duplicate
+    ++ Scan 020 | [] | Ready
+    + Reference | [] | Not selected
+  }
+}
+caption Keep expansion, row focus, and selection separate.
+@endsalt

@@ -1,0 +1,26 @@
+@startsalt
+title Batch review and inline editing
+{+
+  {^"Two scans selected"
+    [Clear selection] | [Assign collection] | [Mark for review]
+    Scope: 2 selected on this page | * | *
+  }
+  .
+  {#
+    Select | Scan | Page ^ | Collection | Status
+    [X] | 018 | 1 | Archive | Ready
+    [X] | <b>019</b> | "2    " | Archive | Editing page number
+    [] | 020 | 3 | Archive | Ready
+  }
+  {^"Edit scan 019"
+    Keep arrows in the field while editing. | *
+    [Cancel edit] | [Save page number]
+  }
+  .
+  {^"Partial batch outcome"
+    1 updated. Scan 019 needs a valid page number. | *
+    [Review failed scan] | [Dismiss]
+  }
+}
+caption After inline save or cancel, return to the edited cell.
+@endsalt
