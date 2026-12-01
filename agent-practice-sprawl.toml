@@ -1,0 +1,32 @@
+[growth]
+mode = "observe"
+dup_min_lines = 8
+source = ["**/*.sh", "scripts/*", "plugin/tests/*.bash"]
+tests = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
+generated = []
+vendor = []
+
+[hygiene]
+require_files = ["AGENTS.md"]
+pytest_timeout = true
+max_unpushed_commits = 30
+
+[[module]]
+name = "tests"
+paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
+budget_lines = 81
+reason = "Set by agent-practice-sprawl init 2026-12-01: current size plus 15%. Owner to review."
+
+[[module]]
+name = "installer"
+paths = ["install.sh"]
+owns = "Install this checkout as a plugin for one chosen agent CLI."
+budget_lines = 50
+reason = "Routes one install command to the chosen agent's CLI. Owner to review."
+
+[[module]]
+name = "build-scratch"
+paths = ["scripts/*"]
+owns = "Run checks in marked scratch space and reclaim finished runs."
+budget_lines = 65
+reason = "Runs tests in marked scratch and reclaims finished runs, per Agent Practice Builds. Owner to review."
