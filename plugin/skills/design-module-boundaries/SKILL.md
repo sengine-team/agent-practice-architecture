@@ -27,6 +27,38 @@ When an existing working prototype needs these boundaries introduced incremental
 
 The document module owns contents, revisions, edit rules, and undo history, and both UI gesture handling and API handlers call its edit contract. Its focused test applies a transform through that contract with a controlled store, then submits an edit against the old revision and asserts a conflict with no state change. The [worked example](references/worked-example-drawing.md#module-boundaries) adds the preview service, shared undo, and older-drawing checks.
 
+## When two repositories use the same recipe name
+
+Should a shared build hook suggest `just test` whenever it sees `pytest`? Agent Practice Architecture and Agent Practice Diagramming both have a recipe named `test`. Architecture forwards arguments to pytest. Diagramming forwards them to ShellSpec and supports a different filter syntax. Inspect both callers before treating the shared name as a contract.
+
+Give the consuming project ownership of the mapping. Architecture declares `# agent-practice-builds: pytest` directly above its variadic test recipe. The Builds hook reads that declaration and suggests a command. The recipe owns argument forwarding and execution. This costs adopters one annotation. Inferring the mapping from the recipe name would send pytest arguments to ShellSpec in Diagramming.
+
+To reproduce the case, start in the Architecture checkout root with the Builds and Diagramming checkouts beside it under their repository names. Use a POSIX shell and Python 3.10 or newer for the hook. Running the suggested test also requires Bash, just, and uv with access to pytest. If the checkout configures `BUILD_SCRATCH_ROOT`, it needs a writable scratch directory and `flock`.
+
+Send the same command as a tool event from each directory. The hook reads one JSON event on standard input. This runs the hook directly without installing a plugin or starting an agent.
+
+```sh
+hook="$PWD/../agent-practice-builds/plugin/hooks/remind.py"
+for dir in . plugin/tests ../agent-practice-diagramming
+do
+    printf '%s\n' "$dir"
+    (cd "$dir" && python3 "$hook" <<'EVENT'
+{"tool_input":{"cmd":"pytest -k 'diagram_handoff or eight_skills'"}}
+EVENT
+    ) || exit 1
+done
+```
+
+Compare the hook output below each directory label with the table. Run the suggested command separately from the Architecture root.
+
+| Working directory | Input | Expected observation |
+| --- | --- | --- |
+| Architecture checkout root | `pytest -k 'diagram_handoff or eight_skills'` | The hook suggests `just test -k 'diagram_handoff or eight_skills'`. Run it separately and both selected tests pass. |
+| Architecture's `plugin/tests` | Same input | No suggestion. Looking up a parent recipe could change the meaning of relative test paths. |
+| Diagramming checkout root | Same input | No suggestion. The unannotated ShellSpec recipe remains available to its own callers. |
+
+For an optional integration, include a real project that declines it and name the expected behavior there. A passing opted-in case alone would also pass if the hook guessed from the recipe name.
+
 ## Redesign an existing module
 
 Revisit the boundary when responsibility shifts, callers bypass it, or a change routinely crosses several modules. Decide whether to split, merge, extract, redefine, or retire the boundary. Record the before and after ownership, file moves, permitted dependencies, and the sequence for removing temporary exceptions.

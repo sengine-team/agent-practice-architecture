@@ -13,11 +13,11 @@ sh ./install.sh agy
 
 If you use `just`, `just install <agent>` runs the same installer. Each command installs for one agent. All four use the same skills under `plugin/`. Claude and Codex use this repository's marketplace manifests. Grok and Antigravity (`agy`) accept the plugin directory directly. Each CLI manages its own installed plugin.
 
-Use project instructions to supply keyboard conventions, budget limits, and approval rules. The Agent Practice Sprawl references apply when the project uses that tool. Browse the bundled [wireframe examples](../plugin/skills/design-a-user-flow/examples/salt-patterns/README.md) or use PlantUML to render their sources.
+Use project instructions to supply keyboard conventions, budget limits, and approval rules. The Agent Practice Sprawl references apply when the project uses that tool. Install Agent Practice Diagramming to draw the pictures the design skills call for.
 
 ## Use the skills with another agent
 
-If your agent supports `SKILL.md` discovery, register [plugin/skills](../plugin/skills) as a skills directory using that agent’s instructions. If the agent expects individual skill folders in its own directory, copy the folders you want, including their references and examples. Keep their names and directory structure. Refresh the agent’s skill list and ask it to use a skill by name. Refresh copied folders when you update this checkout.
+If your agent supports `SKILL.md` discovery, register [plugin/skills](../plugin/skills) as a skills directory using that agent’s instructions. If the agent expects individual skill folders in its own directory, copy all eight folders from that directory into the same discovery directory. Keep their names, references, and examples together. For example, module design links to the decision record and scope budget skills when a proposed change moves ownership. Refresh the agent’s skill list and ask it to use a skill by name. Refresh copied folders when you update this checkout.
 
 For an agent with file access and no skill installer, open this checkout as its workspace and give it a prompt such as:
 

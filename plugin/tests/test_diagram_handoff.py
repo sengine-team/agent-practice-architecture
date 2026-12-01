@@ -9,6 +9,8 @@ def test_diagram_handoff() -> None:
         text = reference.read_text(encoding="utf-8")
         for route in ("explain-with-plantuml", "illustrate-doc", "scan-diagrams"):
             assert f"agent-practice-diagramming:{route}" in text, reference
+        for tool in ("plantuml -", "rsvg-convert", "Salt", "Mermaid", "Excalidraw", "viewBox"):
+            assert tool not in text, f"{reference} names drawing tool {tool!r}"
 
 
 def test_architecture_ships_eight_skills() -> None:

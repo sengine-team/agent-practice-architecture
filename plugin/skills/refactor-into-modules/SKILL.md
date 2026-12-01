@@ -20,3 +20,19 @@ Move one cohesive responsibility at a time behind a boundary that can be tested 
 ## Example: save an order from CLI and web
 
 Characterize both adapters, including validation failure and a notification retry after the order is saved. Capture exit or HTTP status, response shape, order ID, stored rows, and notification attempts. Keep parsing and presentation in the adapters. Give the save operation ownership of order invariants, the ID and commit policy, and the boundary at which notification work begins. Keep the existing transaction and retry mechanism through the extraction. Reuse the same save operation from each caller, then check both public paths and confirm the old code can no longer create a second write path.
+
+## Worked example for an installer with several backends
+
+Suppose a change to marketplace registration prompts a proposal to extract all four branches of this plugin's installer. Start with the caller's contract. A contributor can invoke `install.sh` from outside the checkout, and a failed registration must stop the Codex branch before it attempts installation.
+
+Characterize the existing script with recording stand-ins for the agent CLIs at the front of `PATH`. Have each stand-in record its arguments separately so paths containing spaces remain distinguishable. Run these cases from a different working directory.
+
+| Input | Expected calls and exit |
+| --- | --- |
+| Unknown agent | Usage on standard error, exit 2, no agent calls. |
+| Codex, registration exits 17 | One marketplace-add call with the checkout path, exit 17, no plugin-add call. |
+| Codex, registration succeeds | Marketplace add, then plugin add with the marketplace-qualified name. Return the final command's status. |
+| Claude | One plugin-install call with the plugin name and `--marketplace` followed by the checkout path. Return its status. |
+| Grok or Antigravity | One plugin-install call to the selected CLI with the absolute plugin directory as one argument. Return its status. |
+
+If only Codex registration changes, keep the public script and isolate that two-command sequence first. A common registration step looks tidy but would introduce an extra operation for the direct installers. Run the same traces before and after the move. A second recorded call after exit 17 exposes a behavior change even if every successful installation still follows the expected path.

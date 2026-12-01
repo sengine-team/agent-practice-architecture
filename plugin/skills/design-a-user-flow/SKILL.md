@@ -20,9 +20,31 @@ In the action trace, name the domain operation behind each action that reads or 
 
 For flows spanning narrow and wide layouts, include a **Layout changes** entry for each affected region: wide placement → narrow destination → return action and retained state.
 
-When layout, focus, or a handoff is easier to review visually, include a wireframe or flow diagram in the caller’s preferred format. Use the [drawing reference](references/drawing-designs.md) to choose the artifact and review a local render.
+When layout, focus, or a handoff is easier to review visually, include a wireframe or flow diagram. The [drawing reference](references/drawing-designs.md) says what the picture must show and how to hand it to Agent Practice Diagramming, which chooses the tool and draws it.
 
-When using Salt, start from the [component recipes](examples/salt-patterns/README.md) and adapt a source file. The [Salt reference](references/salt-wireframes.md) covers controls that Salt cannot draw.
+## Keyboard reorder at the end of a list
+
+A strip of scans lets the user move the selected scan earlier or later. Start with scans 018, 020, 019 in that order. Give 019 selection and keyboard focus. Only the selected scan is in the strip's Tab sequence, followed by the available Move buttons.
+
+Choose where focus goes after the move. Keeping it on **Move earlier** saves a Tab press for repeated moves, but that button becomes unavailable at the first position. For this strip, return focus to scan 019 by its stable ID after each move. Following its old position would transfer focus to a different scan. Leave selection on 019 and expose the new position in a status message.
+
+| Keyboard action | Expected order | Focus and feedback |
+| --- | --- | --- |
+| Tab to **Move earlier**, then Enter | 018, 019, 020 | Focus returns to 019. Status reads “Scan 019 moved to position 2 of 3.” |
+| Repeat Tab, Enter | 019, 018, 020 | Focus returns to 019. Status reports position 1 of 3. **Move earlier** is disabled. |
+| Tab once | 019, 018, 020 | Focus reaches **Move later**. Traversal leaves the order intact. |
+
+In the running product, inspect the focused item after the list redraws and verify that the order and selection agree. Check spoken feedback with the target assistive technology. A visible status message alone establishes only its text.
+
+## Find an interrupted import after relaunch
+
+An import of three files stops after A saves. B needs a replacement source, and C is waiting. The user closes the app and starts the next session on the library screen, with no import ID or deep link.
+
+1. The user opens **Recent imports** and chooses the interrupted row for import 042. Showing the status and saved count in the library costs a row, but a returning user finds the job without remembering its ID.
+2. The detail view shows one of three saved. **View saved scans** lists A once. The user selects B and chooses its replacement source.
+3. The user chooses **Resume import**. Reopened from Recent imports, the finished job holds three saved files, one each for A, B, and C. A keeps its original saved item ID, which shows the resume did not replace it.
+
+Give the verifier this fixture, the entry route, and the expected count and IDs.
 
 ## Drawing example
 

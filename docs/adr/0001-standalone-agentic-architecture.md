@@ -18,3 +18,5 @@ The design and diagramming skills have different purposes. The design skills als
 ## Decision outcome
 
 Distribute the architecture skills as a standalone plugin. Ship the drawing references and examples with the design skills. When Agentic Diagramming is installed, the architecture skills can hand off work to it. Project instructions supply conventions, paths, and approval thresholds. The plugin includes optional Agentic Sprawl guidance. Claude and Codex install through marketplace manifests. Grok and Antigravity install directly from the plugin directory.
+
+The clause shipping drawing references and examples with the design skills is replaced by [0002](0002-diagramming-owns-drawing.md).
