@@ -4,13 +4,18 @@ SKILLS = Path(__file__).resolve().parents[1] / "skills"
 
 
 def test_diagram_handoff() -> None:
-    for name in ("design-a-user-flow", "design-module-boundaries", "design-programmatic-interfaces"):
-        reference = SKILLS / name / "references" / "drawing-designs.md"
-        text = reference.read_text(encoding="utf-8")
-        for route in ("explain-with-plantuml", "illustrate-doc", "scan-diagrams"):
-            assert f"agent-practice-diagramming:{route}" in text, reference
-        for tool in ("plantuml -", "rsvg-convert", "Salt", "Mermaid", "Excalidraw", "viewBox"):
-            assert tool not in text, f"{reference} names drawing tool {tool!r}"
+    reference = SKILLS / "design-a-user-flow" / "references" / "drawing-designs.md"
+    text = reference.read_text(encoding="utf-8")
+    for route in ("explain-with-plantuml", "illustrate-doc", "scan-diagrams"):
+        assert f"agent-practice-diagramming:{route}" in text, reference
+    for tool in ("plantuml -", "rsvg-convert", "Salt", "Mermaid", "Excalidraw", "viewBox"):
+        assert tool not in text, f"{reference} names drawing tool {tool!r}"
+
+
+def test_drawing_skills_link_the_one_drawing_reference() -> None:
+    for name in ("design-module-boundaries", "design-programmatic-interfaces"):
+        text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+        assert "](../design-a-user-flow/references/drawing-designs.md)" in text, name
 
 
 def test_architecture_ships_eight_skills() -> None:

@@ -37,4 +37,4 @@ For example, in a layered drawing app identify the document owner, pen and camer
 
 ## Apply implementation guidance
 
-Load the implementation skill for the language, package tooling, and tests from [implementation skills](references/implementation-skills.md). That list also covers isolated worktrees.
+Load the implementation skill for the language, package tooling, and tests from [implementation skills](../design-a-user-flow/references/implementation-skills.md). That list also covers isolated worktrees.

@@ -1,0 +1,53 @@
+@startuml gate
+' Question: what does `just ci` check, and which parts of the repository does each step read?
+' Sources: justfile (ci, check, check-package, test, check-docs, agent-practice-sprawl);
+' plugin/tests/run.bash; plugin/tests/test_diagram_handoff.py; pytest.ini; agent-practice-docs.toml;
+' agent-practice-sprawl.toml; scripts/with-build-scratch. Checked 2026-12-01.
+skinparam defaultFontName Helvetica
+skinparam shadowing false
+skinparam ArrowColor #555555
+skinparam ArrowFontSize 12
+skinparam rectangle {
+  BackgroundColor #E8F0FB
+  BorderColor #1168BD
+  RoundCorner 12
+}
+skinparam folder {
+  BackgroundColor #F4F4F4
+  BorderColor #888888
+}
+skinparam file {
+  BackgroundColor #F4F4F4
+  BorderColor #888888
+}
+hide stereotype
+left to right direction
+
+rectangle "**just ci**\nruns just check:\n//runs the four steps in order;//\n//the first failure stops the gate//" as ci
+
+rectangle "**1. check-package**\nbash plugin/tests/run.bash\n//eight SKILL.md files, shared references,//\n//no duplicate references, links resolve//" as pkg
+rectangle "**2. test**\nuv run pytest\n//Python tests under plugin/tests///" as test
+rectangle "**3. check-docs**\nagent-practice-docs reindex\nagent-practice-docs check --strict" as docs
+rectangle "**4. agent-practice-sprawl**\nagent-practice-sprawl check --no-update" as sprawl
+
+folder "plugin/skills/\n(the shipped package)" as skills
+folder "plugin/tests/\n+ pytest.ini" as tests
+file "Markdown docs such as README.md\nand docs/**/*.md, as set in\nagent-practice-docs.toml" as md
+file "agent-practice-sprawl.toml\n.agent-practice-sprawl/baseline.json\n(modules: installer, build-scratch, tests)" as limits
+rectangle "scripts/with-build-scratch\n//private, locked TMPDIR when//\n//BUILD_SCRATCH_ROOT is set//" as scratch
+
+ci --> pkg
+ci --> test
+ci --> docs
+ci --> sprawl
+pkg -[hidden]right-> test
+test -[hidden]right-> docs
+docs -[hidden]right-> sprawl
+pkg --> skills : checks
+pkg ..> scratch : runs inside
+test --> tests : runs
+test ..> scratch : runs inside
+test --> skills : reads
+docs --> md : indexes and checks
+sprawl --> limits : compares growth with
+@enduml

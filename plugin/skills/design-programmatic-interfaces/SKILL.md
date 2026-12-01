@@ -17,7 +17,7 @@ Give the UI and programmatic clients the same domain operations. Choose an expos
 
 ## Example interface for a drawing app
 
-A fresh drawing client starts with a document ID, retrieves revision R with its layer and object IDs, and edits in a declared coordinate space. A pen gesture in the UI commits through the same stroke operation, and an edit against a stale base revision returns a conflict. The [worked example](references/worked-example-drawing.md#programmatic-interface) adds units, pressure and time samples, preview framing, and the cross-surface tests.
+A fresh drawing client starts with a document ID, retrieves revision R with its layer and object IDs, and edits in a declared coordinate space. A pen gesture in the UI commits through the same stroke operation, and an edit against a stale base revision returns a conflict. The [worked example](../design-a-user-flow/references/worked-example-drawing.md#programmatic-interface) adds units, pressure and time samples, preview framing, and the cross-surface tests.
 
 ## Hand off the design
 
@@ -25,10 +25,10 @@ Use this skill to decide what a caller can rely on. For example, if an edit comm
 
 Use a diagram when the caller requests one or when seeing the exchange helps settle a contract question. For a lost reply, show which operation committed, which response went missing, and how the client recovers. A written contract can stand alone when it answers the question.
 
-Hand the question, the contract or trace, and any format the caller asked for to Agent Practice Diagramming. It chooses the tool and draws the picture. The [drawing reference](references/drawing-designs.md) lists what to send. Check the picture against the contract and resolve any open retry rule in the interface design.
+Hand the question, the contract or trace, and any format the caller asked for to Agent Practice Diagramming. It chooses the tool and draws the picture. The [drawing reference](../design-a-user-flow/references/drawing-designs.md) lists what to send. Check the picture against the contract and resolve any open retry rule in the interface design.
 
 Leave the implementer the operation contract, state owner, caller entry points, compatibility expectations, and acceptance cases. Hand off bindings, storage, protocol wiring, and test code to the applicable implementation guidance.
 
 Return the contract's acceptance cases through the [active planner handoff](../design-a-user-flow/SKILL.md#hand-off-the-design).
 
-Use `design-module-boundaries` for ownership across modules, and `design-a-user-flow` and `verify-user-flow` for human task design and acceptance evidence. Load the implementation skill for the language from [implementation skills](references/implementation-skills.md).
+Use `design-module-boundaries` for ownership across modules, and `design-a-user-flow` and `verify-user-flow` for human task design and acceptance evidence. Load the implementation skill for the language from [implementation skills](../design-a-user-flow/references/implementation-skills.md).

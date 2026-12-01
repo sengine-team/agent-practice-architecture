@@ -1,0 +1,52 @@
+---
+kind: architecture
+status: active
+last_verified: 2026-12-01
+---
+
+# How Agent Practice Architecture fits together
+
+Agent Practice Architecture is one agent plugin: eight skills in [`plugin/skills/`](../plugin/skills), each a `SKILL.md` file an agent loads by name. The skills decide what a change should do, which module owns it, how big it may grow, and how to verify it. Companion plugins do the drawing, the measuring and the coding. The four pictures below answer the questions a new user or contributor asks first.
+
+## Agent Index
+
+- **Kind:** architecture
+- **Status:** active
+- **Read when:** learning how the plugin, its skills, its installer and its checks fit together, or before changing a skill handoff or a check.
+- **Search terms:** architecture, context diagram, skill handoffs, install path, just ci, gate, companion plugins.
+
+## What the plugin does itself and what it hands to companions
+
+The plugin decides what a design needs. It hands drawing, structural limits, prior decisions and implementation to companion plugins, each installed separately. For example, Architecture decides when a picture helps and what it must show; Agent Practice Diagramming chooses the tool, draws and renders it ([ADR 0002](adr/0002-diagramming-owns-drawing.md)). The Sprawl and Docs handoffs apply only when the target project uses those tools. Agent Practice Builds matters only to contributors to this repository.
+
+![C4 context picture: a person asks an agent CLI for a skill; the CLI loads the plugin; the plugin reads the target project and hands work to Diagramming, Sprawl, Docs and Writing Code; Builds suggests just test to the CLI](diagrams/context.svg)
+
+Source: [diagrams/context.puml](diagrams/context.puml), with names from [diagrams/names.puml](diagrams/names.puml).
+
+## Which skill sends the agent to which, and where results go
+
+Most handoffs pass through `design-module-boundaries`. It sends the agent to `decision-records` before changing a boundary, to `scope-budget` when a change adds modules, to `refactor-into-modules` for a working prototype, and to `work-within-a-module` for implementation. Five skills return their output to the active design or plan, which is a spec, an implementation plan, or the standalone output: `design-a-user-flow`, `design-programmatic-interfaces`, `design-module-boundaries`, `scope-budget` and `decision-records`. The other three report evidence or a finished patch instead. Each solid arrow is a "use this skill" sentence in the skill it starts from. Each dashed arrow is a skill's "hand off the design" or "return to the active design or plan" step. `scope-budget` and `decision-records` name no other skill in this plugin.
+
+![Skill handoff picture: arrows between the eight skills, labelled with the condition for each handoff, and dashed arrows from five skills to the active design or plan](diagrams/skill-handoffs.svg)
+
+Source: [diagrams/skill-handoffs.puml](diagrams/skill-handoffs.puml). Open the SVG on its own to read the labels at full size.
+
+## What the installer runs for each agent
+
+[`install.sh`](../install.sh) checks the agent name and that its CLI is on `PATH`, then hands the checkout to that CLI. Claude and Codex install through this repository's marketplace manifests. Grok and Antigravity (`agy`) take the `plugin/` directory directly. `just install <agent>` runs the same script.
+
+![Install activity: install.sh validates the agent and its CLI, then runs claude plugin install, two codex plugin commands, or grok/agy plugin install on the plugin directory](diagrams/install.svg)
+
+Source: [diagrams/install.puml](diagrams/install.puml).
+
+## What `just ci` checks before a change lands
+
+`just ci` runs `just check`, which runs four steps in order and stops at the first failure. The package check and pytest cover the shipped skills. Agent Practice Docs checks the indexed Markdown, including this page. Agent Practice Sprawl compares growth with the recorded baseline and the module budgets in [`agent-practice-sprawl.toml`](../agent-practice-sprawl.toml). The first two steps run inside [`scripts/with-build-scratch`](../scripts/with-build-scratch), which gives each run a private, locked temporary directory when `BUILD_SCRATCH_ROOT` is set. The [manual](manual.md) covers the toolchain and the scratch setting.
+
+![Gate picture: just ci runs check-package, test, check-docs and agent-practice-sprawl, and each step points to the files it reads](diagrams/gate.svg)
+
+Source: [diagrams/gate.puml](diagrams/gate.puml).
+
+## Updating the pictures
+
+Edit the `.puml` source, then render it from `docs/diagrams/` with `plantuml -tsvg <file>.puml` and commit both files. Each source starts with the question it answers and the files its claims come from. The [diagram index](diagrams/README.md) lists every picture.

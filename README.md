@@ -1,52 +1,61 @@
 # Agent Practice Architecture
 
-Use Agent Practice Architecture when a coding agent can start writing code before you know what the change should do. Its eight skills help you settle questions you can review before implementation. What happens when a user retries? Which module owns the saved state? How will you tell whether the finished feature works?
+Agent Practice Architecture is a plugin of eight design skills for coding agents: Claude Code, Codex, Grok, and Antigravity (`agy`). The skills help an agent settle design questions you can review before anyone writes code. What happens when a user retries? Which module owns the saved state? How will you tell whether the finished feature works? You install all eight skills together, and the agent picks the one that fits your request.
 
-For example, ask your agent:
+## Quick start
 
-> Use design-a-user-flow to design a resumable file import. Show what happens if the import stops halfway and the user reopens it. Include what we should check in the running app.
+These steps work on macOS, Linux, or inside WSL. Install your agent's CLI first, in the same environment.
 
-Review the proposed flow, its recovery steps, and any wireframe with your team. After implementation, ask the agent to use `verify-user-flow` to exercise the same task and report what it observed. You can use either skill on its own.
+1. Clone this repository.
 
-## Get started
+   ```sh
+   git clone https://github.com/sengine-team/agent-practice-architecture.git
+   cd agent-practice-architecture
+   ```
 
-From a checkout on macOS, Linux, or inside WSL, run the installer for the agent you use. For Codex:
+2. Run the installer with the name of your agent: `claude`, `codex`, `grok`, or `agy`.
 
-```sh
-git clone https://github.com/sengine-team/agent-practice-architecture.git
-cd agent-practice-architecture
-sh ./install.sh codex
-```
+   ```sh
+   sh ./install.sh codex
+   ```
 
-The installer uses the selected agent’s CLI. It also accepts `claude`, `grok`, and `agy` (Antigravity). For manual skill discovery, installation alternatives, or contributor checks, see the [manual](docs/manual.md).
+   To confirm a Codex install, run `codex plugin list --marketplace agent-practice-architecture-local` and look for `installed, enabled`. The [manual](docs/manual.md) gives the check for each agent.
 
-## Choose a skill
+3. Start a new session in your agent and try a first prompt:
+
+   > Use design-a-user-flow to design a resumable file import. Show what happens if the import stops halfway and the user reopens it. Include what we should check in the running app.
+
+The agent should return the flow step by step, with its failure and recovery states and a list of checks. Review that with your team. After implementation, ask the agent to use `verify-user-flow` to exercise the same task in the running app and report what it saw.
+
+The [manual](docs/manual.md) covers what the installer changes for each agent, how to confirm the skills loaded, updating, uninstalling, and agents without a plugin installer. For how the skills relate to each other, see [docs/architecture.md](docs/architecture.md).
+
+## Which skill to use
 
 | When you need to… | Ask for |
 | --- | --- |
-| Design a task, including errors, focus, and recovery | [design-a-user-flow](plugin/skills/design-a-user-flow/SKILL.md) |
-| Exercise a task in the running product and capture evidence | [verify-user-flow](plugin/skills/verify-user-flow/SKILL.md) |
-| Give scripts or other clients a supported API, CLI, or library interface | [design-programmatic-interfaces](plugin/skills/design-programmatic-interfaces/SKILL.md) |
-| Decide which module owns behavior, state, or a public contract | [design-module-boundaries](plugin/skills/design-module-boundaries/SKILL.md) |
-| Split existing code in steps while preserving caller behavior | [refactor-into-modules](plugin/skills/refactor-into-modules/SKILL.md) |
-| Implement a bounded change within an existing module | [work-within-a-module](plugin/skills/work-within-a-module/SKILL.md) |
-| Agree on the responsibilities, dependencies, and size a plan adds | [scope-budget](plugin/skills/scope-budget/SKILL.md) |
-| Preserve the reason for a decision a maintainer might revisit | [decision-records](plugin/skills/decision-records/SKILL.md) |
+| Design how people complete a task, including errors, focus, and recovery | [design-a-user-flow](plugin/skills/design-a-user-flow/SKILL.md) |
+| Run a task in the real product and capture evidence that it works | [verify-user-flow](plugin/skills/verify-user-flow/SKILL.md) |
+| Give scripts, agents, or other clients a supported API, CLI, or library | [design-programmatic-interfaces](plugin/skills/design-programmatic-interfaces/SKILL.md) |
+| Decide which module owns a behavior, some state, or a public contract | [design-module-boundaries](plugin/skills/design-module-boundaries/SKILL.md) |
+| Split tangled code into modules in steps, without breaking callers | [refactor-into-modules](plugin/skills/refactor-into-modules/SKILL.md) |
+| Make a bounded change inside one existing module | [work-within-a-module](plugin/skills/work-within-a-module/SKILL.md) |
+| Agree on how many modules, dependencies, and lines a plan may add | [scope-budget](plugin/skills/scope-budget/SKILL.md) |
+| Record why a decision was made, for whoever revisits it | [decision-records](plugin/skills/decision-records/SKILL.md) |
 
-In the [user-flow skill](plugin/skills/design-a-user-flow/SKILL.md), follow “Find an interrupted import after relaunch” from the library screen to the final file count. For a module ownership decision, open the module-boundaries skill above and try “When two repositories use the same recipe name.”
+Each skill includes a worked example. In design-a-user-flow, read “Find an interrupted import after relaunch”. In design-module-boundaries, read “When two repositories use the same recipe name”.
 
-## How the companion projects fit
+## Companion plugins
 
-Install each Agent Practices plugin separately. Architecture’s skills explain when to hand a task to an installed companion and when to follow the project’s existing conventions.
+Each companion is a separate plugin that you install on its own. Architecture's skills say when to hand work to an installed companion. Without one, the agent follows the project's existing conventions.
 
 | Companion | When it helps |
 | --- | --- |
-| [Agent Practice Diagramming](https://github.com/sengine-team/agent-practice-diagramming) | Architecture decides when a picture helps and what it must show. Diagramming chooses the tool, draws the picture, and renders it. Pass a design question and its evidence to `agent-practice-diagramming:explain-with-plantuml`, use `agent-practice-diagramming:illustrate-doc` for a passage, or use `agent-practice-diagramming:scan-diagrams` to find places a picture would help. See the [drawing reference](plugin/skills/design-a-user-flow/references/drawing-designs.md). |
-| [Agent Practice Sprawl](https://github.com/sengine-team/agent-practice-sprawl/blob/master/skills/agent-practice-sprawl/SKILL.md) | In a project that tracks structural limits, use its module charters and measurements when budgeting a change or checking a refactor. See the [charter example](plugin/skills/design-module-boundaries/references/sprawl-charters.md). |
-| [Agent Practice Docs](https://github.com/sengine-team/agent-practice-docs/blob/master/docs/user-manual.md) | When a project uses Agent Practice Docs, `decision-records` directs the agent to find the prior decision, check its status, and bring its rationale back into the design. |
-| [Agent Practice Writing Code](https://github.com/sengine-team/agent-practice-writing-code) | Once a design is ready to implement, select the language or framework skill from the [implementation guide](plugin/skills/design-a-user-flow/references/implementation-skills.md), then run the target repository’s checks. |
-| [Agent Practice Builds](https://github.com/sengine-team/agent-practice-builds/blob/main/docs/manual.md) | For contributors to this repository, the optional Builds hook maps direct pytest calls to the project’s `just test` recipe. You can also run `just ci` directly. |
+| [Agent Practice Diagramming](https://github.com/sengine-team/agent-practice-diagramming) | Architecture decides when a picture helps and what it must show. Diagramming chooses the tool, draws the picture, and renders it. Pass it a design question and its evidence with `agent-practice-diagramming:explain-with-plantuml`. Use `agent-practice-diagramming:illustrate-doc` for a passage, or `agent-practice-diagramming:scan-diagrams` to find places a picture would help. See the [drawing reference](plugin/skills/design-a-user-flow/references/drawing-designs.md). |
+| [Agent Practice Sprawl](https://github.com/sengine-team/agent-practice-sprawl/blob/master/skills/agent-practice-sprawl/SKILL.md) | In a project that tracks structural limits, the skills use its module charters and measurements to budget a change or check a refactor. See the [charter example](plugin/skills/design-module-boundaries/references/sprawl-charters.md). |
+| [Agent Practice Docs](https://github.com/sengine-team/agent-practice-docs/blob/master/docs/user-manual.md) | In a project that uses Agent Practice Docs, `decision-records` finds the earlier decision, checks its status, and brings its reasons back into the design. |
+| [Agent Practice Writing Code](https://github.com/sengine-team/agent-practice-writing-code) | Once a design is ready to build, pick the language or framework skill from the [implementation guide](plugin/skills/design-a-user-flow/references/implementation-skills.md), then run the target repository's checks. |
+| [Agent Practice Builds](https://github.com/sengine-team/agent-practice-builds/blob/main/docs/manual.md) | For contributors to this repository. Its optional hook maps direct pytest calls to the project's `just test` recipe. You can also run `just ci` directly. |
 
-For example, use `design-programmatic-interfaces` to decide what a client should do if its edit succeeds but the reply is lost. The skill says what the sequence must show. Diagramming draws it in the format the reader asked for, or chooses one. If you already have a contract and just want a picture of it, start directly with Diagramming. See “Hand off the design” in the [interface design skill](plugin/skills/design-programmatic-interfaces/SKILL.md).
+For example, use `design-programmatic-interfaces` to decide what a client should do when its edit succeeds but the reply is lost. The skill says what the sequence picture must show. Diagramming draws it in the format the reader asked for, or chooses one. If you already have a design and only want a picture of it, go straight to Diagramming. See “Hand off the design” in the [interface design skill](plugin/skills/design-programmatic-interfaces/SKILL.md).
 
 Licensed under the [Apache License 2.0](LICENSE).

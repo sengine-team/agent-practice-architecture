@@ -25,7 +25,7 @@ When an existing working prototype needs these boundaries introduced incremental
 
 ## Layered drawing example
 
-The document module owns contents, revisions, edit rules, and undo history, and both UI gesture handling and API handlers call its edit contract. Its focused test applies a transform through that contract with a controlled store, then submits an edit against the old revision and asserts a conflict with no state change. The [worked example](references/worked-example-drawing.md#module-boundaries) adds the preview service, shared undo, and older-drawing checks.
+The document module owns contents, revisions, edit rules, and undo history, and both UI gesture handling and API handlers call its edit contract. Its focused test applies a transform through that contract with a controlled store, then submits an edit against the old revision and asserts a conflict with no state change. The [worked example](../design-a-user-flow/references/worked-example-drawing.md#module-boundaries) adds the preview service, shared undo, and older-drawing checks.
 
 ## When two repositories use the same recipe name
 
@@ -67,10 +67,10 @@ A split is ready when each moved responsibility has one owner, affected callers 
 
 ## Hand off the design
 
-When a picture clarifies ownership or a cross-module exchange, use the [drawing reference](references/drawing-designs.md). Include the reviewed diagram in the handoff.
+When a picture clarifies ownership or a cross-module exchange, use the [drawing reference](../design-a-user-flow/references/drawing-designs.md). Include the reviewed diagram in the handoff.
 
 Leave the implementer the owners, module responsibilities, permitted dependency edges, migration targets, affected callers, migration order, and expected test outcomes. Use `work-within-a-module` to apply the boundaries during implementation.
 
 Return the boundary and compatibility checks through the [active planner handoff](../design-a-user-flow/SKILL.md#hand-off-the-design).
 
-Load the implementation and test skills for the target from [implementation skills](references/implementation-skills.md).
+Load the implementation and test skills for the target from [implementation skills](../design-a-user-flow/references/implementation-skills.md).
