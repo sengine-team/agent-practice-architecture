@@ -8,7 +8,7 @@ done
 test -s "$root/skills/decision-records/references/adr-template.md"
 # Shared references have one copy, in design-a-user-flow; other skills link to it (docs/adr/0003).
 shared="$root/skills/design-a-user-flow/references"
-for reference in agent-design-resources drawing-designs implementation-skills keyboard-navigation salt-wireframes ui-patterns worked-example-drawing; do
+for reference in agent-design-resources drawing-designs implementation-skills keyboard-navigation ui-patterns worked-example-drawing; do
   test -s "$shared/$reference.md"
 done
 # Fail if a reference file name appears in more than one skill.
@@ -17,12 +17,6 @@ if [[ -n $duplicates ]]; then
   printf 'Reference copied into more than one skill:\n%s\n' "$duplicates" >&2
   exit 1
 fi
-examples="$root/skills/design-a-user-flow/examples/salt-patterns"
-test -s "$examples/README.md"
-for name in navigation forms states composed-controls transient-panels batch-and-grid choose-and-reorder intake-and-review folder-and-access treegrid-selection resume-and-conflict; do
-  test -s "$examples/$name.puml"
-  test -s "$examples/$name.svg"
-done
 
 # Every relative Markdown link in a shipped skill must resolve inside the packaged skills.
 python3 - "$root/skills" <<'PY'

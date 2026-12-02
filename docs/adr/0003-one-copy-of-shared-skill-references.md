@@ -19,7 +19,7 @@ Folder-by-folder self-containment is no longer the install model. The manual tel
 
 ## Decision outcome
 
-Each shared reference has one copy, in `design-a-user-flow/references/`. That skill owns the user-flow, keyboard, UI pattern, component-system, drawing and worked-example topics. It also holds the implementation-skills list, because the README already links that copy. Other skills link to it, for example `../design-a-user-flow/references/drawing-designs.md`. The Salt reference keeps its one copy there until it moves to Agent Practice Diagramming under decision 0002.
+Each shared reference has one copy, in `design-a-user-flow/references/`. That skill owns the user-flow, keyboard, UI pattern, component-system, drawing and worked-example topics. It also holds the implementation-skills list, because the README already links that copy. Other skills link to it, for example `../design-a-user-flow/references/drawing-designs.md`. The Salt reference has since moved to Agent Practice Diagramming under decision 0002.
 
 The cost is that a skill folder copied on its own loses its shared references. Its links to them break until the rest of the skills are installed beside it.
 

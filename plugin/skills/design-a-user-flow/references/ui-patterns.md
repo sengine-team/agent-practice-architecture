@@ -21,6 +21,28 @@ Start with a shipped screen or component that serves the same task. Use its layo
 
 For example, a drawing editor can put layers beside the canvas and place object properties in an inspector. At compact width, give layers or properties a dedicated view with a clear return to the same drawing and selection. Reuse the existing typography and spacing. Verify the primary action, selected item, and save or error feedback in both layouts.
 
+## Specify the behavior a wireframe cannot show
+
+- For batch actions, state whether selection covers the current page or all matching results, and say what happens when filters change. For inline editing, define entry and exit, which keys belong to the editor, and focus after save or cancel. Use a plain table for static data. Choose an interactive grid only when the task needs cell navigation or editing. [Carbon data table](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines) · [WAI grid](https://www.w3.org/WAI/ARIA/apg/patterns/grid/)
+- For searchable choice, show the active suggestion separately from the committed value. For manual reorder, provide visible Move actions and keep focus on the moved item. Pair a range control with editable endpoints when exact values matter. [WAI combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) · [WAI rearrangeable listboxes](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/examples/listbox-rearrangeable/) · [WAI multi-thumb slider](https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/)
+- For file intake, show the normal chooser, accepted and rejected files, and recovery per file. For review before submit, show specific Change actions and preserve other answers on return. [GOV.UK file upload](https://design-system.service.gov.uk/components/file-upload/) · [GOV.UK check answers](https://design-system.service.gov.uk/patterns/check-answers/)
+- For a folder picker, keep the user on the existing task after cancellation or denial. For hierarchical batch selection, specify whether a parent's selection includes collapsed children, and keep selection independent of focus and expansion. [WAI treegrid](https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/)
+- For interrupted work, distinguish already saved items from work that still needs attention. For stale edits, show the draft beside the current saved value and preserve it until the caller chooses how to proceed. Use `design-programmatic-interfaces` for the retry and revision contracts.
+
+## Check what a wireframe leaves open
+
+A wireframe shows placement and standard controls. Use the project's shipped screens or component catalog to identify the actual controls, then check these gaps when the design depends on them.
+
+| Gap to check | What to settle in the design |
+| --- | --- |
+| Overlap, clipping, and stacking | Check popovers near edges, hit targets, and labels over content. If exact geometry decides the design, say so when handing the picture to Agent Practice Diagramming. |
+| Resize, scroll, and responsive behavior | Describe the before and after states. If the decision depends on actual reflow, sticky regions, scrolling, or dragging, check it in a prototype or the native toolkit. |
+| Interaction and accessibility | Specify focus, selection, activation, announcements, keyboard alternatives, error recovery, and touch behavior in the flow. Confirm these in the running app. |
+| Dense or changing content | Check long labels, no matches, loading, partial data, errors, and high item counts. Use representative fixtures to check overflow, truncation, and virtualization. |
+| Domain-specific controls | Calendar and schedule controls matter when date selection or time zones affect the task. |
+| Task recovery across sessions | Add a flow for interrupted imports, stale or offline edits, conflict resolution, or draft recovery when the product promises them. Show those states apart from the screen composition. |
+
+When a wireframe composes a control from simpler parts, label its role and state so it cannot be mistaken for another control. Show a notification as a status region and a splitter as a resize affordance. The implementation handoff still names the project's actual component or native convention.
 
 ## Consult the platform reference
 

@@ -21,4 +21,4 @@ Architecture decides when a picture helps and what it must show. Agent Practice 
 
 This replaces the clause in 0001 that ships drawing references and examples with the design skills. The rest of 0001 stands: Architecture is still distributed as a standalone plugin.
 
-The Salt wireframe reference and the Salt gallery move to Agent Practice Diagramming. Until they do, they stay in the package but no skill directs agents to them. `plugin/tests/test_diagram_handoff.py` fails if the drawing reference names a drawing tool or a render command.
+The Salt wireframe reference and the Salt gallery moved to Agent Practice Diagramming on 2026-12-01, in its commit 40c0f03, under `plugin/skills/explain-with-plantuml/`. Architecture kept the design advice from the gallery's README, which now lives in `plugin/skills/design-a-user-flow/references/ui-patterns.md`. `plugin/tests/test_diagram_handoff.py` fails if the drawing reference names a drawing tool or a render command.
