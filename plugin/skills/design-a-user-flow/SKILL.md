@@ -20,7 +20,7 @@ In the action trace, name the domain operation behind each action that reads or 
 
 For flows spanning narrow and wide layouts, include a **Layout changes** entry for each affected region: wide placement → narrow destination → return action and retained state.
 
-When layout, focus, or a handoff is easier to review visually, include a wireframe or flow diagram. The [drawing reference](references/drawing-designs.md) says what the picture must show and how to hand it to Agent Practice Diagramming, which chooses the tool and draws it.
+When layout, focus, or a handoff is easier to review visually, include a wireframe or flow diagram. The [drawing reference](references/drawing-designs.md) says what the picture must show and how to hand it to Agent Practice Diagramming, which chooses the tool and draws it. Without Diagramming, list what the picture must show and mark the drawing open.
 
 ## Keyboard reorder at the end of a list
 

@@ -2,7 +2,7 @@
 ' Question: what does the installer run for my agent, and which files in this checkout does it use?
 ' Sources: install.sh; justfile (install recipe); .claude-plugin/marketplace.json;
 ' .agents/plugins/marketplace.json; plugin/.claude-plugin/plugin.json; plugin/.codex-plugin/plugin.json;
-' docs/manual.md "Install for one agent". Checked 2026-12-01.
+' docs/manual.md "Install for Claude Code" through "Install for Antigravity". Checked 2026-12-01.
 skinparam defaultFontName Helvetica
 skinparam shadowing false
 skinparam ActivityFontSize 13

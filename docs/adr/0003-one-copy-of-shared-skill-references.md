@@ -23,4 +23,4 @@ Each shared reference has one copy, in `design-a-user-flow/references/`. That sk
 
 The cost is that a skill folder copied on its own loses its shared references. Its links to them break until the rest of the skills are installed beside it.
 
-`plugin/tests/run.bash` and `plugin/tests/test_diagram_handoff.py` fail if a reference file name appears in more than one skill. The link checker in `run.bash` also fails if a link or its heading anchor does not resolve.
+`plugin/tests/run.bash` fails if a reference file name appears in more than one skill. Its link checker also fails if a relative link, or the heading anchor of a link to another file, does not resolve. `just check-package` runs it, and `just check` runs that.

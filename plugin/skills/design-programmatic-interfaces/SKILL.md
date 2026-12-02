@@ -25,7 +25,7 @@ Use this skill to decide what a caller can rely on. For example, if an edit comm
 
 Use a diagram when the caller requests one or when seeing the exchange helps settle a contract question. For a lost reply, show which operation committed, which response went missing, and how the client recovers. A written contract can stand alone when it answers the question.
 
-Hand the question, the contract or trace, and any format the caller asked for to Agent Practice Diagramming. It chooses the tool and draws the picture. The [drawing reference](../design-a-user-flow/references/drawing-designs.md) lists what to send. Check the picture against the contract and resolve any open retry rule in the interface design.
+If Agent Practice Diagramming is installed, hand it the question, the contract or trace, and any format the caller asked for. It chooses the tool and draws the picture. Otherwise list what the picture must show and mark the drawing open. The [drawing reference](../design-a-user-flow/references/drawing-designs.md) lists what to send. Check the picture against the contract and resolve any open retry rule in the interface design.
 
 Leave the implementer the operation contract, state owner, caller entry points, compatibility expectations, and acceptance cases. Hand off bindings, storage, protocol wiring, and test code to the applicable implementation guidance.
 

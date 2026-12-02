@@ -8,8 +8,14 @@ def test_diagram_handoff() -> None:
     text = reference.read_text(encoding="utf-8")
     for route in ("explain-with-plantuml", "illustrate-doc", "scan-diagrams"):
         assert f"agent-practice-diagramming:{route}" in text, reference
-    for tool in ("plantuml -", "rsvg-convert", "Salt", "Mermaid", "Excalidraw", "viewBox"):
-        assert tool not in text, f"{reference} names drawing tool {tool!r}"
+
+
+def test_no_skill_teaches_a_drawing_tool() -> None:
+    # Diagramming chooses the tool and renders (docs/adr/0002).
+    for doc in SKILLS.rglob("*.md"):
+        text = doc.read_text(encoding="utf-8")
+        for tool in ("plantuml -", "@start", "rsvg-convert", "Salt", "Mermaid", "Excalidraw", "viewBox"):
+            assert tool not in text, f"{doc} names drawing tool {tool!r}"
 
 
 def test_drawing_skills_link_the_one_drawing_reference() -> None:

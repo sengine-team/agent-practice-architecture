@@ -53,7 +53,7 @@ Compare the hook output below each directory label with the table. Run the sugge
 
 | Working directory | Input | Expected observation |
 | --- | --- | --- |
-| Architecture checkout root | `pytest -k 'diagram_handoff or eight_skills'` | The hook suggests `just test -k 'diagram_handoff or eight_skills'`. Run it separately and both selected tests pass. |
+| Architecture checkout root | `pytest -k 'diagram_handoff or eight_skills'` | The hook suggests `just test -k 'diagram_handoff or eight_skills'`. Run it separately and the selected tests pass. |
 | Architecture's `plugin/tests` | Same input | No suggestion. Looking up a parent recipe could change the meaning of relative test paths. |
 | Diagramming checkout root | Same input | No suggestion. The unannotated ShellSpec recipe remains available to its own callers. |
 
@@ -67,7 +67,7 @@ A split is ready when each moved responsibility has one owner, affected callers 
 
 ## Hand off the design
 
-When a picture clarifies ownership or a cross-module exchange, use the [drawing reference](../design-a-user-flow/references/drawing-designs.md). Include the reviewed diagram in the handoff.
+When a picture clarifies ownership or a cross-module exchange, use the [drawing reference](../design-a-user-flow/references/drawing-designs.md). If Agent Practice Diagramming drew it, include the reviewed diagram in the handoff. Otherwise list what the picture must show and mark the drawing open.
 
 Leave the implementer the owners, module responsibilities, permitted dependency edges, migration targets, affected callers, migration order, and expected test outcomes. Use `work-within-a-module` to apply the boundaries during implementation.
 

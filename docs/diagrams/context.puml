@@ -1,6 +1,6 @@
 @startuml context
 ' Question: what does this plugin do itself, and what does it hand to other tools?
-' Sources: README.md "How the companion projects fit"; docs/manual.md; ADR 0002;
+' Sources: README.md "Companion plugins"; docs/manual.md; ADR 0002;
 ' plugin/skills/*/SKILL.md (Diagramming, Sprawl and Docs handoffs); install.sh; justfile.
 !include <C4/C4_Context>
 !include names.puml
