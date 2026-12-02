@@ -28,5 +28,5 @@ reason = "Routes one install command to the chosen agent's CLI. Owner to review.
 name = "build-scratch"
 paths = ["scripts/*"]
 owns = "Run checks in marked scratch space and reclaim finished runs."
-budget_lines = 65
-reason = "Runs tests in marked scratch and reclaims finished runs, per Agent Practice Builds. Owner to review."
+budget_lines = 145
+reason = "Verbatim copies of the Agent Practice Builds scratch scripts (b902946), 125 lines, plus 15%. Change them in that repo, not here. Owner to review."
