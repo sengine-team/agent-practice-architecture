@@ -25,6 +25,9 @@
       },
       "installer::clusters": {
         "value": 0
+      },
+      "worktree-hook::clusters": {
+        "value": 0
       }
     },
     "module-consumer": {},

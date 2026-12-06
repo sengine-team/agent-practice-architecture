@@ -25,6 +25,12 @@ budget_lines = 50
 reason = "Routes one install command to the chosen agent's CLI. Owner to review."
 
 [[module]]
+name = "worktree-hook"
+paths = ["scripts/copy-build-scratch-env"]
+budget_lines = 96
+reason = "Verbatim copy of the Agent Practice Builds worktree hook (1def2aa), 83 lines, plus 15%. Listed before build-scratch so it matches first. Change it in that repo, not here. Owner to review."
+
+[[module]]
 name = "build-scratch"
 paths = ["scripts/*"]
 owns = "Run checks in marked scratch space and reclaim finished runs."

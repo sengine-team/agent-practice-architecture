@@ -3,19 +3,19 @@ set -euo pipefail
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 for skill in decision-records design-a-user-flow design-module-boundaries design-programmatic-interfaces refactor-into-modules scope-budget verify-user-flow work-within-a-module; do
-  test -s "$root/skills/$skill/SKILL.md"
+	test -s "$root/skills/$skill/SKILL.md"
 done
 test -s "$root/skills/decision-records/references/adr-template.md"
 # Shared references have one copy, in design-a-user-flow; other skills link to it (docs/adr/0003).
 shared="$root/skills/design-a-user-flow/references"
 for reference in agent-design-resources drawing-designs implementation-skills keyboard-navigation ui-patterns worked-example-drawing; do
-  test -s "$shared/$reference.md"
+	test -s "$shared/$reference.md"
 done
 # Fail if a reference file name appears in more than one skill.
 duplicates=$(find "$root/skills" -path '*/references/*' -type f -printf '%f\n' | sort | uniq -d)
 if [[ -n $duplicates ]]; then
-  printf 'Reference copied into more than one skill:\n%s\n' "$duplicates" >&2
-  exit 1
+	printf 'Reference copied into more than one skill:\n%s\n' "$duplicates" >&2
+	exit 1
 fi
 
 # Every relative Markdown link in a shipped skill must resolve inside the packaged skills.
