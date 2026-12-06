@@ -26,7 +26,7 @@ Show only counts, metrics, and status values that come from real data. Do not fi
 
 ## Keep labels and hints literal
 
-- Label a control with the action it performs. A disabled button keeps its action label. Put the reason it is disabled next to it, such as "Select at least one item".
+- Label a control with the action it performs. A disabled button keeps its action label instead of turning into an instruction. When the reason is not clear from context, show it beside the control, such as "Select at least one item".
 - Do not add a hint that repeats its control. "Add a reference" needs no sentence saying "Add a reference to something".
 - Use plain verbs and nouns. Drop promotional words such as elevate, supercharge, unleash, seamless, and empower, and slogans such as "It's not just a dashboard".
 - Give a screen one title. Section headings are fine; a stack of taglines under the title is not.
@@ -54,10 +54,10 @@ Use the project's shipped components and its colors, type, and spacing tokens. A
 
 | Check | Pass when |
 | --- | --- |
-| Leaked text | No visible string, including titles, empty states, placeholders, tooltips, errors, and help, describes the build, repeats the brief, or exposes an internal field name. |
+| Leaked text | No visible string, including titles, empty states, placeholders, tooltips, errors, and help, exposes an internal field name, repeats the brief, or describes the build unless that fact changes the person's decision. |
 | Real values | Every displayed count, metric, and status value traces to real data. |
-| Hints and disabled controls | No hint repeats its control. Each disabled control keeps its action label and shows why it is disabled. |
+| Hints and disabled controls | No hint repeats its control. Each disabled control keeps its action label, and any unclear reason is shown beside it. |
 | Status marks | Each badge or status line is listed with the state it reports and why the person needs it. Each animated mark stops when its work finishes and respects reduced motion. |
-| Emoji | No emoji appears in a control label, heading, or command output unless it is the content being chosen. |
+| Emoji | No emoji appears in a control label, heading, help text, or own output unless it is user data or the content itself, with an accessible name when interactive. |
 
 Treat the remaining guidance, such as container density, layout proportion, and copy tone, as design review prompts. Record observations about them as review notes, not Pass or Fail.
