@@ -4,10 +4,10 @@ status: "active"
 created: "2026-12-06"
 created_at: "2026-12-06T19:52:28Z"
 owner: "agent:claude"
-branch: ui-copy-and-decoration
+branch: main
 scope: ui-copy-and-decoration
 worktree: /mnt/work/projects/agent-practice-architecture
-base_commit: 49aa9878819f5e851d931a8e3a59b718c4b5aec7
+base_commit: 798d5dd3ca35c8653e563847f27e46c291f885a0
 supersedes: ""
 handoff_reason: agent_switch
 host: claude-code
@@ -21,21 +21,21 @@ Add guidance from the "LLM UI Smells" gist to Agent Practice Architecture so age
 
 ## Done
 
-- Commit `49aa987` on branch `ui-copy-and-decoration`, not merged, not pushed:
+- Commit `49aa987`, refined in `798d5dd` and fast-forwarded onto `main` (branch `ui-copy-and-decoration` deleted; not yet pushed):
   - New shared reference `plugin/skills/design-a-user-flow/references/ui-copy-and-decoration.md`.
   - `design-a-user-flow/SKILL.md` step 2 links it; its handoff paragraph points the implementer to it.
   - `references/implementation-skills.md` points to it for changes with visible strings or styling.
   - `verify-user-flow/SKILL.md` has a conditional record row, "Wording and decoration, when visible strings or styling changed", recorded as expert inspection.
   - `plugin/tests/run.bash` requires the new file.
-- `just check` passes: 0 fail, 2 pre-existing warnings.
-- Four independent reviews of the placement and the draft, summarized below.
-- A final readability-editor pass split two paragraphs and reworded nothing.
+  - Follow-up audit (`798d5dd`) aligned `#checks-to-record` with the prose exceptions: decision-relevant build facts in `Leaked text`, context-clear disabled controls in `Hints and disabled controls` (matching `design-a-user-flow`'s `Move earlier` example), and `help text`, user data, and interactive accessible names in `Emoji`.
+- `just check` passes on `main`: 0 fail, 2 pre-existing warnings.
+- Four independent reviews of the placement and the draft, summarized below, plus a second-pass audit against the raw pane transcripts.
+- Closed the three finished reviewer tabs in Herdr workspace `w9R` (`ui-smells-cx`, `ui-smells-gx`, `ui-smells-cl`).
+- Fixed the `grok` shim fallback recursion: removed the orphaned `npm:@xai-official/grok@1.0.77` mise install and the `node/26.8.2` global `@xai-official/grok` workaround package, then ran `mise reshim`. `grok` now resolves through `~/.local/state/omarchy/agent-accounts/bin/grok` directly to `/usr/bin/grok` (`grok-cli 1.0.100-1`).
 
 ## Not yet done
 
-- Owner decision: fast-forward `main` to `49aa987`. The repo usually commits straight to `main`; the branch exists only because the agent rules say to branch first.
-- Owner decision: close the four reviewer tabs in herdr workspace `w9R` (`uismells-cx`, `uismells-gx` pane `w9R:pD`, `uismells-cl`; `uismells-agy` is the successor session).
-- Owner decision: whether to fix the broken `grok` launcher (see Setup & warnings).
+- Owner decision: push `main` to `origin/main` when ready.
 - Optional: the gist's "Real services, no mocks" example is about wording in code and tests. It was left out here; it would belong in the language skills under `agent-practice-writing-code`.
 
 ## Failed approaches
@@ -69,7 +69,7 @@ All four agreed: Architecture is the right plugin; cut the gist's training-cause
 
 ## Current state
 
-Branch `ui-copy-and-decoration` at `49aa987` plus this handoff commit. Working tree clean. `main` is at `cfe61ef`.
+`main` includes `49aa987`, `798d5dd`, and this updated handoff, ahead of `origin/main` (`cfe61ef`). Working tree clean; temporary branch `ui-copy-and-decoration` removed.
 
 ## Pointers
 
@@ -83,11 +83,10 @@ Branch `ui-copy-and-decoration` at `49aa987` plus this handoff commit. Working t
 
 ## Resume steps
 
-1. `git -C /mnt/work/projects/agent-practice-architecture log --oneline -3` and confirm the branch is `ui-copy-and-decoration`.
-2. Ask the owner about the open decisions in "Not yet done"; do not merge, push, or close tabs without a yes.
-3. If merging: `git switch main && git merge --ff-only ui-copy-and-decoration`, then `just check`.
+1. Run `git -C /mnt/work/projects/agent-practice-architecture status --short --branch` to review local commits ahead of `origin/main`.
+2. Push `main` to `origin/main` once the owner approves, and re-install the plugin into active agent CLIs (`just install <agent>`) if desired.
 
 ## Setup & warnings
 
-- The `grok` launcher at `~/.local/state/omarchy/agent-accounts/bin/grok` resolves back through mise's shim and exits with "shim fallback recursion". Do not change mise or Omarchy config without the owner's approval.
+- `grok` launcher recursion is resolved (`grok --version` -> `grok 1.0.100`).
 - Herdr workspace for this project is `w9R`.
