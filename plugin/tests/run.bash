@@ -8,7 +8,7 @@ done
 test -s "$root/skills/decision-records/references/adr-template.md"
 # Shared references have one copy, in design-a-user-flow; other skills link to it (docs/adr/0003).
 shared="$root/skills/design-a-user-flow/references"
-for reference in agent-design-resources drawing-designs implementation-skills keyboard-navigation ui-patterns worked-example-drawing; do
+for reference in agent-design-resources drawing-designs implementation-skills keyboard-navigation ui-copy-and-decoration ui-patterns worked-example-drawing; do
 	test -s "$shared/$reference.md"
 done
 # Fail if a reference file name appears in more than one skill.

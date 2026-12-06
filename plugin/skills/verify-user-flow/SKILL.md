@@ -21,6 +21,7 @@ The record includes these checks whenever their condition holds:
 - **Assistive-technology collision**, when app shortcuts changed: target environment and assistive technology, one documented command, expected assistive action, and expected absence of an app action. Use Unrun if the target setup is unavailable. A browser or OS shortcut check is a separate row.
 - **Layout at each width**, when a layout adapts: where each affected region goes at the narrow width, the return action, and the state retained on return.
 - **Fresh-client continuation**, when handoff is promised: the references given to the fresh client and the next action it completed.
+- **Wording and decoration**, when visible strings or styling changed: the [inspection checks](../design-a-user-flow/references/ui-copy-and-decoration.md#checks-to-record), recorded as expert inspection.
 - **Lost response**, when a mutation can be retried: the pre-submission request reference, the dropped response, and the count of committed effects.
 
 ## Example: layered drawing

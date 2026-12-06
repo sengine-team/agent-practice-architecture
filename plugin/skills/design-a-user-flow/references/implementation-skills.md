@@ -6,7 +6,7 @@ status: active
 
 # Implementation skills to load
 
-The design and verification skills end at a handoff. Load the skill that matches the code being changed, then follow the repository's own gates. When a listed skill is not installed, use the repository's guidance for that language or platform.
+The design and verification skills end at a handoff. Load the skill that matches the code being changed, then follow the repository's own gates. When the change adds or edits visible strings or styling, also follow [interface wording and decoration](ui-copy-and-decoration.md). When a listed skill is not installed, use the repository's guidance for that language or platform.
 
 | Work | Skill |
 | --- | --- |
