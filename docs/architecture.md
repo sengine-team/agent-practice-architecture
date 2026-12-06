@@ -1,7 +1,7 @@
 ---
 kind: architecture
 status: active
-last_verified: 2026-12-01
+last_verified: 2026-12-06
 ---
 
 # How Agent Practice Architecture fits together
@@ -41,9 +41,9 @@ Source: [diagrams/install.puml](diagrams/install.puml).
 
 ## What `just ci` checks before a change lands
 
-`just ci` runs `just check`, which runs four steps in order and stops at the first failure. The package check and pytest cover the shipped skills. Agent Practice Docs checks the indexed Markdown, including this page. Agent Practice Sprawl compares growth with the recorded baseline and the module budgets in [`agent-practice-sprawl.toml`](../agent-practice-sprawl.toml). The first two steps run inside [`scripts/with-build-scratch`](../scripts/with-build-scratch), which gives each run a private, locked temporary directory when `BUILD_SCRATCH_ROOT` is set. The [manual](manual.md) covers the toolchain and the scratch setting.
+`just ci` runs `just check`, which runs five steps in order and stops at the first failure. The lint step checks the shell scripts with `shfmt` and `shellcheck`. The package check and pytest cover the shipped skills. Agent Practice Docs checks the indexed Markdown, including this page. Agent Practice Sprawl compares growth with the recorded baseline and the module budgets in [`agent-practice-sprawl.toml`](../agent-practice-sprawl.toml). The package check and pytest run inside [`scripts/with-build-scratch`](../scripts/with-build-scratch), which gives each run a private, locked temporary directory when `BUILD_SCRATCH_ROOT` is set. The [manual](manual.md) covers the toolchain and the scratch setting.
 
-![Gate picture: just ci runs check-package, test, check-docs and agent-practice-sprawl, and each step points to the files it reads](diagrams/gate.svg)
+![Gate picture: just ci runs lint, check-package, test, check-docs and agent-practice-sprawl, and each step points to the files it reads](diagrams/gate.svg)
 
 Source: [diagrams/gate.puml](diagrams/gate.puml).
 

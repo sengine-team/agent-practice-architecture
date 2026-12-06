@@ -1,7 +1,7 @@
 ---
 kind: architecture
 status: active
-last_verified: 2026-12-01
+last_verified: 2026-12-06
 ---
 
 # Architecture diagrams

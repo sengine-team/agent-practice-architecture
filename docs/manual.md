@@ -1,7 +1,7 @@
 ---
 kind: process
 status: active
-last_verified: 2026-12-01
+last_verified: 2026-12-06
 ---
 
 # Agent Practice Architecture manual
@@ -207,11 +207,12 @@ The skills read your project's instructions, such as `AGENTS.md` or `CLAUDE.md`,
 
 ## Contribute to this repository
 
-The checks need `just`, Bash 4.2 or later, Python 3.9 or later, and `uv`. The docs and growth checks also need `agent-practice-docs` and `agent-practice-sprawl` on your `PATH`. Run these from the checkout:
+The checks need `just`, Bash 4.2 or later, Python 3.9 or later, `uv`, `shfmt` and `shellcheck`. The docs and growth checks also need `agent-practice-docs` and `agent-practice-sprawl` on your `PATH`. Run these from the checkout:
 
 | Command | What it does |
 | --- | --- |
-| `just ci` | Runs the full gate: package checks, tests, docs, and growth. `just check` is the same gate. |
+| `just ci` | Runs the full gate: shell lint, package checks, tests, docs, and growth. `just check` is the same gate. |
+| `just lint` | Checks the formatting of `install.sh`, the scripts in `scripts/` and `plugin/tests/run.bash` with `shfmt`, and checks them with `shellcheck`. |
 | `just test -k NAME` | Runs only the pytest tests that match `NAME`. Other pytest options pass through, as in `just test -k 'diagram_handoff' -v`. |
 | `just check-package` | Checks the packaged files and their links. |
 | `just check-docs` | Rebuilds the Agent Practice Docs index and runs `agent-practice-docs check --strict`. |
@@ -225,9 +226,11 @@ To keep check output on a separate disk, set `BUILD_SCRATCH_ROOT` to an existing
 BUILD_SCRATCH_ROOT=/path/to/build-scratch
 ```
 
-Each check then creates a private temporary directory under that root and locks it while running. This needs Bash 4.2 or later, util-linux `flock`, and GNU `rm` for cleanup. Without the setting, checks use the normal temporary directory.
+Each check then creates a private temporary directory under that root and locks it while running. This needs a POSIX `sh`, util-linux `flock`, and GNU `rm` for cleanup. Without the setting, checks use the normal temporary directory.
 
 `just clean` removes this project's completed, marked runs under the root, including runs from other checkouts that share it. It skips runs that are still active. `uv` keeps its own dependency cache.
+
+`git worktree add` does not copy the ignored `.env.just`, so checks in a new worktree would use the normal temporary directory. Run `just install-worktree-hook` once per clone. It sets the `hook.build-scratch-env.command` and `hook.build-scratch-env.event` keys in the clone's git config, so each new worktree runs a `post-checkout` hook that copies `.env.just` from the main checkout. A git release without config-based hooks ignores those keys and copies nothing. The hook never overwrites an existing file and never fails a checkout. It skips the copy, with a message on stderr, when git does not ignore `.env.just` in the new worktree. `git worktree add --no-checkout` runs no hook, so copy the file by hand there.
 
 ### Optional Builds hook
 
