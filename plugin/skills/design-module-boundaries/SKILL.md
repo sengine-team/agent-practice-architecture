@@ -15,6 +15,8 @@ If the project uses Agent Practice Sprawl, use `agent-practice-sprawl:agent-prac
 
 When an existing working prototype needs these boundaries introduced incrementally, use `refactor-into-modules` to capture behavior and migrate callers.
 
+When a project has more than one source file, place modules in subdirectories (`src/`, `scripts/`, `tests/`, etc.) rather than accumulating source files at the repository root; keep the top level to README, LICENSE/notices, build tooling, manifests, and config (at most one conventional root entry script).
+
 | Decision | What to record |
 | --- | --- |
 | Ownership | Name the owner of each affected rule and invariant. Name who can write the authoritative state and how other modules read it. |
