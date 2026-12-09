@@ -1,0 +1,7 @@
+---
+# Prose keeps one paragraph per line; reference docs carry frontmatter title
+# plus an H1.
+config:
+  MD013: false
+  MD025:
+    front_matter_title: ""

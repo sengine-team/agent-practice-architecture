@@ -17,7 +17,7 @@ host: claude-code
 
 ## Goal
 
-Add guidance from the "LLM UI Smells" gist to Agent Practice Architecture so agents that design, build, and verify interfaces avoid leaked prompt text, invented values, needless badges, and decoration. Source: https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb
+Add guidance from the "LLM UI Smells" gist to Agent Practice Architecture so agents that design, build, and verify interfaces avoid leaked prompt text, invented values, needless badges, and decoration. Source: <https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb>
 
 ## Done
 

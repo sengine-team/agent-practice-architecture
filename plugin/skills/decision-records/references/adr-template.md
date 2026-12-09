@@ -15,7 +15,7 @@ date: YYYY-MM-DD
 
 ## Example
 
-**Keep the pytest reminder in the optional build plugin**
+### Keep the pytest reminder in the optional build plugin
 
 Contributors can run the repo’s tests with just and the Python toolchain. Putting the reminder in repo-local agent settings would also show it to contributors whose agents trust the checkout, even if they never installed our plugin. We chose to put the reminder in the plugin and keep scratch handling in the test recipe. The cost is that we maintain and test hook delivery separately for each supported agent.
 
