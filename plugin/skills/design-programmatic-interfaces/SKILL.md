@@ -1,6 +1,6 @@
 ---
 name: design-programmatic-interfaces
-description: Use when a human-facing application needs a supported API, CLI, library, or tool interface so scripts, agents, or another client can inspect, edit, preview, or resume the same domain work, such as a document, drawing, or scene.
+description: Use when a human-facing or LLM-driven application needs a supported API, CLI, MCP tool, library, or programmatic interface so scripts, LLMs, agents, or another client can operate, inspect, edit, preview, or resume domain work (with or without a UI).
 ---
 <!-- agent-practice-docs: ignore -->
 
@@ -27,7 +27,7 @@ Use a diagram when the caller requests one or when seeing the exchange helps set
 
 If Agent Practice Diagramming is installed, hand it the question, the contract or trace, and any format the caller asked for. It chooses the tool and draws the picture. Otherwise list what the picture must show and mark the drawing open. The [drawing reference](../design-a-user-flow/references/drawing-designs.md) lists what to send. Check the picture against the contract and resolve any open retry rule in the interface design.
 
-Leave the implementer the operation contract, state owner, caller entry points, compatibility expectations, and acceptance cases. Hand off bindings, storage, protocol wiring, and test code to the applicable implementation guidance.
+Leave the implementer the operation contract, state owner, caller entry points, compatibility expectations, and acceptance cases. Include a verification-stage task to add or update the same shared `docs/features/<slug>.md` map (and `docs/features/README.md`) covering `llm` / programmatic surfaces and any human↔LLM continuation points with stable `feat.<id>` IDs and zero internal code narration once `verify-user-flow` passes; do not publish unshipped behavior as `status: active` at design time. Hand off bindings, storage, protocol wiring, and test code to the applicable implementation guidance.
 
 Return the contract's acceptance cases through the [active planner handoff](../design-a-user-flow/SKILL.md#hand-off-the-design).
 
