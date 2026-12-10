@@ -41,9 +41,11 @@ Source: [diagrams/install.puml](diagrams/install.puml).
 
 ## What `just ci` checks before a change lands
 
-`just ci` runs `just check`, which runs five steps in order and stops at the first failure. The lint step checks the shell scripts with `shfmt` and `shellcheck`. The package check and pytest cover the shipped skills. Agent Practice Docs checks the indexed Markdown, including this page. Agent Practice Sprawl compares growth with the recorded baseline and the module budgets in [`agent-practice-sprawl.toml`](../agent-practice-sprawl.toml). The package check and pytest run inside [`scripts/with-build-scratch`](../scripts/with-build-scratch), which gives each run a private, locked temporary directory when `BUILD_SCRATCH_ROOT` is set. The [manual](manual.md) covers the toolchain and the scratch setting.
+`just ci` runs the seven checks in [`just check`](../justfile) in order and stops at the first failure. It starts by checking justfile and TOML formatting, then lints shell scripts with `shfmt` and `shellcheck` and lints Markdown, TOML, and YAML. The package check and pytest cover the shipped skills. Agent Practice Docs checks the indexed Markdown, including this page. Agent Practice Sprawl compares growth with the recorded baseline and the module budgets in [`agent-practice-sprawl.toml`](../agent-practice-sprawl.toml) without updating the baseline.
 
-![Gate picture: just ci runs lint, check-package, test, check-docs and agent-practice-sprawl, and each step points to the files it reads](diagrams/gate.svg)
+The package check and pytest run inside [`scripts/with-build-scratch`](../scripts/with-build-scratch), which gives each run a private, locked temporary directory when `BUILD_SCRATCH_ROOT` is set. The [manual](manual.md) covers the toolchain and the scratch setting.
+
+![Just ci runs format-check-config, lint, lint-config, check-package, test, check-docs, and agent-practice-sprawl in order. Each step points to the files it checks.](diagrams/gate.svg)
 
 Source: [diagrams/gate.puml](diagrams/gate.puml).
 

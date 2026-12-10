@@ -207,11 +207,13 @@ The skills read your project's instructions, such as `AGENTS.md` or `CLAUDE.md`,
 
 ## Contribute to this repository
 
-The checks need `just`, Bash 4.2 or later, Python 3.9 or later, `uv`, `shfmt` and `shellcheck`. The docs and growth checks also need `agent-practice-docs` and `agent-practice-sprawl` on your `PATH`. Run these from the checkout:
+The checks need `just`, Bash 4.2 or later, Python 3.9 or later, and `uv`. The lint and config tools are `shfmt`, `shellcheck`, `taplo`, `markdownlint-cli2`, and `yamllint`. [`mise.toml`](../mise.toml) pins their versions. Put `agent-practice-docs` and `agent-practice-sprawl` on your `PATH` for the docs and growth checks. Run these commands from the checkout.
 
 | Command | What it does |
 | --- | --- |
-| `just ci` | Runs the full gate: shell lint, package checks, tests, docs, and growth. `just check` is the same gate. |
+| `just ci` | Runs config format checks, shell and config lint, package checks, tests, docs, and growth checks. `just check` runs the same checks. |
+| `just format-check-config` | Checks justfile and TOML formatting. |
+| `just lint-config` | Lints tracked Markdown, TOML, and YAML files. |
 | `just lint` | Checks the formatting of `install.sh`, the scripts in `scripts/` and `plugin/tests/run.bash` with `shfmt`, and checks them with `shellcheck`. |
 | `just test -k NAME` | Runs only the pytest tests that match `NAME`. Other pytest options pass through, as in `just test -k 'diagram_handoff' -v`. |
 | `just check-package` | Checks the packaged files and their links. |
