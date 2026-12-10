@@ -12,10 +12,18 @@ pytest_timeout = true
 max_unpushed_commits = 30
 
 [[module]]
+name = "tests.diagram-handoff"
+paths = []
+tests = ["plugin/tests/test_diagram_handoff.py"]
+owns = "Check the diagram handoff and the packaged architecture skills."
+budget_lines = 28
+reason = "Transfer the 28 measured test lines from the shared tests budget."
+
+[[module]]
 name = "tests"
 paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
-budget_lines = 81
-reason = "Set by agent-practice-sprawl init 2026-12-01: current size plus 15%. Owner to review."
+budget_lines = 53
+reason = "Keep the remaining share of the original 81-line budget after transferring 28 lines to tests.diagram-handoff."
 
 [[module]]
 name = "installer"
