@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2154
+# shellcheck shell=bash
 test_all_fails_before_mutation() {
 	new_work claude,codex,grok
 	assert_status 1 --host all

@@ -32,8 +32,8 @@ agent-practice-sprawl *args:
 lint:
     shfmt -ln posix -d install.sh scripts/clean-build-scratch scripts/copy-build-scratch-env scripts/with-build-scratch
     shellcheck -s sh install.sh scripts/clean-build-scratch scripts/copy-build-scratch-env scripts/with-build-scratch
-    shfmt -ln bash -d plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash tests/install/harness.bash tests/install/selection.bash tests/install/registration.bash tests/install/staging.bash tests/native-install.bash
-    shellcheck -s bash -x plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash tests/install/harness.bash tests/install/selection.bash tests/install/registration.bash tests/install/staging.bash tests/native-install.bash
+    shfmt -ln bash -d plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash tests/install/*.bash tests/native-install.bash
+    shellcheck -s bash -x --check-sourced plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash tests/native-install.bash
 
 # Check justfile and TOML formatting.
 format-check-config: format-check-just-config format-check-toml-config

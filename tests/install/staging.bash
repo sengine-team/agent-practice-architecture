@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2154
+# shellcheck shell=bash
 test_agy_validate_strict() {
 	new_work ""
 	[[ -n $real_agy ]] || fail "agy is not on PATH"

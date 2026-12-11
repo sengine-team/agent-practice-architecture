@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash
 root=$(CDPATH='' cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 origin_path=$PATH
 mktemp_bin=$(PATH="/usr/bin:/bin:$origin_path" command -v mktemp)
@@ -244,11 +244,8 @@ run_install() {
 assert_status() {
 	local want=$1
 	shift
-	local status
-	set +e
-	run_install "$@" >"$work/out" 2>"$work/err"
-	status=$?
-	set -e
+	local status=0
+	run_install "$@" >"$work/out" 2>"$work/err" || status=$?
 	[[ $status -eq $want ]] || fail "exit $status, want $want; stderr=$(cat "$work/err")"
 }
 

@@ -1,4 +1,4 @@
-# shellcheck shell=bash disable=SC2154
+# shellcheck shell=bash
 test_double_run_is_idempotent() {
 	new_work claude,codex,grok,agy
 	assert_status 0 --host all
@@ -37,7 +37,7 @@ state = Path(sys.argv[1])
     encoding="utf-8",
 )
 PY
-	copy=$work/other-checkout
+	local copy=$work/other-checkout
 	mkdir -p -- "$copy"
 	(cd "$copy" && sh "$root/install.sh" --host all >"$work/out" 2>"$work/err")
 	assert_log_count 1 claude plugin marketplace remove "$marketplace_name"
@@ -59,7 +59,7 @@ test_grok_preserves_shared_repository() {
 	new_work grok
 	printf '%s\n' '[{"name":"agent-practice-architecture","repo_key":"shared"},{"name":"other","repo_key":"shared"}]' >"$state/grok.json"
 	assert_status 1 --host grok
-	assert_log_count 0 grok plugin uninstall
+	assert_log_count "$(log_count grok plugin list --json)" grok
 	grep -q 'another Grok plugin shares' "$work/err" || fail "shared Grok repository was not preserved"
 	pass "Grok preserves other plugins sharing a repository"
 }
