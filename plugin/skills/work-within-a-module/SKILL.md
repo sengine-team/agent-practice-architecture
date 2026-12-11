@@ -16,7 +16,7 @@ When evidence reveals a necessary edit already within the user's authority, reco
 
 ## Order contract and consumer changes
 
-Name the authoritative definition, its owner, derived files, and affected consumers. Follow the repository's compatibility rules. Change the owning definition first, regenerate derived files, then update affected consumers and tests as appropriate. For components that land or release independently, specify which versions must coexist and the landing order that keeps each intermediate state usable. Include existing persisted data and clients in the compatibility checks.
+Name the authoritative definition, its owner, derived files, and affected consumers. Follow the repository's compatibility rules. Change the owning definition first, regenerate derived files, then update affected consumers and tests as appropriate. For components that land or release independently, specify which versions must coexist and the landing order that keeps each intermediate state usable. While both versions run, a v2 write, then a v1 edit of an unrelated field, then a v2 read must keep both the new field and the edit, unless old writers reject before writing. Read-modify-write preserves unknown fields. Add an unknown arm to a closed enum before writing a new variant. Include existing persisted data and clients in the compatibility checks.
 
 Use `design-module-boundaries` when ownership or dependency direction needs a design decision. Use `design-programmatic-interfaces` when defining or changing the public operation. Verify affected callers through the supported entry point.
 

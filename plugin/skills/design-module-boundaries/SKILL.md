@@ -19,11 +19,11 @@ When a project has more than one source file, place modules in subdirectories (`
 
 | Decision | What to record |
 | --- | --- |
-| Ownership | Name the owner of each affected rule and invariant. Name who can write the authoritative state and how other modules read it. |
+| Ownership | Name the owner of each affected rule and invariant, who can invalidate it, and where the write decides. A check followed by a separate write is a race: enforce the invariant with an atomic update, compare-and-set on the revision, a unique constraint, or a single writer. A derived cache, index, or view is never an input to a write. Name who can write the authoritative state and how other modules read it. |
 | Dependencies | Write each changed edge as `consumer → contract it calls`. Trace real callers. Check for cycles, writes that bypass the owner, and rules duplicated across callers. If infrastructure varies, have the owner define the operations it needs and let application wiring supply the implementation. |
 | Consumer compatibility | List existing entry points and the inputs, outcomes, errors, and ordering or retry guarantees callers rely on. Include older persisted data where supported. For an intentional change, identify affected consumers and order the migration so each step keeps its callers working. Use `design-programmatic-interfaces` when an operation gains or changes a programmatic caller. |
 | Ownership and import rules | Record each module’s scope, public entry points, callers, permitted imports, and migration exceptions. Use the project’s existing format. A project using Agent Practice Sprawl can follow [Agent Practice Sprawl charters and migrations](references/sprawl-charters.md). |
-| Test evidence | Name a repo-native test and its expected outcomes. Exercise the owner through a public operation with controlled dependencies so the test runs independently of unrelated application components. Add a focused integration check where wiring or real storage matters. Check each affected entry point for compatibility or its intended change. |
+| Test evidence | Name a repo-native test and its expected outcomes. Exercise the owner through a public operation with controlled dependencies so the test runs independently of unrelated application components. Add a focused integration check where wiring or real storage matters. When writers can compete, run them on the real store and assert exactly one update lands. Replay a redelivery after commit and before acknowledgement and count one effect. Check each affected entry point for compatibility or its intended change. |
 
 ## Layered drawing example
 
