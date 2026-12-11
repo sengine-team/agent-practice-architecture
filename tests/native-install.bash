@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Supply native CLI directories on NATIVE_HOST_PATH, including system utilities.
-set -euo pipefail
+set -euo pipefail # Supply native CLI directories on NATIVE_HOST_PATH, including system utilities.
 root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
@@ -38,8 +37,7 @@ mv checkout 'moved checkout'
 native './moved checkout/install.sh' --host all
 check_hosts 1
 [[ $(readlink "$base/current") == "$version" ]]
-# A content change with the same manifest version must reach every host cache.
-skill=skills/decision-records/SKILL.md
+skill=skills/decision-records/SKILL.md # A content change with the same manifest version must reach every host cache.
 printf '\nUpdated from moved checkout.\n' >>"moved checkout/plugin/$skill"
 native './moved checkout/install.sh' --host all
 check_hosts 1

@@ -29,7 +29,7 @@ pass() {
 tool_link() {
 	local name=$1
 	local found
-	found=$(PATH="/usr/bin:/bin:$origin_path" command -v "$name") || fail "missing tool $name"
+	found=$(if [ "$name" = bash ] && cand=$(PATH="$origin_path" command -v bash) && ver=$("$cand" --version) && ver=${ver#*version } && maj=${ver%%.*} && min=${ver#*.} && min=${min%%[!0-9]*} && [ "$((maj > 4 || (maj == 4 && min >= 2)))" -eq 1 ]; then printf '%s\n' "$cand"; else PATH="/usr/bin:/bin:$origin_path" command -v "$name"; fi) || fail "missing tool $name"
 	ln -sfn "$found" "$tools/$name"
 }
 

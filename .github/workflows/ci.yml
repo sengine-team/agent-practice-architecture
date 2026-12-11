@@ -1,0 +1,75 @@
+---
+name: ci
+
+# ubuntu-latest: Python tests and the Bash installer suite.
+# macos-latest: the same Bash and Python tests. macOS Bash 3.2 is too old.
+# windows-latest: Python tests and a Git Bash installer smoke.
+# tests/native-install.bash needs the Linux host binaries and does not run here.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Set up just
+        if: runner.os != 'Windows'
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3  # v4.0.0
+
+      - name: Install Bash 4.2 or newer
+        if: runner.os == 'macOS'
+        run: |
+          brew install bash
+          echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+
+      - name: Python tests
+        run: |
+          python -m pip install --disable-pip-version-check pytest pytest-timeout
+          python -m pytest -q
+
+      - name: Bash installer tests
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s %s\n' \
+            "Skipping tests/native-install.bash." \
+            "Linux-only host binaries: claude, codex, grok, agy."
+          bash tests/test_install.bash
+
+      - name: Git Bash installer smoke
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s %s\n' \
+            "Skipping tests/native-install.bash." \
+            "Linux-only host binaries: claude, codex, grok, agy."
+          sh ./install.sh --help
+          work=$(mktemp -d)
+          trap 'rm -rf -- "$work"' EXIT
+          mkdir -p -- "$work/home" "$work/xdg"
+          HOME="$work/home" XDG_DATA_HOME="$work/xdg" \
+            sh ./install.sh --dry-run --host none
+          printf '%s\n' "Skipping install.sh --host none: Windows Python has no fcntl."

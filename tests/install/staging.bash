@@ -1,7 +1,9 @@
 # shellcheck shell=bash
 test_agy_validate_strict() {
-	new_work ""
+	[[ -n $real_agy || ${CI:-} != true ]] || printf '%s\n' "SKIP agy plugin validate --strict: the agy host binary is not on PATH"
+	[[ -n $real_agy || ${CI:-} != true ]] || return 0
 	[[ -n $real_agy ]] || fail "agy is not on PATH"
+	new_work ""
 	assert_status 0 --host none
 	"$real_agy" plugin validate --strict "$(stage_plugin)" >"$work/agy.out" 2>"$work/agy.err"
 	pass "agy plugin validate --strict passes on the staged plugin"
