@@ -1,0 +1,35 @@
+---
+kind: feature
+status: active
+last_verified: 2026-12-11
+actors: [human, llm]
+surfaces: [cli]
+---
+
+# Install the eight skills in Codex
+
+## Sub-features
+
+- `feat.install-bundle` (human, llm / cli) installs the full set from a local checkout.
+- `feat.confirm-bundle` (human, llm / cli) checks the enabled plugin and its installed skills.
+
+## How to get to it
+
+Open a shell in the checkout with the Codex CLI on PATH.
+
+For an isolated installation, use the [verification skill](../../.agents/skills/verify-app/SKILL.md).
+
+## Driving it
+
+1. Run `sh ./install.sh codex`. A successful install prints the installed plugin root and exits zero.
+2. Run `codex plugin list --marketplace agent-practice-architecture-local`. Find the architecture plugin and its `installed, enabled` status.
+3. In the printed plugin root, check the eight skill directories against the names under “Which skill to use” in the [quick start](../../README.md). Each has a readable SKILL.md.
+4. To use a skill, start a new session with that profile and name it in your request.
+
+## Gotchas
+
+Create the isolated Codex profile before installation and use the same profile for the list command.
+
+Keep the bundle together so the skills can follow their shared references.
+
+The [manual](../manual.md) gives separate install and confirmation commands for Claude Code, Grok and Antigravity.
