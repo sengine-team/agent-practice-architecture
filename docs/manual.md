@@ -21,7 +21,7 @@ cd agent-practice-architecture
 
 Every agent gets the same eight skills from `plugin/skills/`. Install all eight together, because the skills link to each other and share reference files. Copying one skill folder on its own is not supported.
 
-Run the installer from the checkout. With no arguments it registers every agent CLI it finds on `PATH`. `just install` forwards its arguments to `./install.sh`. A positional name such as `claude` still works, and the installer prints a reminder to use `--host`.
+Run the installer from the checkout. With no arguments it registers every agent CLI it finds on `PATH`. `just install` forwards its arguments to `./install.sh`. A positional name such as `claude` still works, and the installer prints a reminder to use `--host`. The installer maintainers own that positional form. Delete it in the change that removes this sentence and the tests that still pass a bare host name.
 
 ## Install for Claude Code
 
@@ -210,7 +210,7 @@ The checks need `just`, Bash 4.2 or later, Python 3.9 or later, the Antigravity 
 | `just ci` | Runs config format checks, shell and config lint, package checks, tests, docs, and growth checks. `just check` runs the same checks. |
 | `just format-check-config` | Checks justfile and TOML formatting. |
 | `just lint-config` | Lints tracked Markdown, TOML, and YAML files. |
-| `just lint` | Checks `install.sh` and the scratch scripts with POSIX `shfmt` and `shellcheck`, and checks `scripts/install-main.bash`, `tests/test_install.bash`, and `plugin/tests/run.bash` as Bash. |
+| `just lint` | Checks `install.sh` and the scratch scripts with POSIX `shfmt` and `shellcheck`, and checks `scripts/install-main.bash`, `tests/test_install.bash`, `tests/install/*.bash`, `tests/native-install.bash`, and `plugin/tests/run.bash` as Bash. |
 | `just test-native-install` | Set `NATIVE_HOST_PATH` to a PATH containing the four native CLIs and system utilities. The test creates a private HOME, checks duplicate cleanup, repeats installation from a moved checkout, and checks uninstall. It requires jq. |
 | `just test -k NAME` | Runs only the pytest tests that match `NAME`. Other pytest options pass through, as in `just test -k 'diagram_handoff' -v`. |
 | `just check-package` | Checks the packaged files and their links. |

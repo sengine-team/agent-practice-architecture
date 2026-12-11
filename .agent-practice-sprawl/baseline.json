@@ -26,6 +26,12 @@
       "installer::clusters": {
         "value": 0
       },
+      "tests.diagram-handoff::clusters": {
+        "value": 0
+      },
+      "tests.installer::clusters": {
+        "value": 0
+      },
       "worktree-hook::clusters": {
         "value": 0
       }

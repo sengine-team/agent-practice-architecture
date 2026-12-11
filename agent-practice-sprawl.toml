@@ -22,7 +22,7 @@ reason = "Transfer the 28 measured test lines from the shared tests budget."
 [[module]]
 name = "tests.installer"
 paths = []
-tests = ["tests/test_install.bash", "tests/native-install.bash"]
+tests = ["tests/test_install.bash", "tests/native-install.bash", "tests/install/**"]
 owns = "Isolated native and stub host-CLI tests for the unified installer."
 budget_lines = 650
 reason = "Covers auto, all, none, idempotent reruns, path changes, dry-run, uninstall, usage errors, and strict agy validation."

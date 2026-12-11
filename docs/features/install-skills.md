@@ -15,7 +15,7 @@ surfaces: [cli]
 
 ## How to get to it
 
-Open a shell in the checkout with the Codex CLI on PATH.
+Open a shell in the checkout with the Codex CLI on PATH. The [unified installer](install-contract.md) is the same `./install.sh` entry for every host.
 
 For an isolated installation, use the [verification skill](../../.agents/skills/verify-app/SKILL.md).
 
