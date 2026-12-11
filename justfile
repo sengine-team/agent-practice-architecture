@@ -5,9 +5,9 @@ set positional-arguments
 default:
     @just --list
 
-# Install this checkout for one agent (claude, codex, grok, or agy).
-install agent:
-    @sh ./install.sh "$1"
+# Install this checkout. Arguments go to ./install.sh.
+install *args:
+    @sh ./install.sh "$@"
 
 # Run the full gate: config, shell lint, package, tests, docs and sprawl.
 check: format-check-config lint lint-config check-package test check-docs agent-practice-sprawl
@@ -28,8 +28,8 @@ agent-practice-sprawl *args:
 lint:
     shfmt -ln posix -d install.sh scripts/clean-build-scratch scripts/copy-build-scratch-env scripts/with-build-scratch
     shellcheck -s sh install.sh scripts/clean-build-scratch scripts/copy-build-scratch-env scripts/with-build-scratch
-    shfmt -ln bash -d plugin/tests/run.bash
-    shellcheck -s bash plugin/tests/run.bash
+    shfmt -ln bash -d plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash
+    shellcheck -s bash plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash
 
 # Check justfile and TOML formatting.
 format-check-config: format-check-just-config format-check-toml-config
@@ -93,6 +93,7 @@ check-package:
 # agent-practice-builds: pytest
 [doc("Run pytest. Pass options or paths as needed.")]
 test *args:
+    @scripts/with-build-scratch bash tests/test_install.bash
     @scripts/with-build-scratch uv run --no-project --with pytest --with pytest-timeout python -m pytest -q "$@"
 
 # Remove this project's completed, marked scratch runs.

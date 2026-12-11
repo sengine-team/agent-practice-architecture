@@ -29,10 +29,11 @@ Characterize the existing script with recording stand-ins for the agent CLIs at 
 
 | Input | Expected calls and exit |
 | --- | --- |
-| Unknown agent | Usage on standard error, exit 2, no agent calls. |
-| Codex, registration exits 17 | One marketplace-add call with the checkout path, exit 17, no plugin-add call. |
-| Codex, registration succeeds | Marketplace add, then plugin add with the marketplace-qualified name. Return the final command's status. |
-| Claude | One plugin-install call with the plugin name and `--marketplace` followed by the checkout path. Return its status. |
-| Grok or Antigravity | One plugin-install call to the selected CLI with the absolute plugin directory as one argument. Return its status. |
+| Unknown host or option | Usage on standard error, exit 2, no agent calls. |
+| Codex, marketplace remove or add fails | Exit 1, and no plugin-add call. |
+| Codex, marketplace root already matches | Plugin add with the marketplace-qualified name, and no marketplace add. |
+| Claude, marketplace path already matches | Marketplace update, then plugin install or plugin update. |
+| Grok | Uninstall each existing entry, then one plugin install with `--trust` on the staged plugin directory. |
+| Antigravity | Strict validation of the staged plugin, then one plugin install of that directory. |
 
-If only Codex registration changes, keep the public script and isolate that two-command sequence first. A common registration step looks tidy but would introduce an extra operation for the direct installers. Run the same traces before and after the move. A second recorded call after exit 17 exposes a behavior change even if every successful installation still follows the expected path.
+If only Codex registration changes, keep the public script and isolate that sequence first. A shared helper that also wraps the other hosts would add calls those hosts do not make. Run the same traces before and after the move. A second recorded call after the marketplace command fails exposes a behavior change even if every successful installation still follows the expected path.

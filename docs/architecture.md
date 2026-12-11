@@ -1,7 +1,7 @@
 ---
 kind: architecture
 status: active
-last_verified: 2026-12-06
+last_verified: 2026-12-11
 ---
 
 # How Agent Practice Architecture fits together
@@ -33,15 +33,17 @@ Source: [diagrams/skill-handoffs.puml](diagrams/skill-handoffs.puml). Open the S
 
 ## What the installer runs for each agent
 
-[`install.sh`](../install.sh) checks the agent name and that its CLI is on `PATH`, then hands the checkout to that CLI. Claude and Codex install through this repository's marketplace manifests. Grok and Antigravity (`agy`) take the `plugin/` directory directly. `just install <agent>` runs the same script.
+[`install.sh`](../install.sh) is the POSIX entry for [`scripts/install-main.bash`](../scripts/install-main.bash). It stages the marketplace files and `plugin/` under `$XDG_DATA_HOME/agent-practices/agent-practice-architecture/current`, then registers that copy. `--host auto` uses every installed CLI. `--host all` stops before copying files if any of the four CLIs is missing. `--host none` stages the copy and skips registration. `--dry-run` prints the plan and changes nothing. `--uninstall` removes this plugin's registrations. A positional host name is a deprecated alias for `--host`. `just install` forwards its arguments to the script.
 
-![Install activity: install.sh validates the agent and its CLI, then runs claude plugin install, two codex plugin commands, or grok/agy plugin install on the plugin directory](diagrams/install.svg)
+Claude updates its marketplace when the path already matches, and replaces it when the path differs. Codex replaces its marketplace only when the root differs, then adds the plugin. Grok uninstalls every entry named `agent-practice-architecture` before installing the staged plugin with `--trust`. Antigravity validates the staged plugin with `agy plugin validate --strict`, then installs it. If hashing or replacing the `current` link fails, the installer exits and leaves an existing `current` link unchanged.
+
+![Install activity: install.sh checks the requested CLIs, stages the plugin under the user data directory, then updates or replaces each host registration](diagrams/install.svg)
 
 Source: [diagrams/install.puml](diagrams/install.puml).
 
 ## What `just ci` checks before a change lands
 
-`just ci` runs the seven checks in [`just check`](../justfile) in order and stops at the first failure. It starts by checking justfile and TOML formatting, then lints shell scripts with `shfmt` and `shellcheck` and lints Markdown, TOML, and YAML. The package check and pytest cover the shipped skills. Agent Practice Docs checks the indexed Markdown, including this page. Agent Practice Sprawl compares growth with the recorded baseline and the module budgets in [`agent-practice-sprawl.toml`](../agent-practice-sprawl.toml) without updating the baseline.
+`just ci` runs the seven checks in [`just check`](../justfile) in order and stops at the first failure. It starts by checking justfile and TOML formatting, then lints shell scripts with `shfmt` and `shellcheck` and lints Markdown, TOML, and YAML. The package check covers the shipped skills. The test recipe runs [`tests/test_install.bash`](../tests/test_install.bash), then pytest. Agent Practice Docs checks the indexed Markdown, including this page. Agent Practice Sprawl compares growth with the recorded baseline and the module budgets in [`agent-practice-sprawl.toml`](../agent-practice-sprawl.toml) without updating the baseline.
 
 The package check and pytest run inside [`scripts/with-build-scratch`](../scripts/with-build-scratch), which gives each run a private, locked temporary directory when `BUILD_SCRATCH_ROOT` is set. The [manual](manual.md) covers the toolchain and the scratch setting.
 

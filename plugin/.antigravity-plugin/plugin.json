@@ -1,0 +1,6 @@
+{
+  "name": "agent-practice-architecture",
+  "version": "0.2.0",
+  "description": "Design and verify interfaces, module boundaries, and user flows.",
+  "license": "Apache-2.0"
+}

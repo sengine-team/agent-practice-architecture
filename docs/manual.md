@@ -1,7 +1,7 @@
 ---
 kind: process
 status: active
-last_verified: 2026-12-06
+last_verified: 2026-12-11
 ---
 
 # Agent Practice Architecture manual
@@ -12,6 +12,8 @@ This manual explains how to install the eight Agent Practice Architecture skills
 
 Install the plugin from a clone of this repository on macOS, Linux, or inside a WSL distribution. Install your agent's CLI in the same environment, and make sure it is on your `PATH`. The installer stops with a message if it cannot find the CLI.
 
+The installer needs Bash 4.2 or newer and `sha256sum`. macOS ships an older Bash, so install a newer Bash and put it on `PATH`.
+
 ```sh
 git clone https://github.com/sengine-team/agent-practice-architecture.git
 cd agent-practice-architecture
@@ -19,7 +21,7 @@ cd agent-practice-architecture
 
 Every agent gets the same eight skills from `plugin/skills/`. Install all eight together, because the skills link to each other and share reference files. Copying one skill folder on its own is not supported.
 
-Run each installer command from the checkout. If you use `just`, `just install <agent>` runs the same installer.
+Run the installer from the checkout. With no arguments it registers every agent CLI it finds on `PATH`. `just install` forwards its arguments to `./install.sh`. A positional name such as `claude` still works, and the installer prints a reminder to use `--host`.
 
 ## Install for Claude Code
 
@@ -29,7 +31,7 @@ Run the installer with `claude`:
 sh ./install.sh claude
 ```
 
-It runs `claude plugin install agent-practice-architecture --marketplace "$PWD"`. That adds a marketplace named `agent-practice-architecture-local` to your Claude Code user settings and installs the plugin at user scope. Claude Code reads the skills in place from this checkout's `plugin/` folder, so keep the checkout where it is.
+The installer copies this checkout's marketplace files and `plugin/` directory into `agent-practices/agent-practice-architecture/current` under `$XDG_DATA_HOME` (or `~/.local/share` when that variable is unset). It points the `agent-practice-architecture-local` marketplace at that staged copy. When the marketplace already uses that path, it updates the marketplace. When the marketplace points somewhere else, it removes that entry and adds the staged copy at user scope. It then installs the plugin, or updates it when the plugin is already installed. Claude Code reads the staged copy, so run the installer again after you pull changes.
 
 Confirm the install:
 
@@ -48,7 +50,7 @@ Run the installer with `codex`:
 sh ./install.sh codex
 ```
 
-It runs two commands. `codex plugin marketplace add "$PWD"` adds the `agent-practice-architecture-local` marketplace to `~/.codex/config.toml`. Then `codex plugin add agent-practice-architecture@agent-practice-architecture-local` installs the plugin. Codex copies the plugin into `~/.codex/plugins/cache/agent-practice-architecture-local/agent-practice-architecture/0.2.0/`.
+The installer uses the same staged copy. It adds the `agent-practice-architecture-local` marketplace when Codex does not already have it, and replaces that marketplace when its root is a different directory. It then runs `codex plugin add agent-practice-architecture@agent-practice-architecture-local`. Codex copies the plugin into its cache for that marketplace. The manifest version is `0.2.0`.
 
 If you set `CODEX_HOME`, Codex uses that folder instead of `~/.codex`. The folder must already exist, or Codex stops with `failed to resolve CODEX_HOME`.
 
@@ -68,7 +70,7 @@ Run the installer with `grok`:
 sh ./install.sh grok
 ```
 
-It runs `grok plugin install "$PWD/plugin"`. Grok asks you to confirm that you trust the plugin. Without a terminal to ask in, Grok stops and prints the same command with `--trust` added. Run that command yourself if you trust this checkout. Grok copies the plugin into `~/.grok/installed-plugins/plugin-<id>/`.
+The installer uninstalls every Grok entry whose name is `agent-practice-architecture`, then runs `grok plugin install` on the staged `plugin/` directory with `--trust`. A second run leaves one entry. Grok copies the plugin into `~/.grok/installed-plugins/plugin-<id>/`.
 
 Confirm the install:
 
@@ -87,7 +89,7 @@ Run the installer with `agy`:
 sh ./install.sh agy
 ```
 
-It runs `agy plugin install "$PWD/plugin"`. Antigravity copies the plugin into `~/.gemini/config/plugins/agent-practice-architecture/` and prints `skills : 8 installed` with the eight names.
+The installer runs `agy plugin validate --strict` on the staged plugin, then `agy plugin install` on that directory. Antigravity copies the plugin into `~/.gemini/config/plugins/agent-practice-architecture/` and prints `skills : 8 installed` with the eight names.
 
 Confirm the install:
 
@@ -113,24 +115,19 @@ Pull the new version first:
 git pull
 ```
 
-What comes next depends on the agent, because some agents read the checkout directly and others keep a copy.
-
-| Agent | What to do after `git pull` |
-| --- | --- |
-| Claude Code | Nothing to reinstall. Claude Code reads the checkout in place. Start a new session, or run `/reload-plugins` in an open one. |
-| Codex | Run `sh ./install.sh codex` again. It refreshes the cached copy. Then start a new session. |
-| Grok | Run `grok plugin uninstall agent-practice-architecture`, then `sh ./install.sh grok`. `grok plugin update` does not refresh this local install: it reports the plugin as live and leaves the old copy in place. |
-| Antigravity | Run `sh ./install.sh agy` again. It replaces the existing installation. |
+The agents read the staged copy, not the checkout you pulled. Run the same install command again. It publishes the new tree and refreshes each selected host. Start a new session afterwards. In an open Claude Code session you can run `/reload-plugins` after the installer finishes.
 
 ## Uninstall
 
-Each agent removes its own copy. Claude Code and Codex also keep the marketplace entry, which you can remove as a second step.
+Run `./install.sh --uninstall` to remove the registrations for every detected host. Add `--host claude` (or a comma-separated list) to remove one host and leave the others. Uninstalling all four hosts also deletes this repo's staged directory. It does not delete other directories under `agent-practices/`. The Claude and Codex commands remove this plugin's marketplace entry and leave the rest of those settings in place.
+
+The installer runs these commands for the hosts you select:
 
 | Agent | Commands |
 | --- | --- |
 | Claude Code | `claude plugin uninstall agent-practice-architecture@agent-practice-architecture-local`, then `claude plugin marketplace remove agent-practice-architecture-local` |
 | Codex | `codex plugin remove agent-practice-architecture@agent-practice-architecture-local`, then `codex plugin marketplace remove agent-practice-architecture-local` |
-| Grok | `grok plugin uninstall agent-practice-architecture` |
+| Grok | `grok plugin uninstall` for each installed entry of this plugin |
 | Antigravity | `agy plugin uninstall agent-practice-architecture` |
 
 ## Use the skills with an agent that has no plugin installer
@@ -199,11 +196,10 @@ The skills read your project's instructions, such as `AGENTS.md` or `CLAUDE.md`,
 
 | Symptom | Cause and fix |
 | --- | --- |
-| `Install the <agent> CLI and make it available on PATH first.` | The installer could not find that CLI. Install it, or fix your `PATH`, in the environment where you run the installer. |
-| `Usage: sh install.sh {claude\|codex\|grok\|agy}` | The installer takes exactly one agent name from that list. |
-| Grok prints `To proceed, re-run with --trust` | Grok had no terminal to ask for trust. Run the printed command if you trust this checkout. |
+| `install.sh: Install the <agent> CLI and make it available on PATH first.` | The installer could not find that CLI. Install it, or fix your `PATH`, in the environment where you run the installer. `--host all` stops before it copies files when any of the four CLIs is missing. |
+| `install.sh: unknown host` or `unknown option`, exit code 2 | The arguments are not part of the usage line. `--host` accepts `auto`, `all`, `none`, a host name, or a comma-separated list. |
 | Codex prints `failed to resolve CODEX_HOME` | `CODEX_HOME` names a folder that does not exist. Create it, or unset the variable. |
-| Codex, Grok, or Antigravity still uses old skill text after `git pull` | These agents keep a copy. Follow the update table above. |
+| An agent still uses old skill text after `git pull` | Run the installer again so it refreshes the staged copy, then start a new session. |
 
 ## Contribute to this repository
 
@@ -214,7 +210,7 @@ The checks need `just`, Bash 4.2 or later, Python 3.9 or later, and `uv`. The li
 | `just ci` | Runs config format checks, shell and config lint, package checks, tests, docs, and growth checks. `just check` runs the same checks. |
 | `just format-check-config` | Checks justfile and TOML formatting. |
 | `just lint-config` | Lints tracked Markdown, TOML, and YAML files. |
-| `just lint` | Checks the formatting of `install.sh`, the scripts in `scripts/` and `plugin/tests/run.bash` with `shfmt`, and checks them with `shellcheck`. |
+| `just lint` | Checks `install.sh` and the scratch scripts with POSIX `shfmt` and `shellcheck`, and checks `scripts/install-main.bash`, `tests/test_install.bash`, and `plugin/tests/run.bash` as Bash. |
 | `just test -k NAME` | Runs only the pytest tests that match `NAME`. Other pytest options pass through, as in `just test -k 'diagram_handoff' -v`. |
 | `just check-package` | Checks the packaged files and their links. |
 | `just check-docs` | Rebuilds the Agent Practice Docs index and runs `agent-practice-docs check --strict`. |

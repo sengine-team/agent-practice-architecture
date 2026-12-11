@@ -21,7 +21,7 @@ For an isolated installation, use the [verification skill](../../.agents/skills/
 
 ## Driving it
 
-1. Run `sh ./install.sh codex`. A successful install prints the installed plugin root and exits zero.
+1. Run `sh ./install.sh codex`. A successful install stages the plugin, prints `Staged plugin:` and that directory, and exits zero.
 2. Run `codex plugin list --marketplace agent-practice-architecture-local`. Find the architecture plugin and its `installed, enabled` status.
 3. In the printed plugin root, check the eight skill directories against the names under “Which skill to use” in the [quick start](../../README.md). Each has a readable SKILL.md.
 4. To use a skill, start a new session with that profile and name it in your request.
