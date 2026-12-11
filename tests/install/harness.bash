@@ -2,14 +2,8 @@
 root=$(CDPATH='' cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
 origin_path=$PATH
 mktemp_bin=$(PATH="/usr/bin:/bin:$origin_path" command -v mktemp)
-real_agy=
-real_just=
-if found=$(PATH="$origin_path" command -v agy); then
-	real_agy=$found
-fi
-if found=$(PATH="$origin_path" command -v just); then
-	real_just=$found
-fi
+real_agy=$(PATH="$origin_path" command -v agy) || real_agy=
+real_just=$(PATH="$origin_path" command -v just) || real_just=
 work=
 
 fail() {
@@ -229,10 +223,10 @@ def agy():
 PY
 	chmod 755 "$bin/host-stub"
 	local host
-	local IFS=','
-	for host in $present; do
-		[[ -n $host ]] || continue
-		ln -sfn host-stub "$bin/$host"
+	local -a hosts
+	IFS=',' read -ra hosts <<<"$present"
+	for host in "${hosts[@]}"; do
+		[[ -n $host ]] && ln -sfn host-stub "$bin/$host"
 	done
 	export PATH="$bin:$tools"
 }

@@ -6,13 +6,13 @@ test_double_run_is_idempotent() {
 	assert_log_count 1 claude plugin marketplace add "$(stage_link)" --scope user
 	assert_log_count 1 claude plugin marketplace update "$marketplace_name"
 	assert_log_count 1 codex plugin marketplace add "$(stage_link)"
-	[[ $(grok_named) -eq 1 ]]
+	[[ $(grok_named) -eq 1 ]] || fail "double-run registered Grok more than once"
 	pass "double-run is idempotent"
 }
 
 test_replace_stale_marketplace() {
 	new_work claude,codex,grok,agy
-	python3 - "$state" <<'PY'
+	python3 - "$state" <<'PY' || fail "could not seed stale marketplaces"
 import json
 import sys
 from pathlib import Path
@@ -39,19 +39,19 @@ state = Path(sys.argv[1])
 PY
 	local copy=$work/other-checkout
 	mkdir -p -- "$copy"
-	(cd "$copy" && sh "$root/install.sh" --host all >"$work/out" 2>"$work/err")
+	(cd "$copy" && sh "$root/install.sh" --host all >"$work/out" 2>"$work/err") || fail "stale reinstall failed: $(cat "$work/err")"
 	assert_log_count 1 claude plugin marketplace remove "$marketplace_name"
 	assert_log_count 1 claude plugin marketplace add "$(stage_link)" --scope user
 	assert_log_count 1 codex plugin marketplace remove "$marketplace_name"
 	assert_log_count 1 codex plugin marketplace add "$(stage_link)"
 	assert_log_count 2 grok plugin uninstall agent-practice-architecture --confirm --keep-data
-	[[ $(grok_named) -eq 1 ]]
+	[[ $(grok_named) -eq 1 ]] || fail "stale reinstall did not keep one Grok plugin"
 	python3 -c '
 import json, os
 from pathlib import Path
 rows = json.loads((Path(os.environ["STUB_STATE"]) / "grok.json").read_text())
 assert any(row.get("name") == "other-plugin" for row in rows)
-'
+' || fail "other-plugin was not preserved"
 	pass "reinstall replaces a marketplace that points elsewhere"
 }
 
@@ -86,9 +86,9 @@ test_uninstall_removes_only_this_repo() {
 	printf '%s\n' keep >"$xdg/agent-practices/other-repo/keep"
 	printf '%s\n' 'model = "keep"' >"$home/.codex/config.toml"
 	assert_status 0 --uninstall --host all
-	[[ ! -e $xdg/agent-practices/agent-practice-architecture ]]
-	[[ $(cat "$xdg/agent-practices/other-repo/keep") == keep ]]
-	[[ $(cat "$home/.codex/config.toml") == 'model = "keep"' ]]
+	[[ ! -e $xdg/agent-practices/agent-practice-architecture ]] || fail "uninstall left this repo in place"
+	[[ $(cat "$xdg/agent-practices/other-repo/keep") == keep ]] || fail "uninstall removed another repo"
+	[[ $(cat "$home/.codex/config.toml") == 'model = "keep"' ]] || fail "uninstall changed Codex config"
 	assert_log_count 1 claude plugin marketplace remove "$marketplace_name"
 	assert_log_count 1 agy plugin uninstall agent-practice-architecture
 	pass "uninstall removes only this repo"
