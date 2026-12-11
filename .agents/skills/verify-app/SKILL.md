@@ -7,14 +7,14 @@ description: Verify the local architecture skill bundle, request an import desig
 
 ## Launch
 
-From the repository root, run the following in one shell. Choose a writable scratch volume through TMPDIR if needed. Use the native Codex CLI, or a launcher that honors the supplied profile.
+From the repository root, run the following in one shell. Choose a writable scratch volume through TMPDIR if needed. Use the native Codex CLI, or a launcher that honors HOME, XDG_DATA_HOME and CODEX_HOME.
 
 ```sh
 set -eu
 run=$(mktemp -d "${TMPDIR:-/tmp}/architecture-verify.XXXXXXXX")
 mkdir "$run/profile" "$run/evidence"
 printf 'Evidence directory: %s\n' "$run/evidence"
-CODEX_HOME="$run/profile" sh ./install.sh codex >"$run/evidence/install.log" 2>&1
+HOME="$run/profile" XDG_DATA_HOME="$run/profile/data" CODEX_HOME="$run/profile" ./install.sh --host codex >"$run/evidence/install.log" 2>&1
 ```
 
 ## Doctor
@@ -56,6 +56,6 @@ The CI entry point is `just ci`.
 
 | Feature page | Source paths relative to the repository root |
 | --- | --- |
-| [install-skills.md](../../../docs/features/install-skills.md) | `install.sh`, `.agents/plugins/marketplace.json`, `plugin/.codex-plugin/plugin.json`, `plugin/skills/*/SKILL.md` |
+| [install-skills.md](../../../docs/features/install-skills.md) | `install.sh`, `scripts/install-main.bash`, `scripts/install_stage.py`, `scripts/install_query.py`, `.agents/plugins/marketplace.json`, `plugin/.codex-plugin/plugin.json`, `plugin/skills/*/SKILL.md` |
 | [design-import.md](../../../docs/features/design-import.md) | `plugin/skills/design-a-user-flow/SKILL.md`, `plugin/skills/design-a-user-flow/references/*.md` |
 | [verify-import.md](../../../docs/features/verify-import.md) | `plugin/skills/verify-user-flow/SKILL.md`, `plugin/skills/design-a-user-flow/references/*.md` |

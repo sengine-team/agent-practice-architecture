@@ -16,7 +16,7 @@ These steps work on macOS, Linux, or inside WSL. Install your agent's CLI first,
 2. Run the installer with the name of your agent: `claude`, `codex`, `grok`, or `agy`.
 
    ```sh
-   sh ./install.sh codex
+   ./install.sh --host codex
    ```
 
    To confirm a Codex install, run `codex plugin list --marketplace agent-practice-architecture-local` and look for `installed, enabled`. The [manual](docs/manual.md) gives the check for each agent.

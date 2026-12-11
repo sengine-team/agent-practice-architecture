@@ -62,8 +62,8 @@ add_selected() {
 }
 
 take_positional() {
-	[[ -z $positional ]] || usage_error "unexpected argument: $1"
-	positional=$1
+	[[ -n $1 && -z $positional ]] || usage_error "unexpected argument: $1"
+	case $1 in claude | codex | grok | agy) positional=$1 ;; *) usage_error "unknown positional host: $1" ;; esac
 }
 
 parse_args() {
@@ -79,6 +79,10 @@ parse_args() {
 			;;
 		--uninstall)
 			uninstall=1
+			shift
+			;;
+		--host=*)
+			host_tokens+=("${1#*=}")
 			shift
 			;;
 		--host)
@@ -119,6 +123,7 @@ expand_hosts() {
 	local -a pieces=()
 	local -a split=()
 	for token in "${host_tokens[@]}"; do
+		[[ -n $token && $token != *, && $token != *$'\n'* ]] || usage_error 'invalid host list'
 		IFS=',' read -r -a split <<<"$token"
 		for piece in "${split[@]}"; do
 			piece=$(trim "$piece")
@@ -194,7 +199,7 @@ resolve_hosts() {
 }
 
 require_python() {
-	command -v python3 >/dev/null 2>&1 || die "python3 is required to read host CLI JSON."
+	python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))' || die "Python 3.9 or newer is required."
 }
 
 stage_base() {
@@ -220,145 +225,16 @@ same_path() {
 	[[ $left == "$right" ]]
 }
 
-remove_files() {
-	local path
-	for path in "$@"; do
-		[[ -n $path ]] || continue
-		rm -f -- "$path"
-	done
-}
-
-tree_hash() {
-	local list_file="" sum_file="" sorted_file="" path line bad
-	local -a paths=()
-	list_file=$(mktemp) || return 1
-	sum_file=$(mktemp) || {
-		remove_files "$list_file"
-		return 1
-	}
-	sorted_file=$(mktemp) || {
-		remove_files "$list_file" "$sum_file"
-		return 1
-	}
-	# Check these two files on their own so a checksum failure is not hidden by find.
-	if ! sha256sum -- "$root/.claude-plugin/marketplace.json" "$root/.agents/plugins/marketplace.json" >"$sum_file"; then
-		remove_files "$list_file" "$sum_file" "$sorted_file"
-		return 1
-	fi
-	if [[ ! -s $sum_file ]]; then
-		remove_files "$list_file" "$sum_file" "$sorted_file"
-		return 1
-	fi
-	if ! find "$root/plugin" -type f -print0 >"$list_file"; then
-		remove_files "$list_file" "$sum_file" "$sorted_file"
-		return 1
-	fi
-	bad=0
-	while IFS= read -r -d '' path || [[ -n $path ]]; do
-		if [[ $path == *$'\n'* ]]; then
-			bad=1
-			break
-		fi
-		paths+=("$path")
-	done <"$list_file"
-	if [[ $bad -ne 0 ]]; then
-		remove_files "$list_file" "$sum_file" "$sorted_file"
-		return 1
-	fi
-	if [[ ${#paths[@]} -gt 0 ]]; then
-		if ! printf '%s\n' "${paths[@]}" | LC_ALL=C sort >"$sorted_file"; then
-			remove_files "$list_file" "$sum_file" "$sorted_file"
-			return 1
-		fi
-		while IFS= read -r path || [[ -n $path ]]; do
-			[[ -n $path ]] || continue
-			if ! sha256sum -- "$path" >>"$sum_file"; then
-				bad=1
-				break
-			fi
-		done <"$sorted_file"
-		if [[ $bad -ne 0 ]]; then
-			remove_files "$list_file" "$sum_file" "$sorted_file"
-			return 1
-		fi
-	fi
-	if ! line=$(sha256sum -- "$sum_file"); then
-		remove_files "$list_file" "$sum_file" "$sorted_file"
-		return 1
-	fi
-	remove_files "$list_file" "$sum_file" "$sorted_file"
-	line=${line%% *}
-	[[ -n $line ]] || return 1
-	printf '%s\n' "$line"
-}
-
-fill_stage() {
-	local dest=$1
-	local hash=$2
-	mkdir -p -- "$dest/.claude-plugin" "$dest/.agents/plugins" "$dest/plugin" || return 1
-	cp -a -- "$root/.claude-plugin/marketplace.json" "$dest/.claude-plugin/marketplace.json" || return 1
-	cp -a -- "$root/.agents/plugins/marketplace.json" "$dest/.agents/plugins/marketplace.json" || return 1
-	cp -a -- "$root/plugin/." "$dest/plugin/" || return 1
-	printf 'hash=%s\nsource=%s\n' "$hash" "$root" >"$dest/.build-marker" || return 1
-}
-
 stage_link() {
 	printf '%s\n' "$(stage_base)/current"
 }
 
-# mv -T does not follow a symlink to a directory. When that flag is missing,
-# python os.replace uses rename and leaves the previous link in place on failure.
-replace_current() {
-	local base=$1
-	local err
-	err=$(mktemp) || return 1
-	if mv -Tf "$base/current.next" "$base/current" 2>"$err"; then
-		rm -f -- "$err"
-		return 0
-	fi
-	if command -v python3 >/dev/null 2>&1; then
-		if python3 -c 'import os, sys; os.replace(sys.argv[1], sys.argv[2])' "$base/current.next" "$base/current"; then
-			rm -f -- "$err"
-			return 0
-		fi
-	fi
-	cat "$err" >&2
-	rm -f -- "$err"
-	return 1
-}
-
-publish_stage() {
-	local base hash dest tmp
-	base=$(stage_base) || die "cannot stage the plugin"
-	if ! hash=$(tree_hash); then
-		die "cannot hash the plugin tree"
-	fi
-	if [[ ! $hash =~ ^[0-9a-f]{64}$ ]]; then
-		die "cannot hash the plugin tree"
-	fi
-	mkdir -p -- "$base/builds" || die "cannot create $base/builds"
-	dest=$base/builds/$hash
-	if [[ ! -f $dest/.build-marker ]]; then
-		tmp=$(mktemp -d "$base/builds/.tmp.XXXXXX") || die "cannot stage $dest"
-		if ! fill_stage "$tmp" "$hash"; then
-			rm -rf -- "$tmp"
-			die "cannot stage $dest"
-		fi
-		if [[ -d $dest ]]; then
-			rm -rf -- "$tmp"
-		elif ! mv -- "$tmp" "$dest"; then
-			rm -rf -- "$tmp"
-			die "cannot publish $dest"
-		fi
-	fi
-	if ! ln -sfn "builds/$hash" "$base/current.next"; then
-		rm -f -- "$base/current.next"
-		die "cannot link the staged plugin"
-	fi
-	if ! replace_current "$base"; then
-		rm -f -- "$base/current.next"
-		die "cannot publish the staged plugin"
-	fi
+lock_install() {
+	local base
+	base=$(stage_base)
+	mkdir -p -- "${base%/*}"
+	exec 9>"$base.lock"
+	python3 -c 'import fcntl; fcntl.flock(9, fcntl.LOCK_EX)'
 }
 
 join_hosts() {
@@ -367,15 +243,8 @@ join_hosts() {
 }
 
 hosts_cover_all() {
-	local h need found
-	[[ ${#selected[@]} -eq 4 ]] || return 1
-	for need in claude codex grok agy; do
-		found=0
-		for h in "${selected[@]}"; do
-			[[ $h == "$need" ]] && found=1
-		done
-		[[ $found -eq 1 ]] || return 1
-	done
+	# Selection contains only distinct supported hosts.
+	[[ ${#selected[@]} -eq 4 ]]
 }
 
 query_text() {
@@ -413,17 +282,10 @@ codex_plugin_present() {
 	[[ $has == yes ]]
 }
 
-load_grok_keys() {
-	local raw file
-	grok_keys=()
+grok_count() {
+	local raw
 	raw=$(grok plugin list --json) || die "grok plugin list failed"
-	file=$(mktemp)
-	if ! query_text "$raw" grok-keys "$plugin_name" >"$file"; then
-		rm -f -- "$file"
-		die "cannot read the Grok plugin list"
-	fi
-	mapfile -t grok_keys <"$file"
-	rm -f -- "$file"
+	query_text "$raw" grok-count "$plugin_name"
 }
 
 agy_plugin_present() {
@@ -448,10 +310,11 @@ point_claude_marketplace() {
 }
 
 install_claude_plugin() {
-	if claude plugin install "$plugin_id" --scope user; then
-		return 0
+	if claude_plugin_present; then
+		claude plugin update "$plugin_id" --scope user
+	else
+		claude plugin install "$plugin_id" --scope user
 	fi
-	claude plugin update "$plugin_id" --scope user || die "claude could not install $plugin_id"
 }
 
 install_claude() {
@@ -507,25 +370,22 @@ install_codex() {
 }
 
 uninstall_grok_matches() {
-	local key
-	load_grok_keys
-	for key in "${grok_keys[@]+"${grok_keys[@]}"}"; do
-		[[ -n $key ]] || continue
-		grok plugin uninstall "$key" --confirm || die "grok plugin uninstall $key failed"
+	local count remaining
+	count=$(grok_count)
+	while ((count > 0)); do
+		grok plugin uninstall "$plugin_name" --confirm --keep-data || die "grok plugin uninstall failed"
+		remaining=$(grok_count)
+		((remaining < count)) || die "grok did not remove $plugin_name"
+		count=$remaining
 	done
 }
 
 install_grok() {
-	local plugin_dir count
-	plugin_dir=$(stage_link)/plugin
 	uninstall_grok_matches
-	grok plugin install "$plugin_dir" --trust || die "grok plugin install failed"
-	load_grok_keys
-	count=0
-	for key in "${grok_keys[@]+"${grok_keys[@]}"}"; do
-		[[ -n $key ]] && count=$((count + 1))
-	done
-	[[ $count -eq 1 ]] || die "grok plugin list has $count entries for $plugin_name"
+	grok plugin install "$(stage_link)/plugin" --trust || die "grok plugin install failed"
+	local count
+	count=$(grok_count)
+	[[ $count == 1 ]] || die "grok lists $count copies of $plugin_name"
 }
 
 install_agy() {
@@ -568,17 +428,6 @@ uninstall_codex() {
 	fi
 }
 
-uninstall_grok() {
-	local key count
-	uninstall_grok_matches
-	load_grok_keys
-	count=0
-	for key in "${grok_keys[@]+"${grok_keys[@]}"}"; do
-		[[ -n $key ]] && count=$((count + 1))
-	done
-	[[ $count -eq 0 ]] || die "grok still lists $plugin_name"
-}
-
 uninstall_agy() {
 	if agy_plugin_present; then
 		agy plugin uninstall "$plugin_name" || die "agy plugin uninstall failed"
@@ -589,7 +438,7 @@ uninstall_one() {
 	case $1 in
 	claude) uninstall_claude ;;
 	codex) uninstall_codex ;;
-	grok) uninstall_grok ;;
+	grok) uninstall_grok_matches ;;
 	agy) uninstall_agy ;;
 	*) die "unknown host: $1" ;;
 	esac
@@ -632,11 +481,12 @@ print_uninstall_plan() {
 
 print_plan() {
 	local h
-	printf 'dry-run: stage %s\n' "$(stage_link)"
 	if [[ $uninstall -eq 1 ]]; then
 		print_uninstall_plan
+		if hosts_cover_all; then printf 'dry-run: remove %s\n' "$(stage_base)"; fi
 		return 0
 	fi
+	printf 'dry-run: stage %s\n' "$(stage_link)"
 	if [[ $mode == none ]]; then
 		printf '%s\n' "dry-run: skip host registration"
 		return 0
@@ -658,8 +508,9 @@ do_uninstall() {
 		return 0
 	fi
 	require_python
+	lock_install
 	for h in "${selected[@]}"; do
-		uninstall_one "$h"
+		uninstall_one "$h" 9>&-
 	done
 	remove_stage_if_full
 	printf 'Uninstalled agent-practice-architecture for: %s\n' "$(join_hosts)"
@@ -667,11 +518,9 @@ do_uninstall() {
 
 do_install() {
 	local h stage
-	if [[ $mode != none ]]; then
-		require_python
-	fi
-	command -v sha256sum >/dev/null 2>&1 || die "sha256sum is required to stage the plugin."
-	publish_stage
+	require_python
+	lock_install
+	python3 "$root/scripts/install_stage.py" "$root" "$(stage_base)"
 	stage=$(stage_link)
 	printf 'Staged plugin: %s\n' "$stage/plugin"
 	if [[ $mode == none ]]; then
@@ -679,14 +528,15 @@ do_install() {
 		return 0
 	fi
 	for h in "${selected[@]}"; do
-		install_one "$h"
+		install_one "$h" 9>&-
 	done
 	printf 'Installed agent-practice-architecture for: %s\n' "$(join_hosts)"
 }
 
 main() {
 	parse_args "$@"
-	[[ -n ${HOME:-} ]] || die "HOME is not set"
+	[[ ${HOME:-} == /* ]] || die "HOME must be an absolute path"
+	[[ -z ${XDG_DATA_HOME:-} || $XDG_DATA_HOME == /* ]] || die "XDG_DATA_HOME must be an absolute path"
 	resolve_hosts
 	if [[ $dry_run -eq 1 ]]; then
 		print_plan

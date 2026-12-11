@@ -12,7 +12,7 @@ This manual explains how to install the eight Agent Practice Architecture skills
 
 Install the plugin from a clone of this repository on macOS, Linux, or inside a WSL distribution. Install your agent's CLI in the same environment, and make sure it is on your `PATH`. The installer stops with a message if it cannot find the CLI.
 
-The installer needs Bash 4.2 or newer and `sha256sum`. macOS ships an older Bash, so install a newer Bash and put it on `PATH`.
+The installer needs Bash 4.2 or newer and Python 3.9 or newer. macOS ships an older Bash, so install a newer Bash and put it on `PATH`.
 
 ```sh
 git clone https://github.com/sengine-team/agent-practice-architecture.git
@@ -28,7 +28,7 @@ Run the installer from the checkout. With no arguments it registers every agent 
 Run the installer with `claude`:
 
 ```sh
-sh ./install.sh claude
+./install.sh --host claude
 ```
 
 The installer copies this checkout's marketplace files and `plugin/` directory into `agent-practices/agent-practice-architecture/current` under `$XDG_DATA_HOME` (or `~/.local/share` when that variable is unset). It points the `agent-practice-architecture-local` marketplace at that staged copy. When the marketplace already uses that path, it updates the marketplace. When the marketplace points somewhere else, it removes that entry and adds the staged copy at user scope. It then installs the plugin, or updates it when the plugin is already installed. Claude Code reads the staged copy, so run the installer again after you pull changes.
@@ -47,7 +47,7 @@ The list shows `agent-practice-architecture@agent-practice-architecture-local` a
 Run the installer with `codex`:
 
 ```sh
-sh ./install.sh codex
+./install.sh --host codex
 ```
 
 The installer uses the same staged copy. It adds the `agent-practice-architecture-local` marketplace when Codex does not already have it, and replaces that marketplace when its root is a different directory. It then runs `codex plugin add agent-practice-architecture@agent-practice-architecture-local`. Codex copies the plugin into its cache for that marketplace. The manifest version is `0.2.0`.
@@ -67,7 +67,7 @@ The plugin shows the status `installed, enabled` and version `0.2.0`.
 Run the installer with `grok`:
 
 ```sh
-sh ./install.sh grok
+./install.sh --host grok
 ```
 
 The installer uninstalls every Grok entry whose name is `agent-practice-architecture`, then runs `grok plugin install` on the staged `plugin/` directory with `--trust`. A second run leaves one entry. Grok copies the plugin into `~/.grok/installed-plugins/plugin-<id>/`.
@@ -86,7 +86,7 @@ The list shows a `plugin-<id>: agent-practice-architecture` entry with its local
 Run the installer with `agy`:
 
 ```sh
-sh ./install.sh agy
+./install.sh --host agy
 ```
 
 The installer runs `agy plugin validate --strict` on the staged plugin, then `agy plugin install` on that directory. Antigravity copies the plugin into `~/.gemini/config/plugins/agent-practice-architecture/` and prints `skills : 8 installed` with the eight names.
@@ -203,7 +203,7 @@ The skills read your project's instructions, such as `AGENTS.md` or `CLAUDE.md`,
 
 ## Contribute to this repository
 
-The checks need `just`, Bash 4.2 or later, Python 3.9 or later, and `uv`. The lint and config tools are `shfmt`, `shellcheck`, `taplo`, `markdownlint-cli2`, and `yamllint`. [`mise.toml`](../mise.toml) pins their versions. Put `agent-practice-docs` and `agent-practice-sprawl` on your `PATH` for the docs and growth checks. Run these commands from the checkout.
+The checks need `just`, Bash 4.2 or later, Python 3.9 or later, the Antigravity CLI (`agy`), and `uv`. The lint and config tools are `shfmt`, `shellcheck`, `taplo`, `markdownlint-cli2`, and `yamllint`. [`mise.toml`](../mise.toml) pins their versions. Put `agent-practice-docs` and `agent-practice-sprawl` on your `PATH` for the docs and growth checks. Run these commands from the checkout.
 
 | Command | What it does |
 | --- | --- |
@@ -211,6 +211,7 @@ The checks need `just`, Bash 4.2 or later, Python 3.9 or later, and `uv`. The li
 | `just format-check-config` | Checks justfile and TOML formatting. |
 | `just lint-config` | Lints tracked Markdown, TOML, and YAML files. |
 | `just lint` | Checks `install.sh` and the scratch scripts with POSIX `shfmt` and `shellcheck`, and checks `scripts/install-main.bash`, `tests/test_install.bash`, and `plugin/tests/run.bash` as Bash. |
+| `just test-native-install` | Set `NATIVE_HOST_PATH` to a PATH containing the four native CLIs and system utilities. The test creates a private HOME, checks duplicate cleanup, repeats installation from a moved checkout, and checks uninstall. It requires jq. |
 | `just test -k NAME` | Runs only the pytest tests that match `NAME`. Other pytest options pass through, as in `just test -k 'diagram_handoff' -v`. |
 | `just check-package` | Checks the packaged files and their links. |
 | `just check-docs` | Rebuilds the Agent Practice Docs index and runs `agent-practice-docs check --strict`. |

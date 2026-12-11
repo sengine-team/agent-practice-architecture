@@ -9,6 +9,10 @@ default:
 install *args:
     @sh ./install.sh "$@"
 
+# Exercise all four native host CLIs in a private HOME. Set NATIVE_HOST_PATH first.
+test-native-install:
+    @bash tests/native-install.bash
+
 # Run the full gate: config, shell lint, package, tests, docs and sprawl.
 check: format-check-config lint lint-config check-package test check-docs agent-practice-sprawl
 
@@ -28,8 +32,8 @@ agent-practice-sprawl *args:
 lint:
     shfmt -ln posix -d install.sh scripts/clean-build-scratch scripts/copy-build-scratch-env scripts/with-build-scratch
     shellcheck -s sh install.sh scripts/clean-build-scratch scripts/copy-build-scratch-env scripts/with-build-scratch
-    shfmt -ln bash -d plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash
-    shellcheck -s bash plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash
+    shfmt -ln bash -d plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash tests/native-install.bash
+    shellcheck -s bash plugin/tests/run.bash scripts/install-main.bash tests/test_install.bash tests/native-install.bash
 
 # Check justfile and TOML formatting.
 format-check-config: format-check-just-config format-check-toml-config

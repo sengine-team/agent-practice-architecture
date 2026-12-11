@@ -20,19 +20,31 @@ if (flags valid?) then (no)
   stop
 else (yes)
 endif
-if (each requested CLI
-is on PATH?) then (no)
-  :Exit 1 before
-  copying files;
+:Select hosts. Auto selects installed
+CLIs. None selects no hosts.;
+if (explicit CLI missing or
+auto found no hosts?) then (yes)
+  :Exit 1;
   stop
-else (yes)
+endif
+if (dry run?) then (yes)
+  :Print the plan;
+  stop
+endif
+if (uninstall?) then (yes)
+  :Remove selected registrations.
+  Remove the stage if all four were selected;
+  stop
 endif
 :Stage marketplace files
 and plugin/ under
 XDG data
 agent-practices/
 agent-practice-architecture/current;
-switch (host)
+if (no hosts selected?) then (yes)
+  stop
+endif
+switch (each selected host)
 case (claude)
   :Update the marketplace
   when its path matches.
@@ -67,8 +79,7 @@ case (agy)
   //Manifest://
   plugin/.antigravity-plugin/plugin.json;
 endswitch
-:Each host loads the
-eight skills from the
-staged plugin/skills/;
+:Each selected host has installed
+the eight skills from the staged bundle;
 stop
 @enduml

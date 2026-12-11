@@ -36,12 +36,12 @@ rectangle "**6. check-docs**\nagent-practice-docs reindex\nagent-practice-docs c
 rectangle "**7. agent-practice-sprawl**\nagent-practice-sprawl check --no-update" as sprawl
 
 file "Tracked justfiles and TOML" as config_fmt
-file "install.sh\nscripts/*\nplugin/tests/run.bash" as shell
+file "install.sh and shell scripts\nin scripts/, tests/ and plugin/tests/" as shell
 file "Tracked Markdown, TOML, and YAML" as config_files
 folder "plugin/skills/\n(the shipped package)" as skills
 folder "tests/test_install.bash\nplugin/tests/\n+ pytest.ini" as tests
 file "Markdown docs such as README.md\nand docs/**/*.md, as set in\nagent-practice-docs.toml" as md
-file "agent-practice-sprawl.toml\n.agent-practice-sprawl/baseline.json\n(modules: tests, installer,\nworktree-hook, build-scratch)" as limits
+file "agent-practice-sprawl.toml\n.agent-practice-sprawl/baseline.json\n(module budgets and baseline)" as limits
 rectangle "scripts/with-build-scratch\n//private, locked TMPDIR when//\n//BUILD_SCRATCH_ROOT is set//" as scratch
 
 ci --> fmt

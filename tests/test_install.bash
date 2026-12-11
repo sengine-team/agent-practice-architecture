@@ -60,9 +60,7 @@ new_work() {
 	tool_link sh
 	tool_link dirname
 	tool_link find
-	tool_link xargs
 	tool_link sort
-	tool_link sha256sum
 	tool_link cp
 	tool_link mv
 	tool_link mkdir
@@ -71,7 +69,6 @@ new_work() {
 	tool_link rm
 	tool_link cat
 	tool_link grep
-	tool_link sed
 	cat >"$bin/host-stub" <<'PY'
 #!/usr/bin/env python3
 import json
@@ -368,7 +365,7 @@ stage_link() {
 
 marketplace_name=agent-practice-architecture-local
 
-test_reinstall_from_new_path_replaces_marketplace() {
+test_replace_stale_marketplace() {
 	new_work claude,codex,grok,agy
 	python3 - "$state" <<'PY'
 import json
@@ -404,8 +401,7 @@ PY
 	assert_log_count 1 claude plugin marketplace add "$(stage_link)" --scope user
 	assert_log_count 1 codex plugin marketplace remove "$marketplace_name"
 	assert_log_count 1 codex plugin marketplace add "$(stage_link)"
-	assert_log_count 1 grok plugin uninstall plugin-aaa --confirm
-	assert_log_count 1 grok plugin uninstall plugin-bbb --confirm
+	assert_log_count 2 grok plugin uninstall agent-practice-architecture --confirm --keep-data
 	[[ $(grok_named) -eq 1 ]]
 	python3 -c '
 import json, os
@@ -414,6 +410,15 @@ rows = json.loads((Path(os.environ["STUB_STATE"]) / "grok.json").read_text())
 assert any(row.get("name") == "other-plugin" for row in rows)
 '
 	pass "reinstall replaces a marketplace that points elsewhere"
+}
+
+test_grok_preserves_shared_repository() {
+	new_work grok
+	printf '%s\n' '[{"name":"agent-practice-architecture","repo_key":"shared"},{"name":"other","repo_key":"shared"}]' >"$state/grok.json"
+	assert_status 1 --host grok
+	assert_log_count 0 grok plugin uninstall
+	grep -q 'another Grok plugin shares' "$work/err"
+	pass "Grok preserves other plugins sharing a repository"
 }
 
 test_dry_run_mutates_nothing() {
@@ -448,6 +453,8 @@ test_uninstall_removes_only_this_repo() {
 
 test_invalid_flags_exit_2() {
 	new_work claude
+	assert_status 2 --host claude,
+	assert_status 2 --host "" --host claude
 	assert_status 2 --host nope
 	assert_status 2 --bogus
 	assert_status 2 --host auto,claude
@@ -509,49 +516,32 @@ link_target() {
 	PATH="/usr/bin:/bin:$origin_path" readlink -- "$1"
 }
 
-write_failing_tool() {
-	local name=$1
-	rm -f -- "$tools/$name"
-	cat >"$tools/$name" <<'EOF'
-#!/bin/sh
-printf '%s\n' 'tool failed' >&2
-exit 1
-EOF
-	PATH="/usr/bin:/bin:$origin_path" chmod 755 "$tools/$name"
-}
-
 test_stage_failure_leaves_current() {
-	local current before
 	new_work ""
-	write_failing_tool sha256sum
-	assert_status 1 --host none
-	grep -q 'cannot hash the plugin tree' "$work/err"
-	[[ ! -e $xdg/agent-practices ]]
-	tool_link sha256sum
 	assert_status 0 --host none
-	current=$xdg/agent-practices/agent-practice-architecture/current
-	before=$(link_target "$current")
-	[[ -n $before ]]
-	write_failing_tool sha256sum
-	assert_status 1 --host none
-	grep -q 'cannot hash the plugin tree' "$work/err"
-	[[ $(link_target "$current") == "$before" ]]
-	[[ ! -e $xdg/agent-practices/agent-practice-architecture/current.next ]]
-	tool_link sha256sum
-	assert_status 0 --host none
-	write_failing_tool mv
-	rm -f -- "$tools/python3"
-	assert_status 1 --host none
-	grep -q 'cannot publish the staged plugin' "$work/err"
-	[[ $(link_target "$current") == "$before" ]]
-	[[ ! -e $xdg/agent-practices/agent-practice-architecture/current.next ]]
-	tool_link mv
-	tool_link python3
-	write_failing_tool mv
-	assert_status 0 --host none
-	[[ $(link_target "$current") == "$before" ]]
-	[[ ! -e $xdg/agent-practices/agent-practice-architecture/current.next ]]
-	pass "stage failure leaves current unchanged"
+	local before copy
+	before=$(link_target "$(stage_link)")
+	copy=$work/copied
+	mkdir -p "$copy/.agents"
+	cp -R "$root"/{install.sh,scripts,plugin,.claude-plugin} "$copy"
+	cp -R "$root/.agents/plugins" "$copy/.agents/"
+	sh "$copy/install.sh" --host none
+	[[ $(link_target "$(stage_link)") == "$before" ]]
+	printf 'changed\n' >>"$copy/plugin/LICENSE"
+	sh "$copy/install.sh" --host none
+	[[ $(link_target "$(stage_link)") != "$before" ]]
+	before=$(link_target "$(stage_link)")
+	sh "$copy/install.sh" --host none &
+	local first=$!
+	sh "$copy/install.sh" --host none &
+	local second=$!
+	wait "$first"
+	wait "$second"
+	[[ $(link_target "$(stage_link)") == "$before" ]]
+	rm "$copy/.claude-plugin/marketplace.json"
+	if sh "$copy/install.sh" --host none; then fail "incomplete source accepted"; fi
+	[[ $(link_target "$(stage_link)") == "$before" ]]
+	pass "moved checkout reuses build and failed snapshot preserves current"
 }
 
 test_old_bash_is_refused() {
@@ -585,8 +575,9 @@ test_auto_detects_only_present_hosts
 test_all_fails_before_mutation
 test_none_skips_host_clis
 test_double_run_is_idempotent
-test_reinstall_from_new_path_replaces_marketplace
+test_replace_stale_marketplace
 test_dry_run_mutates_nothing
+test_grok_preserves_shared_repository
 test_uninstall_removes_only_this_repo
 test_invalid_flags_exit_2
 test_agy_validate_strict
