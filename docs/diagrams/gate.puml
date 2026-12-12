@@ -30,7 +30,7 @@ rectangle "**just ci**\nruns just check\n//The first failure stops the gate.//" 
 rectangle "**1. format-check-config**\njust and taplo" as fmt
 rectangle "**2. lint**\nshfmt -d, shellcheck" as lint
 rectangle "**3. lint-config**\nmarkdownlint-cli2, taplo lint, yamllint" as config_lint
-rectangle "**4. check-package**\nbash plugin/tests/run.bash\n//eight SKILL.md files, shared references,//\n//no duplicate references, links resolve//" as pkg
+rectangle "**4. check-package**\nbash plugin/tests/run.bash\n//eleven SKILL.md files, shared references,//\n//no duplicate references, links resolve//" as pkg
 rectangle "**5. test**\nbash tests/test_install.bash\nuv run pytest\n//installer contract, then//\n//Python tests under plugin/tests//" as test
 rectangle "**6. check-docs**\nagent-practice-docs reindex\nagent-practice-docs check --strict" as docs
 rectangle "**7. agent-practice-sprawl**\nagent-practice-sprawl check --no-update" as sprawl

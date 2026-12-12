@@ -10,7 +10,7 @@ date: 2026-12-01
 
 Each skill folder carried its own copy of every reference it linked, so a folder copied on its own still worked. That left 22 byte-identical files across six skills: the implementation-skills list in six folders, the worked example in four, the drawing and Salt references in three, and the keyboard, UI pattern and component-system references in two. A fix to one copy had to be repeated in every other, and `agent-practice-sprawl doc-sprawl` reported seven duplicate groups.
 
-Folder-by-folder self-containment is no longer the install model. The manual tells users to install all eight skill folders together, the plugin always ships the whole `plugin/skills` directory, and skills already link across folders, such as `../design-a-user-flow/SKILL.md#hand-off-the-design`.
+Folder-by-folder self-containment is no longer the install model. The manual tells users to install all eleven skill folders together, the plugin always ships the whole `plugin/skills` directory, and skills already link across folders, such as `../design-a-user-flow/SKILL.md#hand-off-the-design`.
 
 ## Considered options
 

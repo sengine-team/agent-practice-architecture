@@ -80,6 +80,6 @@ case (agy)
   plugin/.antigravity-plugin/plugin.json;
 endswitch
 :Each selected host has installed
-the eight skills from the staged bundle;
+the eleven skills from the staged bundle;
 stop
 @enduml

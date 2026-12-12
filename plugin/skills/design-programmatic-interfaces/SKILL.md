@@ -32,4 +32,4 @@ Leave the implementer the operation contract, state owner, caller entry points, 
 
 Return the contract's acceptance cases through the [active planner handoff](../design-a-user-flow/SKILL.md#hand-off-the-design).
 
-Use `design-module-boundaries` for ownership across modules, and `design-a-user-flow` and `verify-user-flow` for human task design and acceptance evidence. Load the implementation skill for the language from [implementation skills](../design-a-user-flow/references/implementation-skills.md).
+Use `design-module-boundaries` for ownership across modules, `design-domain-states-and-boundaries` for states, trust-boundary parsing, and retry boundaries, and `design-a-user-flow` and `verify-user-flow` for human task design and acceptance evidence. Load the implementation skill for the language from [implementation skills](../design-a-user-flow/references/implementation-skills.md).

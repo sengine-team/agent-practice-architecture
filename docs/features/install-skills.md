@@ -1,12 +1,12 @@
 ---
 kind: feature
 status: active
-last_verified: 2026-12-11
+last_verified: 2026-12-12
 actors: [human, llm]
 surfaces: [cli]
 ---
 
-# Install the eight skills in Codex
+# Install the eleven skills in Codex
 
 ## Sub-features
 
@@ -23,7 +23,7 @@ For an isolated installation, use the [verification skill](../../.agents/skills/
 
 1. Run `./install.sh --host codex`. A successful install stages the plugin, prints `Staged plugin:` and that directory, and exits zero.
 2. Run `codex plugin list --marketplace agent-practice-architecture-local`. Find the architecture plugin and its `installed, enabled` status.
-3. In the printed plugin root, check the eight skill directories against the names under “Which skill to use” in the [quick start](../../README.md). Each has a readable SKILL.md.
+3. In the printed plugin root, check the eleven skill directories against the names under “Which skill to use” in the [quick start](../../README.md). Each has a readable SKILL.md.
 4. To use a skill, start a new session with that profile and name it in your request.
 
 ## Gotchas

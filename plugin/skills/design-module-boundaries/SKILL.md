@@ -9,7 +9,9 @@ description: Use when a plan introduces or moves responsibility for behavior, au
 
 Give each rule and piece of authoritative state one owner. Record the decisions below in the current design or in the existing plan's file structure section before mapping files and tasks. A change within an established boundary follows the normal planning path.
 
-Before changing an established boundary, use [decision records](../decision-records/SKILL.md#check-prior-decisions) to recover its rationale. Use [scope-budget](../scope-budget/SKILL.md) when the change adds modules or other scope.
+Keep domain rules in a Functional Core with no I/O. The Imperative Shell owns files, network, clocks, and UI. Wire adapters in one composition root. Hide secrets that are likely to change, such as a storage format or a vendor API (Parnas). Apply the Ousterhout deletion test to each new module: if deleting it would spread its complexity across callers, it earns its place; if callers would barely change, fold it into them. A Functional Core charter uses `capabilities=[]`.
+
+Before changing an established boundary, use [decision records](../decision-records/SKILL.md#check-prior-decisions) to recover its rationale. Use [scope-budget](../scope-budget/SKILL.md) when the change adds modules or other scope. Use `design-domain-states-and-boundaries` when the plan names states, trust-boundary parsing, or multi-step partial failure. Use `design-data-evolution` when persisted schema or stored bytes change. Use `design-test-boundaries` when deciding what tests may fake and which contracts they share.
 
 If the project uses Agent Practice Sprawl, use `agent-practice-sprawl:agent-practice-sprawl` to check the affected charters and line budgets. Return the proposed charter changes and before-and-after `budget_lines` to the active design or plan for review. Include the test lines Agent Practice Sprawl counts against each module.
 
@@ -19,7 +21,9 @@ When a project has more than one source file, place modules in subdirectories (`
 
 | Decision | What to record |
 | --- | --- |
-| Ownership | Name the owner of each affected rule and invariant, who can invalidate it, and where the write decides. A check followed by a separate write is a race: enforce the invariant with an atomic update, compare-and-set on the revision, a unique constraint, or a single writer. A derived cache, index, or view is never an input to a write. Name who can write the authoritative state and how other modules read it. |
+| Ownership | Name the owner of each affected rule and invariant, who can invalidate it, and where the write decides. A check followed by a separate write is a race: enforce the invariant with an atomic update, compare-and-set on the revision, a unique constraint, or a single writer. A derived cache, index, or view is never an input to a write. Name who can write the authoritative state and how other modules read it. Put rules in the Functional Core. Keep I/O in the Imperative Shell. |
+| Secrets and depth | Name the design decisions the module hides (Parnas): storage format, vendor protocol, clock, or identifier scheme. Apply the deletion test (Ousterhout): keep the module only when removing it would spread complexity. A shallow wrapper that only forwards calls does not earn a boundary. |
+| Composition root | Name the one place that constructs adapters and injects them. The Functional Core never constructs infrastructure. Tests supply fakes at that same root. |
 | Dependencies | Write each changed edge as `consumer → contract it calls`. Trace real callers. Check for cycles, writes that bypass the owner, and rules duplicated across callers. If infrastructure varies, have the owner define the operations it needs and let application wiring supply the implementation. |
 | Consumer compatibility | List existing entry points and the inputs, outcomes, errors, and ordering or retry guarantees callers rely on. Include older persisted data where supported. For an intentional change, identify affected consumers and order the migration so each step keeps its callers working. Use `design-programmatic-interfaces` when an operation gains or changes a programmatic caller. |
 | Ownership and import rules | Record each module’s scope, public entry points, callers, permitted imports, and migration exceptions. Use the project’s existing format. A project using Agent Practice Sprawl can follow [Agent Practice Sprawl charters and migrations](references/sprawl-charters.md). |
@@ -45,7 +49,7 @@ for dir in . plugin/tests ../agent-practice-diagramming
 do
     printf '%s\n' "$dir"
     (cd "$dir" && python3 "$hook" <<'EVENT'
-{"tool_input":{"cmd":"pytest -k 'diagram_handoff or eight_skills'"}}
+{"tool_input":{"cmd":"pytest -k 'diagram_handoff or eleven_skills'"}}
 EVENT
     ) || exit 1
 done
@@ -55,7 +59,7 @@ Compare the hook output below each directory label with the table. Run the sugge
 
 | Working directory | Input | Expected observation |
 | --- | --- | --- |
-| Architecture checkout root | `pytest -k 'diagram_handoff or eight_skills'` | The hook suggests `just test -k 'diagram_handoff or eight_skills'`. Run it separately and the selected tests pass. |
+| Architecture checkout root | `pytest -k 'diagram_handoff or eleven_skills'` | The hook suggests `just test -k 'diagram_handoff or eleven_skills'`. Run it separately and the selected tests pass. |
 | Architecture's `plugin/tests` | Same input | No suggestion. Looking up a parent recipe could change the meaning of relative test paths. |
 | Diagramming checkout root | Same input | No suggestion. The unannotated ShellSpec recipe remains available to its own callers. |
 

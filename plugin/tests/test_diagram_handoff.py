@@ -24,14 +24,11 @@ def test_drawing_skills_link_the_one_drawing_reference() -> None:
         assert "](../design-a-user-flow/references/drawing-designs.md)" in text, name
 
 
-def test_architecture_ships_eight_skills() -> None:
+def test_architecture_ships_eleven_skills() -> None:
     assert {path.parent.name for path in SKILLS.glob("*/SKILL.md")} == {
-        "decision-records",
-        "design-a-user-flow",
-        "design-module-boundaries",
-        "design-programmatic-interfaces",
-        "refactor-into-modules",
-        "scope-budget",
-        "verify-user-flow",
+        "decision-records", "design-a-user-flow", "design-data-evolution",
+        "design-domain-states-and-boundaries", "design-module-boundaries",
+        "design-programmatic-interfaces", "design-test-boundaries",
+        "refactor-into-modules", "scope-budget", "verify-user-flow",
         "work-within-a-module",
     }

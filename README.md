@@ -1,6 +1,6 @@
 # Agent Practice Architecture
 
-Agent Practice Architecture is a plugin of eight design skills for coding agents: Claude Code, Codex, Grok, and Antigravity (`agy`). The skills help an agent settle design questions you can review before anyone writes code. What happens when a user retries? Which module owns the saved state? How will you tell whether the finished feature works? You install all eight skills together, and the agent picks the one that fits your request.
+Agent Practice Architecture is a plugin of eleven design skills for coding agents: Claude Code, Codex, Grok, and Antigravity (`agy`). The skills help an agent settle design questions you can review before anyone writes code. What happens when a user retries? Which module owns the saved state? How will you tell whether the finished feature works? You install all eleven skills together, and the agent picks the one that fits your request.
 
 ## Quick start
 
@@ -37,6 +37,9 @@ The [manual](docs/manual.md) covers what the installer changes for each agent, h
 | Run a task in the real product and capture evidence that it works | [verify-user-flow](plugin/skills/verify-user-flow/SKILL.md) |
 | Give scripts, agents, or other clients a supported API, CLI, or library | [design-programmatic-interfaces](plugin/skills/design-programmatic-interfaces/SKILL.md) |
 | Decide which module owns a behavior, some state, or a public contract | [design-module-boundaries](plugin/skills/design-module-boundaries/SKILL.md) |
+| Name domain states, parse input at trust boundaries, and bound retries | [design-domain-states-and-boundaries](plugin/skills/design-domain-states-and-boundaries/SKILL.md) |
+| Evolve stored data without breaking older records | [design-data-evolution](plugin/skills/design-data-evolution/SKILL.md) |
+| Decide what tests may fake and which contracts adapters share | [design-test-boundaries](plugin/skills/design-test-boundaries/SKILL.md) |
 | Split tangled code into modules in steps, without breaking callers | [refactor-into-modules](plugin/skills/refactor-into-modules/SKILL.md) |
 | Make a bounded change inside one existing module | [work-within-a-module](plugin/skills/work-within-a-module/SKILL.md) |
 | Agree on how many modules, dependencies, and lines a plan may add | [scope-budget](plugin/skills/scope-budget/SKILL.md) |

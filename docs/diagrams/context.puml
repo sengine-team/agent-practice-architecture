@@ -9,7 +9,7 @@ HIDE_STEREOTYPE()
 
 Person(person, $personLabel, "Developer or contributor who asks an agent to design, budget or verify a change")
 System_Ext(agent_cli, $agent_cliLabel, "Claude Code, Codex, Grok or Antigravity (agy). Installs the plugin and runs its skills")
-System(agent_practice_architecture, $agent_practice_architectureLabel, "Eight skills: decide what a change should do, who owns it, how big it is, and how to verify it")
+System(agent_practice_architecture, $agent_practice_architectureLabel, "Eleven skills: decide what a change should do, who owns it, how states and stored data evolve, how tests stay honest, how big it is, and how to verify it")
 System_Ext(target_project, $target_projectLabel, "Code, project instructions, decision log and checks")
 
 System_Ext(agent_practice_diagramming, $agent_practice_diagrammingLabel, "Chooses the tool, draws and renders pictures")

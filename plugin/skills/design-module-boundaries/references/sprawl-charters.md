@@ -22,7 +22,7 @@ Only `api` and `billing` combine the lower modules: `billing` sets `may_import =
 
 ## Import rules in the charter
 
-Every proposed charter fills `may_import`, `public`, `external` and `exceptions`. Leave none out. An empty value is a decision, and leaving a key out is a different decision. `capabilities` uses only the names the agent-practice-sprawl skill lists.
+Every proposed charter fills `may_import`, `public`, `external` and `exceptions`. Leave none out. An empty value is a decision, and leaving a key out is a different decision. `capabilities` uses only the names the agent-practice-sprawl skill lists. A Functional Core that performs no I/O uses `capabilities=[]`.
 
 The agent-practice-sprawl skill owns what each key means, which findings it produces, and which commands write the rule files. Read the [Agent Practice Sprawl skill](https://github.com/sengine-team/agent-practice-sprawl/blob/master/skills/agent-practice-sprawl/SKILL.md) for the current charter fields and rule-generation command. Do not write a `[[boundary]]` command or a file under `.agent-practice-sprawl/rules/` by hand.
 

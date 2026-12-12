@@ -1,12 +1,12 @@
 ---
 kind: process
 status: active
-last_verified: 2026-12-11
+last_verified: 2026-12-12
 ---
 
 # Agent Practice Architecture manual
 
-This manual explains how to install the eight Agent Practice Architecture skills in Claude Code, Codex, Grok, or Antigravity (`agy`), confirm that they loaded, and use them. It also covers updating, uninstalling, agents without a plugin installer, and the contributor checks.
+This manual explains how to install the eleven Agent Practice Architecture skills in Claude Code, Codex, Grok, or Antigravity (`agy`), confirm that they loaded, and use them. It also covers updating, uninstalling, agents without a plugin installer, and the contributor checks.
 
 ## Before you install
 
@@ -19,7 +19,7 @@ git clone https://github.com/sengine-team/agent-practice-architecture.git
 cd agent-practice-architecture
 ```
 
-Every agent gets the same eight skills from `plugin/skills/`. Install all eight together, because the skills link to each other and share reference files. Copying one skill folder on its own is not supported.
+Every agent gets the same eleven skills from `plugin/skills/`. Install all eleven together, because the skills link to each other and share reference files. Copying one skill folder on its own is not supported.
 
 Run the installer from the checkout. With no arguments it registers every agent CLI it finds on `PATH`. `just install` forwards its arguments to `./install.sh`. A positional name such as `claude` still works, and the installer prints a reminder to use `--host`. The installer maintainers own that positional form. When support for positional hosts ends, the maintainers migrate remaining callers to `--host`, remove the parser branch, and update the tests and manual together.
 
@@ -40,7 +40,7 @@ claude plugin list
 claude plugin details agent-practice-architecture@agent-practice-architecture-local
 ```
 
-The list shows `agent-practice-architecture@agent-practice-architecture-local` as enabled. The details command lists `Skills (8)` with all eight names. In a new session, the skills appear with the `agent-practice-architecture:` prefix, such as `agent-practice-architecture:design-a-user-flow`.
+The list shows `agent-practice-architecture@agent-practice-architecture-local` as enabled. The details command lists `Skills (11)` with all eleven names. In a new session, the skills appear with the `agent-practice-architecture:` prefix, such as `agent-practice-architecture:design-a-user-flow`.
 
 ## Install for Codex
 
@@ -89,7 +89,7 @@ Run the installer with `agy`:
 ./install.sh --host agy
 ```
 
-The installer runs `agy plugin validate --strict` on the staged plugin, then `agy plugin install` on that directory. Antigravity copies the plugin into `~/.gemini/config/plugins/agent-practice-architecture/` and prints `skills : 8 installed` with the eight names.
+The installer runs `agy plugin validate --strict` on the staged plugin, then `agy plugin install` on that directory. Antigravity copies the plugin into `~/.gemini/config/plugins/agent-practice-architecture/` and prints `skills : 11 installed` with the eleven names.
 
 Confirm the install:
 
@@ -97,7 +97,7 @@ Confirm the install:
 agy plugin list
 ```
 
-The list shows `agent-practice-architecture (enabled, 0.2.0)` with `Components: 8 skills`.
+The list shows `agent-practice-architecture (enabled, 0.2.0)` with `Components: 11 skills`.
 
 ## Confirm in a session
 
@@ -105,7 +105,7 @@ The CLI checks above show that the agent installed the plugin. To confirm that a
 
 > Which Agent Practice Architecture skills can you use? List their names.
 
-The agent should name all eight skills. If it names none, or says it has to search for them, the session did not load the plugin. Check that you started a new session after installing, then repeat the CLI check for your agent. Grok's CLI check reports one skill folder rather than eight skill names, so this question is the clearest check for Grok.
+The agent should name all eleven skills. If it names none, or says it has to search for them, the session did not load the plugin. Check that you started a new session after installing, then repeat the CLI check for your agent. Grok's CLI check reports one skill folder rather than eleven skill names, so this question is the clearest check for Grok.
 
 ## Update after pulling changes
 
@@ -134,12 +134,15 @@ The installer runs these commands for the hosts you select:
 
 Any agent that can read files can use the skills. Choose one of two ways.
 
-**If the agent discovers `SKILL.md` files**, point it at all eight skills. Either register [plugin/skills](../plugin/skills) as a skills directory, following that agent's instructions, or copy all eight skill folders into the agent's own skills directory:
+**If the agent discovers `SKILL.md` files**, point it at all eleven skills. Either register [plugin/skills](../plugin/skills) as a skills directory, following that agent's instructions, or copy all eleven skill folders into the agent's own skills directory:
 
 - `decision-records`
 - `design-a-user-flow`
+- `design-data-evolution`
+- `design-domain-states-and-boundaries`
 - `design-module-boundaries`
 - `design-programmatic-interfaces`
+- `design-test-boundaries`
 - `refactor-into-modules`
 - `scope-budget`
 - `verify-user-flow`
@@ -176,6 +179,8 @@ If a picture would help, the agent lists what it must show. Agent Practice Diagr
 The agent should return:
 
 - One owner for the rule and for the saved order state, and how other modules read that state.
+- Domain rules in a Functional Core with no I/O, I/O in an Imperative Shell, and one composition root that wires adapters.
+- The secrets the owner hides, such as a storage format, and a deletion-test reason for each new module: keep it only when deleting it would spread complexity across callers.
 - Each changed dependency, written as `consumer → contract it calls`, with any cycles or writes that bypass the owner.
 - The callers that rely on the current behavior, and a migration order that keeps each one working.
 - A test that exercises the owner through its public operation, with the expected outcomes.

@@ -1,7 +1,7 @@
 ---
 kind: feature
 status: active
-last_verified: 2026-12-11
+last_verified: 2026-12-12
 actors: [human, llm]
 surfaces: [cli]
 ---
@@ -19,7 +19,7 @@ surfaces: [cli]
 
 Start in the checkout. Run these checks with a fresh, empty home directory and set `XDG_DATA_HOME` to an absolute path inside it.
 
-`./install.sh` is the one entry for Claude Code, Codex, Grok, and Antigravity. [Install the eight skills in Codex](install-skills.md) continues from a successful Codex registration. The [manual](../manual.md) lists each host's commands.
+`./install.sh` is the one entry for Claude Code, Codex, Grok, and Antigravity. [Install the eleven skills in Codex](install-skills.md) continues from a successful Codex registration. The [manual](../manual.md) lists each host's commands.
 
 ## Driving it
 

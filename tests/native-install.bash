@@ -23,7 +23,7 @@ check_hosts() {
 	native grok plugin list --json | jq -e --arg name "$name" --argjson n "$n" \
 		'[.[] | select(.name == $name)] | length == $n' >/dev/null
 	native agy plugin list --json | jq -e --arg name "$name" --argjson n "$n" \
-		'[.[] | select(.name == $name)] | length == $n and all(.enabled and (.skills | length == 8))' >/dev/null
+		'[.[] | select(.name == $name)] | length == $n and all(.enabled and (.skills | length == 11))' >/dev/null
 }
 native ./checkout/install.sh --host all
 check_hosts 1
