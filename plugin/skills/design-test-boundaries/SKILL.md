@@ -8,7 +8,7 @@ description: Use when deciding what a test may fake, which adapters share a port
 
 Test the pure core with real values and zero-mock internals. Give each port one shared contract suite that every adapter must pass. Prove cross-surface parity through the public entry points. Do not use an internal mock of the module under test.
 
-Use `design-module-boundaries` for the core, the ports, and the adapters. Use `verify-user-flow` when the same task must be replayed in the running product.
+Use `design-module-boundaries` for the core, the ports, and the adapters. Use `verify-user-flow` when the same task must be replayed in the running product. Use `agent-practice-builds:fuzz-testing` for untrusted parser, protocol, and serializer boundaries. Use `agent-practice-builds:property-ui-testing` for stateful UI invariant exploration.
 
 | Decision | What to record |
 | --- | --- |

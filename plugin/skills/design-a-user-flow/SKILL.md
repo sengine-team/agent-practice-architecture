@@ -6,7 +6,7 @@ description: Use when designing or materially changing how people complete a tas
 
 # Design a user flow
 
-Design the human path around the task. When the product promises programmatic access to the same work, build both paths over the same domain operations.
+Design the human path around the task. When the product promises programmatic access to the same work, build both paths over the same domain operations. Send random invariant exploration to `agent-practice-builds:property-ui-testing`.
 
 ## Describe the task and entry points
 

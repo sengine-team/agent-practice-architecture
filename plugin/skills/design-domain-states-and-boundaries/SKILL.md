@@ -8,7 +8,7 @@ description: Use when a design introduces or changes domain states, trust-bounda
 
 Name every domain state, reject illegal transitions, and turn untrusted input into a typed value before interior code sees it. A multi-step operation records what already committed and how a retry stays idempotent.
 
-Use `design-module-boundaries` for who owns the state. Use `design-programmatic-interfaces` when a caller must resume or look up a lost outcome. Use `design-data-evolution` when the stored shape of that state changes.
+Use `design-module-boundaries` for who owns the state. Use `design-programmatic-interfaces` when a caller must resume or look up a lost outcome. Use `design-data-evolution` when the stored shape of that state changes. Use `agent-practice-builds:fuzz-testing` for untrusted parser, protocol, and serializer boundaries. Use `agent-practice-builds:property-ui-testing` for stateful UI invariant exploration.
 
 | Decision | What to record |
 | --- | --- |
