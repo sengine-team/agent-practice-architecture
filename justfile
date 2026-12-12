@@ -13,11 +13,14 @@ install *args:
 test-native-install:
     @bash tests/native-install.bash
 
+_wait-cpu:
+    @if command -v wait-for-cpu >/dev/null 2>&1; then wait-for-cpu; fi
+
 # Run the full gate: config, shell lint, package, tests, docs and sprawl.
-check: format-check-config lint lint-config check-package test check-docs agent-practice-sprawl
+check: _wait-cpu format-check-config lint lint-config check-package test check-docs agent-practice-sprawl
 
 # Run the full local and CI gate.
-ci: check
+ci: _wait-cpu check
 
 # Check the indexed docs with Agent Practice Docs.
 check-docs:
@@ -96,7 +99,7 @@ check-package:
 
 # agent-practice-builds: pytest
 [doc("Run pytest. Pass options or paths as needed.")]
-test *args:
+test *args: _wait-cpu
     @scripts/with-build-scratch bash tests/test_install.bash
     @scripts/with-build-scratch uv run --no-project --with pytest --with pytest-timeout python -m pytest -q "$@"
 
