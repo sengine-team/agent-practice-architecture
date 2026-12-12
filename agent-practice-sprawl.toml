@@ -36,6 +36,14 @@ budget_lines = 548
 reason = "Covers patch boundary enforcement, contract/generated drift, single-pass hotspot ranking, and charter overlap detection."
 
 [[module]]
+name = "tests.fitness-checks"
+paths = []
+tests = ["tests/test_check_cycles.py", "tests/test_check_adr_traceability.py", "tests/test_check_scope_budget.py"]
+owns = "Unit tests for cycle, ADR traceability, and scope-budget fitness checkers."
+budget_lines = 605
+reason = "ap:ovr approved fitness-checks module charter"
+
+[[module]]
 name = "tests"
 paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
 budget_lines = 47
@@ -57,6 +65,14 @@ budget_lines = 1222
 reason = "Deterministic CLI verifiers for work-within-a-module, refactor-into-modules, and design-module-boundaries."
 
 [[module]]
+name = "fitness-checks"
+paths = ["scripts/check_cycles.py", "scripts/check_adr_traceability.py", "scripts/check_scope_budget.py"]
+owns = "Detect import and include cycles, check accepted ADR targets, and compare a plan complexity budget with the git diff."
+capabilities = ["subprocess"]
+budget_lines = 1067
+reason = "ap:ovr approved fitness-checks module charter"
+
+[[module]]
 name = "worktree-hook"
 paths = ["scripts/copy-build-scratch-env"]
 owns = "Copy .env.just into newly created git worktrees."
@@ -71,4 +87,4 @@ budget_lines = 128
 reason = "Verbatim copies of the Agent Practice Builds scratch scripts (b902946). Change them in that repo, not here. Owner to review."
 
 [graph]
-loose = ["scripts/install_query.py", "scripts/install_stage.py", "scripts/check_patch_boundary.py", "scripts/rank_hotspots.py"]
+loose = ["scripts/install_query.py", "scripts/install_stage.py", "scripts/check_patch_boundary.py", "scripts/rank_hotspots.py", "scripts/check_cycles.py", "scripts/check_adr_traceability.py", "scripts/check_scope_budget.py"]
