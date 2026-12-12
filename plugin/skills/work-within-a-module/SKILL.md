@@ -22,7 +22,18 @@ Use `design-module-boundaries` when ownership or dependency direction needs a de
 
 ## Verify the patch and behavior
 
-Include a final patch check in the implementation plan. Compare the finished patch against the recorded boundary. Account for task commits, staged and unstaged changes, new files, deletions, and both paths of renames. Resolve uncertain attribution before claiming the patch is in scope.
+Include a final patch check in the implementation plan. Run `scripts/check_patch_boundary.py` to compare the finished diff against the recorded boundary deterministically. It accounts for task commits since `--base`, staged and unstaged changes, untracked files, deletions, and both paths of renames, and exits `1` on out-of-scope edits, excluded paths, unapproved shared-contract changes, or generated-file drift.
+
+```sh
+python3 scripts/check_patch_boundary.py \
+  --base <start-rev> \
+  --allow "<module-glob>" \
+  --exclude "<protected-glob>" \
+  --contract "<shared-contract-glob>" \
+  --generated "<generated-glob>"
+```
+
+In a project using `agent-practice-sprawl.toml`, pass `--module <name>` (and `--include-tests` when module tests are in scope) to load `[[module]]` paths and `[growth] generated` directly. Pass `--allow-contract-change` and `--allow-generated-change` only when a contract update and its regenerated outputs are both authorized; when both `--contract` and `--generated` are set, changing only one side still fails with `generated-drift`. Add `--format json` for machine-readable output. Resolve uncertain attribution before claiming the patch is in scope.
 
 Run repository-native behavior and architecture checks for the affected relationships, such as dependency direction, private API access, cycles, and generated-contract drift. A patch can stay within editable paths and still violate a structural rule. If a targeted check is unavailable, inspect the affected dependencies and report what remains unverified.
 

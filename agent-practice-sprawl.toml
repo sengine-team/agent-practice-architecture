@@ -28,6 +28,14 @@ budget_lines = 582
 reason = "Covers auto, all, none, idempotent reruns, path changes, dry-run, uninstall, usage errors, and strict agy validation."
 
 [[module]]
+name = "tests.verifiers"
+paths = []
+tests = ["tests/conftest.py", "tests/test_check_patch_boundary.py", "tests/test_rank_hotspots.py"]
+owns = "Unit tests for deterministic boundary and hotspot architecture verifiers."
+budget_lines = 548
+reason = "Covers patch boundary enforcement, contract/generated drift, single-pass hotspot ranking, and charter overlap detection."
+
+[[module]]
 name = "tests"
 paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
 budget_lines = 47
@@ -39,6 +47,14 @@ paths = ["install.sh", "scripts/install-main.bash", "scripts/install_query.py", 
 owns = "Stage this checkout and register it with the selected agent CLIs."
 budget_lines = 666
 reason = "Unified four-host install contract adds atomic staging, dry-run, uninstall, and idempotent registration."
+
+[[module]]
+name = "verifiers"
+paths = ["scripts/check_patch_boundary.py", "scripts/rank_hotspots.py"]
+owns = "Verify patch module boundaries, rank git-churn complexity hotspots, and check Sprawl charter overlaps."
+capabilities = ["subprocess"]
+budget_lines = 1222
+reason = "Deterministic CLI verifiers for work-within-a-module, refactor-into-modules, and design-module-boundaries."
 
 [[module]]
 name = "worktree-hook"
@@ -55,4 +71,4 @@ budget_lines = 128
 reason = "Verbatim copies of the Agent Practice Builds scratch scripts (b902946). Change them in that repo, not here. Owner to review."
 
 [graph]
-loose = ["scripts/install_query.py", "scripts/install_stage.py"]
+loose = ["scripts/install_query.py", "scripts/install_stage.py", "scripts/check_patch_boundary.py", "scripts/rank_hotspots.py"]

@@ -63,9 +63,14 @@ For an optional integration, include a real project that declines it and name th
 
 ## Redesign an existing module
 
-Revisit the boundary when responsibility shifts, callers bypass it, or a change routinely crosses several modules. Decide whether to split, merge, extract, redefine, or retire the boundary. Record the before and after ownership, file moves, permitted dependencies, and the sequence for removing temporary exceptions.
+Revisit the boundary when responsibility shifts, callers bypass it, or a change routinely crosses several modules. Run `scripts/rank_hotspots.py` to rank high-churn, high-complexity files before deciding whether to split, merge, extract, redefine, or retire the boundary. Record the before and after ownership, file moves, permitted dependencies, and the sequence for removing temporary exceptions.
 
-A split is ready when each moved responsibility has one owner, affected callers use its public contract, and tests exercise both behavior and the changed dependencies. Name the scope and deadline for every remaining exception.
+```sh
+python3 scripts/rank_hotspots.py --since 6.months --top 20
+python3 scripts/rank_hotspots.py --overlaps-only
+```
+
+A split is ready when each moved responsibility has one owner, affected callers use its public contract, tests exercise both behavior and the changed dependencies, and `scripts/rank_hotspots.py --overlaps-only` exits `0` with no overlapping module globs in `agent-practice-sprawl.toml`. Name the scope and deadline for every remaining exception.
 
 ## Hand off the design
 
