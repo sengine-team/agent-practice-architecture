@@ -7,7 +7,7 @@ description: Use when a plan introduces or moves responsibility for behavior, au
 
 # Design module boundaries
 
-Give each rule and piece of authoritative state one owner. Record the decisions below in the current design or in the existing plan's file structure section before mapping files and tasks. A change within an established boundary follows the normal planning path.
+Give each rule and piece of authoritative state one owner. Plan the source and test directories for each new or changed boundary. Record the decisions below in the current design or in the existing plan's file structure section before mapping files and tasks. A change within an established boundary follows the normal planning path.
 
 Keep domain rules in a Functional Core with no I/O. The Imperative Shell owns files, network, clocks, and UI. Wire adapters in one composition root. Hide secrets that are likely to change, such as a storage format or a vendor API (Parnas). Apply the Ousterhout deletion test to each new module: if deleting it would spread its complexity across callers, it earns its place; if callers would barely change, fold it into them. A Functional Core charter uses `capabilities=[]`.
 
@@ -17,8 +17,6 @@ If the project uses Agent Practice Sprawl, use `agent-practice-sprawl:agent-prac
 
 When an existing working prototype needs these boundaries introduced incrementally, use `refactor-into-modules` to capture behavior and migrate callers.
 
-When a project has more than one source file, place modules in subdirectories (`src/`, `scripts/`, `tests/`, etc.) rather than accumulating source files at the repository root; keep the top level to README, LICENSE/notices, build tooling, manifests, and config (at most one conventional root entry script).
-
 | Decision | What to record |
 | --- | --- |
 | Ownership | Name the owner of each affected rule and invariant, who can invalidate it, and where the write decides. A check followed by a separate write is a race: enforce the invariant with an atomic update, compare-and-set on the revision, a unique constraint, or a single writer. A derived cache, index, or view is never an input to a write. Name who can write the authoritative state and how other modules read it. Put rules in the Functional Core. Keep I/O in the Imperative Shell. |
@@ -27,7 +25,25 @@ When a project has more than one source file, place modules in subdirectories (`
 | Dependencies | Write each changed edge as `consumer → contract it calls`. Trace real callers. Check for cycles, writes that bypass the owner, and rules duplicated across callers. For decoupled handoffs across timers, queues, files, or shared stores, map every `producer → state handoff → wake-up → consumer` boundary and confirm one authoritative writer per lifecycle transition (no silent dead-ends or competing channels) with `design-domain-states-and-boundaries`. If infrastructure varies, have the owner define the operations it needs and let application wiring supply the implementation. |
 | Consumer compatibility | List existing entry points and the inputs, outcomes, errors, and ordering or retry guarantees callers rely on. Include older persisted data where supported. For an intentional change, identify affected consumers and order the migration so each step keeps its callers working. Use `design-programmatic-interfaces` when an operation gains or changes a programmatic caller. |
 | Ownership and import rules | Record each module’s scope, public entry points, callers, permitted imports, and migration exceptions. Use the project’s existing format. A project using Agent Practice Sprawl can follow [Agent Practice Sprawl charters and migrations](references/sprawl-charters.md). |
+| Directory layout | Map each affected responsibility to its source directory and corresponding test module. Show the public entry point and which files stay private to the module. |
 | Test evidence | Name a repo-native test and its expected outcomes. Exercise the owner through a public operation with controlled dependencies so the test runs independently of unrelated application components. Add a focused integration check where wiring or real storage matters. When writers can compete, run them on the real store and assert exactly one update lands. Replay a redelivery after commit and before acknowledgement and count one effect. Check each affected entry point for compatibility or its intended change. |
+
+## Plan the directory layout
+
+Group files that implement one feature or domain responsibility in a language-idiomatic subpackage or directory from the first multi-file slice. Reuse the owning directory when the boundary already exists. Plan new directories around cohesive responsibilities before files accumulate as siblings in a shared source directory. Use line budgets to check the proposed design and let ownership determine when to split.
+
+Mirror each source module in the tests so its contract checks are easy to find. Use the project's test conventions, whether tests live in a parallel tree or alongside the source.
+
+| Language | Example layout for an orders feature |
+| --- | --- |
+| Python | An `orders/` subpackage inside the application package, with `tests/orders/` for its contract checks. |
+| Rust | A module entry in `orders.rs` with child modules in `orders/`, and module-local unit tests or a matching `tests/orders.rs` integration test. Use a workspace crate when the boundary needs its own dependency or build unit. |
+| TypeScript or JavaScript | An `orders/` feature folder with a public entry point and colocated tests or a matching `tests/orders/` folder. |
+| C++ | An `orders/` CMake subdirectory with a target for the module and a matching `tests/orders/` test target. |
+| QML | An `Orders/` QML module with its URI and registration, and matching QML tests such as `tests/Orders/tst_Orders.qml`. |
+| Shell | An `orders` library under `lib/orders/` and corresponding tests under `tests/orders/`. |
+
+In a multi-file project, keep source and test modules under directories such as `src/`, `scripts/`, and `tests/`. Reserve the repository root for README, LICENSE or notices, build tooling, manifests, config, and at most one conventional entry script.
 
 ## Layered drawing example
 
@@ -67,7 +83,7 @@ For an optional integration, include a real project that declines it and name th
 
 ## Redesign an existing module
 
-Revisit the boundary when responsibility shifts, callers bypass it, or a change routinely crosses several modules. Run `scripts/rank_hotspots.py` to rank high-churn, high-complexity files before deciding whether to split, merge, extract, redefine, or retire the boundary. Record the before and after ownership, file moves, permitted dependencies, and the sequence for removing temporary exceptions.
+Revisit the boundary when responsibility shifts, callers bypass it, or a change routinely crosses several modules. Run `scripts/rank_hotspots.py` to rank high-churn, high-complexity files before deciding whether to split, merge, extract, redefine, or retire the boundary. Record the before and after ownership, source and test directory moves, permitted dependencies, and the sequence for removing temporary exceptions.
 
 ```sh
 python3 scripts/rank_hotspots.py --since 6.months --top 20
@@ -80,7 +96,7 @@ A split is ready when each moved responsibility has one owner, affected callers 
 
 When a picture clarifies ownership, cross-module exchanges, or interaction points across shared stores and timers, use the [drawing reference](../design-a-user-flow/references/drawing-designs.md). If Agent Practice Diagramming drew it, include the reviewed diagram in the handoff. Otherwise list what the picture must show and mark the drawing open.
 
-Leave the implementer the owners, module responsibilities, permitted dependency edges, migration targets, affected callers, migration order, and expected test outcomes. Use `work-within-a-module` to apply the boundaries during implementation.
+Leave the implementer the owners, module responsibilities, source and test layout, permitted dependency edges, migration targets, affected callers, migration order, and expected test outcomes. Use `work-within-a-module` to apply the boundaries during implementation.
 
 Return the boundary and compatibility checks through the [active planner handoff](../design-a-user-flow/SKILL.md#hand-off-the-design).
 
