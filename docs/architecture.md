@@ -1,7 +1,7 @@
 ---
 kind: architecture
 status: active
-last_verified: 2026-12-12
+last_verified: 2026-12-15
 ---
 
 # How Agent Practice Architecture fits together
@@ -25,7 +25,7 @@ Source: [diagrams/context.puml](diagrams/context.puml), with names from [diagram
 
 ## Which skill sends the agent to which, and where results go
 
-`design-module-boundaries` is a hub that many other skills call. Before changing an established boundary, it sends the agent to `decision-records`. When a change adds modules or other scope, it uses `scope-budget`. When the plan names states, trust-boundary parsing, or multi-step partial failure, it uses `design-domain-states-and-boundaries`. When persisted schema or stored bytes change, it uses `design-data-evolution`. When deciding what tests may fake and which contracts they share, it uses `design-test-boundaries`. When an operation gains or changes a programmatic caller, it uses `design-programmatic-interfaces`. When an existing working prototype needs these boundaries introduced incrementally, it uses `refactor-into-modules`. It uses `work-within-a-module` to apply those boundaries during implementation.
+`design-module-boundaries` is a hub that many other skills call. Before changing an established boundary, it sends the agent to `decision-records`. When a change adds modules or other scope, it uses `scope-budget`. When the plan names states, trust-boundary parsing, multi-step partial failure, or async handoffs across timers, queues, files, shared stores, or actors, it uses `design-domain-states-and-boundaries`. When persisted schema or stored bytes change, it uses `design-data-evolution`. When deciding what tests may fake and which contracts they share, it uses `design-test-boundaries`. When an operation gains or changes a programmatic caller, it uses `design-programmatic-interfaces`. When an existing working prototype needs these boundaries introduced incrementally, it uses `refactor-into-modules`. It uses `work-within-a-module` to apply those boundaries during implementation.
 
 Eight skills return their output to the active design or plan. That plan is a spec, an implementation plan, or the standalone output. Those skills are `design-a-user-flow`, `design-programmatic-interfaces`, `design-module-boundaries`, `design-domain-states-and-boundaries`, `design-data-evolution`, `design-test-boundaries`, `scope-budget` and `decision-records`. The other three report evidence or a finished patch instead.
 

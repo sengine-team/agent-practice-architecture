@@ -24,7 +24,7 @@ A fresh drawing client starts with a document ID, retrieves revision R with its 
 
 Use this skill to decide what a caller can rely on. For example, if an edit commits and the reply is lost, specify how the caller can recover its outcome. Capture that guarantee in the contract and its acceptance cases.
 
-Use a diagram when the caller requests one or when seeing the exchange helps settle a contract question. For a lost reply, show which operation committed, which response went missing, and how the client recovers. A written contract can stand alone when it answers the question.
+Use a diagram when the caller requests one or when seeing the exchange helps settle a contract question. For a lost reply, show which operation committed, which response went missing, and how the client recovers. When work continues asynchronously across timers, queues, files, or shared stores, pair an interaction-point sequence diagram (with shared stores as explicit lifelines) with an Event × Channel matrix and single-writer transition ownership table. Use `design-domain-states-and-boundaries` to catch silent dead-ends and overlapping triggers. A written contract can stand alone when it answers the question.
 
 If Agent Practice Diagramming is installed, hand it the question, the contract or trace, and any format the caller asked for. It chooses the tool and draws the picture. Otherwise list what the picture must show and mark the drawing open. The [drawing reference](../design-a-user-flow/references/drawing-designs.md) lists what to send. Check the picture against the contract and resolve any open retry rule in the interface design.
 

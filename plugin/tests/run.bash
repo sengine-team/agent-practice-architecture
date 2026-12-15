@@ -18,7 +18,7 @@ python3 - "$root/skills" <<'PY'
 import pathlib, re, sys
 skills = pathlib.Path(sys.argv[1]); broken = []
 required = {
-    "design-domain-states-and-boundaries": ("state machine", "parse, don't validate", "partial failure", "idempoten"),
+    "design-domain-states-and-boundaries": ("state machine", "parse, don't validate", "partial failure", "idempoten", "event × channel", "single-writer", "silent dead-end", "explicit lifelines"),
     "design-data-evolution": ("schema invariant", "expand-and-contract", "golden", "backward-compatible"),
     "design-test-boundaries": ("zero-mock", "port contract", "parity", "internal mock"),
     "design-module-boundaries": ("functional core", "imperative shell", "composition root", "parnas", "ousterhout", "deletion test", "capabilities=[]"),

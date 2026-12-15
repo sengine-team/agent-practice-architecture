@@ -37,7 +37,7 @@ The [manual](docs/manual.md) covers what the installer changes for each agent, h
 | Run a task in the real product and capture evidence that it works | [verify-user-flow](plugin/skills/verify-user-flow/SKILL.md) |
 | Give scripts, agents, or other clients a supported API, CLI, or library | [design-programmatic-interfaces](plugin/skills/design-programmatic-interfaces/SKILL.md) |
 | Decide which module owns a behavior, some state, or a public contract | [design-module-boundaries](plugin/skills/design-module-boundaries/SKILL.md) |
-| Name domain states, parse input at trust boundaries, and bound retries | [design-domain-states-and-boundaries](plugin/skills/design-domain-states-and-boundaries/SKILL.md) |
+| Name domain states, parse at trust boundaries, bound retries, and map async handoffs against dead-ends or overlaps | [design-domain-states-and-boundaries](plugin/skills/design-domain-states-and-boundaries/SKILL.md) |
 | Evolve stored data without breaking older records | [design-data-evolution](plugin/skills/design-data-evolution/SKILL.md) |
 | Decide what tests may fake and which contracts adapters share | [design-test-boundaries](plugin/skills/design-test-boundaries/SKILL.md) |
 | Split tangled code into modules in steps, without breaking callers | [refactor-into-modules](plugin/skills/refactor-into-modules/SKILL.md) |
