@@ -19,7 +19,7 @@ def test_no_skill_teaches_a_drawing_tool() -> None:
 
 
 def test_drawing_skills_link_the_one_drawing_reference() -> None:
-    for name in ("design-module-boundaries", "design-programmatic-interfaces"):
+    for name in ("design-domain-states-and-boundaries", "design-module-boundaries", "design-programmatic-interfaces"):
         text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
         assert "](../design-a-user-flow/references/drawing-designs.md)" in text, name
 
