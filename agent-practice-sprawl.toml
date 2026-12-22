@@ -1,0 +1,126 @@
+[growth]
+mode = "enforce"
+dup_min_lines = 8
+source = ["**/*.sh", "scripts/*", "plugin/tests/*.bash"]
+tests = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
+generated = []
+vendor = []
+
+[hygiene]
+require_files = ["AGENTS.md"]
+pytest_timeout = true
+max_unpushed_commits = 30
+
+[layers]
+order = ["entry", "tools"]
+
+[[module]]
+name = "tests.diagram-handoff"
+paths = []
+tests = ["plugin/tests/test_diagram_handoff.py"]
+owns = "Check the diagram handoff and the packaged architecture skills."
+budget_lines = 28
+reason = "Transfer the 28 measured test lines from the shared tests budget."
+
+[[module]]
+name = "tests.installer"
+paths = []
+tests = ["tests/test_install.bash", "tests/native-install.bash", "tests/install/**"]
+owns = "Isolated native and stub host-CLI tests for the unified installer."
+budget_lines = 582
+reason = "Covers auto, all, none, idempotent reruns, path changes, dry-run, uninstall, usage errors, and strict agy validation."
+
+[[module]]
+name = "tests.verifiers"
+paths = []
+tests = ["tests/conftest.py", "tests/test_check_patch_boundary.py", "tests/test_rank_hotspots.py"]
+owns = "Unit tests for deterministic boundary and hotspot architecture verifiers."
+budget_lines = 548
+reason = "Covers patch boundary enforcement, contract/generated drift, single-pass hotspot ranking, and charter overlap detection."
+
+[[module]]
+name = "tests.fitness-checks"
+paths = []
+tests = ["tests/test_check_cycles.py", "tests/test_check_adr_traceability.py", "tests/test_check_scope_budget.py"]
+owns = "Unit tests for cycle, ADR traceability, and scope-budget fitness checkers."
+budget_lines = 605
+reason = "ap:ovr approved fitness-checks module charter"
+
+[[module]]
+name = "tests"
+paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
+budget_lines = 47
+reason = "Package checks for the shipped skills and references."
+
+[[module]]
+name = "installer"
+tests = ["tests/test_install.bash", "tests/native-install.bash", "tests/install/**"]
+paths = ["install.sh", "scripts/install-main.bash", "scripts/install_query.py", "scripts/install_stage.py"]
+owns = "Stage this checkout and register it with the selected agent CLIs."
+budget_lines = 666
+reason = "Unified four-host install contract adds atomic staging, dry-run, uninstall, and idempotent registration."
+layer = "entry"
+consumers = []
+may_import = []
+public = []
+external = []
+exceptions = []
+
+[[module]]
+name = "verifiers"
+tests = ["tests/test_check_patch_boundary.py", "tests/test_rank_hotspots.py"]
+paths = ["scripts/check_patch_boundary.py", "scripts/rank_hotspots.py"]
+owns = "Verify patch module boundaries, rank git-churn complexity hotspots, and check Sprawl charter overlaps."
+capabilities = ["subprocess"]
+budget_lines = 1222
+reason = "Deterministic CLI verifiers for work-within-a-module, refactor-into-modules, and design-module-boundaries."
+layer = "tools"
+consumers = []
+may_import = []
+public = []
+external = []
+exceptions = []
+
+[[module]]
+name = "fitness-checks"
+tests = ["tests/test_check_cycles.py", "tests/test_check_adr_traceability.py", "tests/test_check_scope_budget.py"]
+paths = ["scripts/check_cycles.py", "scripts/check_adr_traceability.py", "scripts/check_scope_budget.py"]
+owns = "Detect import and include cycles, check accepted ADR targets, and compare a plan complexity budget with the git diff."
+capabilities = ["subprocess"]
+budget_lines = 1067
+reason = "ap:ovr approved fitness-checks module charter"
+layer = "tools"
+consumers = []
+may_import = []
+public = []
+external = []
+exceptions = []
+
+[[module]]
+name = "worktree-hook"
+paths = ["scripts/copy-build-scratch-env"]
+owns = "Copy .env.just into newly created git worktrees."
+budget_lines = 77
+reason = "Verbatim copy of the Agent Practice Builds worktree hook (1def2aa). Listed before build-scratch so it matches first. Change it in that repo, not here. Owner to review."
+layer = "tools"
+consumers = []
+may_import = []
+public = []
+external = []
+exceptions = []
+
+[[module]]
+name = "build-scratch"
+paths = ["scripts/with-build-scratch", "scripts/clean-build-scratch"]
+owns = "Run checks in marked scratch space and reclaim finished runs."
+budget_lines = 128
+reason = "Verbatim copies of the Agent Practice Builds scratch scripts (b902946). Change them in that repo, not here. Owner to review. Paths name the two scripts this module already counted after first-match."
+layer = "tools"
+consumers = []
+may_import = []
+public = []
+external = []
+exceptions = []
+
+[graph]
+loose = ["scripts/install_query.py", "scripts/install_stage.py", "scripts/check_patch_boundary.py", "scripts/rank_hotspots.py", "scripts/check_cycles.py", "scripts/check_adr_traceability.py", "scripts/check_scope_budget.py"]

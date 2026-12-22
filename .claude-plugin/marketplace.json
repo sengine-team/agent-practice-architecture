@@ -1,0 +1,13 @@
+{
+  "name": "agent-practice-architecture-local",
+  "owner": {
+    "name": "sengine-team"
+  },
+  "plugins": [
+    {
+      "name": "agent-practice-architecture",
+      "source": "./plugin"
+    }
+  ],
+  "description": "Skills for software design, verification, and scope budgeting."
+}

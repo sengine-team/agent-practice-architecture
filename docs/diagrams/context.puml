@@ -1,0 +1,34 @@
+@startuml context
+' Question: what does this plugin do itself, and what does it hand to other tools?
+' Sources: README.md "Companion plugins"; docs/manual.md; ADR 0002;
+' plugin/skills/*/SKILL.md (Diagramming, Sprawl and Docs handoffs); install.sh; justfile.
+!include <C4/C4_Context>
+!include names.puml
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+
+Person(person, $personLabel, "Developer or contributor who asks an agent to design, budget or verify a change")
+System_Ext(agent_cli, $agent_cliLabel, "Claude Code, Codex, Grok or Antigravity (agy). Installs the plugin and runs its skills")
+System(agent_practice_architecture, $agent_practice_architectureLabel, "Eleven skills: decide what a change should do, who owns it, how states and stored data evolve, how tests stay honest, how big it is, and how to verify it")
+System_Ext(target_project, $target_projectLabel, "Code, project instructions, decision log and checks")
+
+System_Ext(agent_practice_diagramming, $agent_practice_diagrammingLabel, "Chooses the tool, draws and renders pictures")
+System_Ext(agent_practice_sprawl, $agent_practice_sprawlLabel, "Module charters, line budgets, plan-lint")
+System_Ext(agent_practice_docs, $agent_practice_docsLabel, "Indexed docs and prior decisions")
+System_Ext(agent_practice_writing_code, $agent_practice_writing_codeLabel, "Language and framework skills")
+System_Ext(agent_practice_builds, $agent_practice_buildsLabel, "Hook that maps pytest to just test")
+
+Rel(person, agent_cli, "Asks for a skill by name")
+Rel(agent_cli, agent_practice_architecture, "Loads SKILL.md files from", "plugin/skills/")
+Rel(agent_practice_architecture, target_project, "Reads conventions, budgets, approval rules; returns designs and acceptance cases")
+
+Rel(agent_practice_architecture, agent_practice_diagramming, "Reader question, what the picture must show, requested format → rendered picture")
+Rel(agent_practice_architecture, agent_practice_sprawl, "Charters and budget_lines; plan-lint findings", "if the project uses Sprawl")
+Rel(agent_practice_architecture, agent_practice_docs, "Prior decision, its status and rationale", "if the project uses Docs")
+Rel(agent_practice_architecture, agent_practice_writing_code, "Approved design → implementation skill")
+Rel_L(agent_practice_builds, agent_cli, "Suggests just test for direct pytest", "contributors to this repo")
+
+Lay_R(agent_practice_diagramming, agent_practice_sprawl)
+Lay_R(agent_practice_sprawl, agent_practice_docs)
+Lay_R(agent_practice_docs, agent_practice_writing_code)
+@enduml

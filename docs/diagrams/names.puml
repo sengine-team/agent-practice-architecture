@@ -1,0 +1,20 @@
+' Registry of the things this repo's C4 pictures draw.
+' alias | label | technology | kind
+' person | Person | | Person
+' agent_practice_architecture | Agent Practice Architecture | Agent plugin of SKILL.md files | System
+' agent_cli | Agent CLI | Claude Code, Codex, Grok or Antigravity (agy) | System_Ext
+' target_project | Your project | its code, instructions and checks | System_Ext
+' agent_practice_diagramming | Agent Practice Diagramming | Agent plugin, another repo | System_Ext
+' agent_practice_sprawl | Agent Practice Sprawl | Agent plugin and CLI, another repo | System_Ext
+' agent_practice_docs | Agent Practice Docs | Agent plugin and CLI, another repo | System_Ext
+' agent_practice_writing_code | Agent Practice Writing Code | Agent plugins, another repo | System_Ext
+' agent_practice_builds | Agent Practice Builds | Agent plugin, another repo | System_Ext
+!$personLabel = "Person"
+!$agent_practice_architectureLabel = "Agent Practice Architecture"
+!$agent_cliLabel = "Agent CLI"
+!$target_projectLabel = "Your project"
+!$agent_practice_diagrammingLabel = "Agent Practice Diagramming"
+!$agent_practice_sprawlLabel = "Agent Practice Sprawl"
+!$agent_practice_docsLabel = "Agent Practice Docs"
+!$agent_practice_writing_codeLabel = "Agent Practice Writing Code"
+!$agent_practice_buildsLabel = "Agent Practice Builds"

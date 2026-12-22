@@ -1,0 +1,79 @@
+@startuml skill-handoffs
+' Question: when one skill sends the agent to another, which one, and where do results go?
+' Every arrow is a "use <skill>" sentence or link in plugin/skills/<from>/SKILL.md (checked 2026-12-12).
+' The "Active design or plan" node is each skill's "Hand off the design" or "return to the
+' active design or plan" step. scope-budget and decision-records name no other skill in this plugin.
+skinparam defaultFontName Helvetica
+skinparam shadowing false
+skinparam ArrowColor #555555
+skinparam ArrowFontSize 11
+skinparam rectangle {
+  BackgroundColor #E8F0FB
+  BorderColor #1168BD
+  RoundCorner 12
+}
+skinparam card {
+  BackgroundColor #FFF6D6
+  BorderColor #B08A00
+}
+top to bottom direction
+hide stereotype
+skinparam nodesep 25
+skinparam ranksep 45
+skinparam ArrowFontSize 13
+skinparam rectangleFontSize 15
+
+rectangle "design-a-user-flow" as flow
+rectangle "verify-user-flow" as verify
+rectangle "design-programmatic-interfaces" as api
+rectangle "design-module-boundaries" as boundaries
+rectangle "design-domain-states-and-boundaries" as states
+rectangle "design-data-evolution" as data
+rectangle "design-test-boundaries" as tests
+rectangle "decision-records" as decisions
+rectangle "scope-budget" as budget
+rectangle "refactor-into-modules" as refactor
+rectangle "work-within-a-module" as within
+card "Active design or plan\n(spec, plan, or standalone output)" as plan
+
+verify --> flow : flow not yet designed
+verify --> api : contract needs design
+flow --> api : direct access or\nhandoff promised
+api --> boundaries : ownership across modules
+api --> states : states, parsing,\nor retry bounds
+api --> flow : human task design
+api --> verify : acceptance evidence
+boundaries --> api : operation gains a\nprogrammatic caller
+boundaries --> states : states, trust boundaries,\nor partial failure
+boundaries --> data : persisted schema\nor stored bytes change
+boundaries --> tests : what tests may fake
+boundaries --> decisions : recover rationale before\nchanging a boundary
+boundaries --> budget : change adds modules\nor scope
+boundaries --> refactor : add boundaries to a\nworking prototype
+boundaries --> within : apply boundaries\nin implementation
+states --> boundaries : who owns the state
+states --> api : caller must resume\nor look up an outcome
+states --> data : stored shape of\nthat state changes
+states --> tests : prove transitions,\nparse, and retries
+data --> boundaries : who owns stored state
+data --> states : stored record has\na lifecycle
+data --> within : old and new writers\nmust coexist
+data --> tests : fixture and\ncoexistence tests
+tests --> boundaries : core, ports,\nand adapters
+tests --> verify : replay the same task\nin the running product
+refactor --> boundaries : choose a seam
+refactor --> within : redirect one slice
+within --> boundaries : ownership or dependency\ndirection undecided
+within --> api : public operation changes
+within --> data : stored shape changes
+within --> tests : patch adds or\nchanges tests
+
+flow ..> plan : acceptance cases
+api ..> plan : contract acceptance cases
+boundaries ..> plan : boundary checks,\ncharter changes
+states ..> plan : state, parse,\nand retry checks
+data ..> plan : migration and\nfixture checks
+tests ..> plan : core, port,\nand parity checks
+budget ..> plan : scope budget
+decisions ..> plan : prior decision\nand its rationale
+@enduml

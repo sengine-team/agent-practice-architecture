@@ -1,0 +1,15 @@
+{
+  "name": "agent-practice-architecture",
+  "version": "0.2.0",
+  "description": "Design and verify interfaces, module boundaries, domain states, data evolution, test boundaries, and user flows.",
+  "author": {
+    "name": "sengine-team"
+  },
+  "repository": "https://github.com/sengine-team/agent-practice-architecture",
+  "skills": "./skills/",
+  "license": "Apache-2.0",
+  "interface": {
+    "displayName": "Agent Practice Architecture",
+    "shortDescription": "Design and verify interfaces, boundaries, states, data, and tests."
+  }
+}

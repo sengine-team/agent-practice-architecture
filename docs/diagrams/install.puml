@@ -1,0 +1,85 @@
+@startuml install
+' Question: what does the installer run for each agent, and which files does it stage?
+' Sources: install.sh; scripts/install-main.bash; justfile (install recipe);
+' .claude-plugin/marketplace.json; .agents/plugins/marketplace.json;
+' plugin/.claude-plugin/plugin.json; plugin/.codex-plugin/plugin.json;
+' plugin/.antigravity-plugin/plugin.json;
+' docs/manual.md "Install for Claude Code" through "Install for Antigravity". Checked 2026-12-11.
+skinparam defaultFontName Helvetica
+skinparam shadowing false
+skinparam ActivityFontSize 13
+skinparam ArrowFontSize 12
+skinparam NoteBackgroundColor #FFF6D6
+skinparam NoteBorderColor #B08A00
+
+start
+:**./install.sh**
+or **just install**;
+if (flags valid?) then (no)
+  :Exit 2;
+  stop
+else (yes)
+endif
+:Select hosts. Auto selects installed
+CLIs. None selects no hosts.;
+if (explicit CLI missing or
+auto found no hosts?) then (yes)
+  :Exit 1;
+  stop
+endif
+if (dry run?) then (yes)
+  :Print the plan;
+  stop
+endif
+if (uninstall?) then (yes)
+  :Remove selected registrations.
+  Remove the stage if all four were selected;
+  stop
+endif
+:Stage marketplace files
+and plugin/ under
+XDG data
+agent-practices/
+agent-practice-architecture/current;
+if (no hosts selected?) then (yes)
+  stop
+endif
+switch (each selected host)
+case (claude)
+  :Update the marketplace
+  when its path matches.
+  Otherwise remove it
+  and add --scope user.
+  Then install or update
+  the plugin
+  ----
+  //Marketplace://
+  .claude-plugin/marketplace.json
+  //Plugin manifest://
+  plugin/.claude-plugin/plugin.json;
+case (codex)
+  :Replace the marketplace
+  only when its root differs.
+  Then plugin add
+  ----
+  //Marketplace://
+  .agents/plugins/marketplace.json
+  //Plugin manifest://
+  plugin/.codex-plugin/plugin.json;
+case (grok)
+  :Uninstall every entry
+  named this plugin.
+  Then plugin install --trust
+  on the staged plugin;
+case (agy)
+  :Validate --strict,
+  then plugin install
+  on the staged plugin
+  ----
+  //Manifest://
+  plugin/.antigravity-plugin/plugin.json;
+endswitch
+:Each selected host has installed
+the eleven skills from the staged bundle;
+stop
+@enduml

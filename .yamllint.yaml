@@ -1,0 +1,8 @@
+---
+# GitHub workflows use `on` as a mapping key. Pinned action SHAs need a wider line.
+extends: default
+rules:
+  truthy:
+    check-keys: false
+  line-length:
+    max: 120
