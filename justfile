@@ -31,6 +31,10 @@ check-docs:
 agent-practice-sprawl *args:
     @agent-practice-sprawl check --no-update "$@"
 
+# Time `just ci` against its recorded wall-time budget. Runs the full CI 11 times, so never call it from ci.
+agent-practice-sprawl-perf *args:
+    @agent-practice-sprawl perf --no-update "$@"
+
 # Check shell formatting and static diagnostics.
 lint:
     shfmt -ln posix -d install.sh scripts/clean-build-scratch scripts/copy-build-scratch-env scripts/with-build-scratch
