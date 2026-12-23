@@ -17,22 +17,26 @@ _wait-cpu:
     @if command -v wait-for-cpu >/dev/null 2>&1; then wait-for-cpu; fi
 
 # Run the full gate: config, shell lint, package, tests, docs and sprawl.
-check: _wait-cpu format-check-config lint lint-config check-package test check-docs agent-practice-sprawl
+check: _wait-cpu format-check-config lint lint-config check-package test docs sprawl
 
 # Run the full local and CI gate.
 ci: _wait-cpu check
 
 # Check the indexed docs with Agent Practice Docs.
-check-docs:
+docs:
     @agent-practice-docs reindex --repo . >/dev/null
     @agent-practice-docs check --repo . --strict
 
 # Compare growth with the Sprawl baseline. Pass options such as --format json.
-agent-practice-sprawl *args:
+sprawl *args:
     @agent-practice-sprawl check --no-update "$@"
 
+# Run read-only Sprawl audit against per-language base standards and integration-point complexity.
+sprawl-audit *args:
+    @agent-practice-sprawl audit "$@"
+
 # Time `just ci` against its recorded wall-time budget. Runs the full CI 11 times, so never call it from ci.
-agent-practice-sprawl-perf *args:
+sprawl-perf *args:
     @agent-practice-sprawl perf --no-update "$@"
 
 # Check shell formatting and static diagnostics.
